@@ -125,7 +125,8 @@ details.in>summary{font-size:12.5px;color:var(--text-dim)}
 </div>
 
 <div class="card" id="q-card"><h2>사분면으로 보기: 시장이 빠질 때 말이 달라지나 (FED PUT 점검)</h2>
-<div class="note">점 = 발언 한 건, 색 = 집단. 가로 = 그 발언 직전 거래일의 나스닥 상태(발언에 주가가 반응한 것이 섞이지 않게 전날 종가 기준), 세로 = 발언 강도. 세로 실선 왼쪽이 하락 구간, 가로 실선 아래가 비둘기 쪽이라 <b>왼쪽 아래 분홍 칸이 FED PUT 칸</b>(시장이 빠졌는데 평소보다 비둘기)임. PUT이 있으면 하락 구간의 점이 아래로 쏠리고, 집단 평균(○ 그 외 구간 → ◆ 하락 구간)이 왼쪽 아래로 내려감. 평균은 한쪽에 3건 이상일 때만 그림.</div>
+<div class="note">점 = 발언 한 건, 색 = 집단(워시 의장은 검은 점, 칩으로 따로 켜고 끔). 가로 = 그 발언 직전 거래일의 나스닥 상태(발언에 주가가 반응한 것이 섞이지 않게 전날 종가 기준), 세로 = 발언 강도. 세로 실선 왼쪽이 하락 구간, 가로 실선 아래가 비둘기 쪽이라 <b>왼쪽 아래 분홍 칸이 FED PUT 칸</b>(시장이 빠졌는데 평소보다 비둘기)임. PUT이 있으면 하락 구간의 점이 아래로 쏠리고, 집단 평균(○ 그 외 구간 → ◆ 하락 구간)이 왼쪽 아래로 내려감. 평균은 한쪽에 3건 이상일 때만 그림.</div>
+<div class="row"><span class="dim" style="font-size:11.5px">기간:</span><div class="seg" id="qper"></div><input id="q-d0" class="dinp" inputmode="numeric" aria-label="시작일 입력" title="날짜 입력 후 Enter (예: 2026-09-01, 260901, 9/1)"><span class="dim">~</span><input id="q-d1" class="dinp" inputmode="numeric" aria-label="종료일 입력" title="날짜 입력 후 Enter"><span class="dim" style="font-size:11px">날짜를 넣고 Enter · 맨 위 기간 막대와 같이 움직임</span></div>
 <div class="row"><span class="dim" style="font-size:11.5px">가로축:</span><div class="seg" id="qx"><button type="button" data-v="dd" class="on">고점 대비 낙폭</button><button type="button" data-v="r20">직전 20거래일 수익률</button></div>
 <span class="dim" style="font-size:11.5px;margin-left:8px">세로축:</span><div class="seg" id="qy"><button type="button" data-v="dev" class="on">본인 직전 수준 대비</button><button type="button" data-v="raw">원점수</button></div>
 <span class="dim" style="font-size:11.5px;margin-left:8px">하락 구간 기준:</span><div class="seg" id="qthr"><button type="button" data-v="-5" class="on">-5% 이하</button><button type="button" data-v="-10">-10% 이하</button></div></div>
@@ -320,13 +321,15 @@ function drawDots(){C6.data.datasets[0].data=dotPts();C6.data.datasets[1].data=d
  document.querySelectorAll('#dthr button').forEach(b=>b.onclick=()=>{DTHR=+b.dataset.v;document.querySelectorAll('#dthr button').forEach(x=>x.classList.toggle('on',x===b));drawDots();});})();
 
 // ---- 사분면: 나스닥 상태 × 발언 강도 (FED PUT 점검) ----
-const QG=[['board','이사회'],['v26','26년 투표권 총재'],['v27','27년 투표권 총재'],['nv','비투표 총재'],['political','행정부(트럼프 · 베센트)'],['investor','투자자 · 은행 CEO'],['sellside','셀사이드']];
+const QG=[['warsh','워시 의장'],['board','이사회(워시 제외)'],['v26','26년 투표권 총재'],['v27','27년 투표권 총재'],['nv','비투표 총재'],['political','행정부(트럼프 · 베센트)'],['investor','투자자 · 은행 CEO'],['sellside','셀사이드']];
 const QFED=['board','v26','v27','nv'];
 let QX='dd',QY='dev',QTHR=-5;const qOff={investor:true,sellside:true};
 const QEV=D.events.filter(e=>e.score!=null&&e.x_dd!=null&&dates.indexOf(e.date)>=0).map(e=>Object.assign({i:dates.indexOf(e.date)},e));
 const qxv=e=>QX==='dd'?e.x_dd:e.x_r20,qyv=e=>QY==='dev'?e.surprise:e.score,qy0=()=>QY==='dev'?0:5;
 const qIn=e=>qxv(e)<=QTHR;
-const qSel=(e,g)=>g==null||(Array.isArray(g)?g.includes(e.g7):e.g7===g);
+const qGrp=e=>e.key==='warsh'?'warsh':e.g7;   // 워시는 이사회에서 떼어 따로 본다('연준 인사 전체'에는 포함)
+const qCol=g=>g==='warsh'?'#0b0b0b':css('--g-'+g);
+const qSel=(e,g)=>g==null||(Array.isArray(g)?g.includes(e.g7):qGrp(e)===g);
 const qWinAll=g=>QEV.filter(e=>e.i>=W.i0&&e.i<=W.i1&&qxv(e)!=null&&qSel(e,g));   // 표·요약: 세로축 버튼과 무관
 const qWin=g=>qWinAll(g).filter(e=>qyv(e)!=null);                              // 차트에 찍는 점
 const qavg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
@@ -347,10 +350,12 @@ const quadBg={id:'qbg',beforeDatasetsDraw(c){const x=c.scales.x,y=c.scales.y,a=c
  g.textAlign='right';if(fit(tr,a.right-px))g.fillText(tr,a.right-6,a.top+13);if(fit(br,a.right-px))g.fillText(br,a.right-6,a.bottom-7);
  g.restore();}};
 // 분홍 칸 안에서 크게 내려간 연준 발언에 이름표(최대 7개)
-const quadLbl={id:'qlb',afterDatasetsDraw(c){const g=c.ctx,a=c.chartArea,used=[],cand=[];
- c.data.datasets.forEach((d,di)=>{if(d._mean||!c.isDatasetVisible(di)||!QFED.includes(d._g))return;const m=c.getDatasetMeta(di);d.data.forEach((p,pi)=>{if(qIn(p.e)&&(QY==='dev'?p.y<=-1.5:p.y<=3))cand.push([p.y,m.data[pi],p.e]);});});
+const quadLbl={id:'qlb',afterDatasetsDraw(c){const g=c.ctx,a=c.chartArea,used=[],cand=[],seen={},solo=!qOff.warsh&&QG.every(x=>x[0]==='warsh'||qOff[x[0]]),md=e=>e.date.slice(5).replace('-','/');
+ c.data.datasets.forEach((d,di)=>{if(d._mean||!c.isDatasetVisible(di)||!(QFED.includes(d._g)||d._g==='warsh'))return;const m=c.getDatasetMeta(di);d.data.forEach((p,pi)=>{
+  if(solo){if(!seen[p.e.date]){seen[p.e.date]=1;cand.push([0,m.data[pi],p.e,md(p.e)]);}}
+  else if(qIn(p.e)&&(QY==='dev'?p.y<=-1.5:p.y<=3))cand.push([p.y,m.data[pi],p.e,nm(p.e.key)+' '+md(p.e)]);});});
  g.save();g.font='10.5px sans-serif';g.fillStyle='#3f3e3b';
- cand.sort((u,v)=>u[0]-v[0]).slice(0,7).forEach(k=>{const el=k[1],t=nm(k[2].key)+' '+k[2].date.slice(5).replace('-','/'),w=g.measureText(t).width;let x=el.x+8,y=el.y+3.5;if(x+w>a.right)x=el.x-8-w;
+ (solo?cand.reverse():cand.sort((u,v)=>u[0]-v[0]).slice(0,7)).forEach(k=>{const el=k[1],t=k[3],w=g.measureText(t).width;let x=el.x+9,y=el.y+3.5;if(solo){x=Math.max(a.left+2,Math.min(el.x-w/2,a.right-w-2));y=el.y-10;}else if(x+w>a.right)x=el.x-9-w;
   if(used.some(b=>x<b[0]+b[2]&&x+w>b[0]&&Math.abs(y-b[1])<11))return;used.push([x,y,w]);g.fillText(t,x,y);});g.restore();}};
 const C8=new Chart(document.getElementById('c8'),{type:'scatter',plugins:[quadBg,quadLbl],data:{datasets:[]},
  options:{responsive:true,maintainAspectRatio:false,animation:false,layout:{padding:{top:20}},interaction:{mode:'nearest',intersect:true},
@@ -364,12 +369,13 @@ function qStats(g){const E=qWinAll(g),I=E.filter(qIn),O=E.filter(e=>!qIn(e)),sp=
  const pi={},po={};I.forEach(e=>(pi[e.key]=pi[e.key]||[]).push(e.score));O.forEach(e=>(po[e.key]=po[e.key]||[]).push(e.score));const df=Object.keys(pi).filter(k=>po[k]).map(k=>qavg(pi[k])-qavg(po[k]));
  return {nI:I.length,nO:O.length,mI:qavg(I.map(e=>e.score)),mO:qavg(O.map(e=>e.score)),sI:qavg(sp(I)),sO:qavg(sp(O)),bI:dov(I),bO:dov(O),nsI:sp(I).length,nsO:sp(O).length,nP:df.length,dn:df.filter(v=>v<-0.25).length,sm:df.filter(v=>Math.abs(v)<=0.25).length,up:df.filter(v=>v>0.25).length,dm:qavg(df)};}
 function drawQuad(){if(!QEV.length){document.getElementById('q-card').hidden=true;return;}
- const all=qWin(null).filter(e=>!qOff[e.g7]);let x0=Infinity,x1=-Infinity,ym=0;all.forEach(e=>{const x=qxv(e);if(x<x0)x0=x;if(x>x1)x1=x;if(QY==='dev')ym=Math.max(ym,Math.abs(e.surprise));});if(x0===Infinity){x0=-10;x1=0;}
- const xmin=Math.floor(Math.min(x0,QTHR)-1),xmax=QX==='dd'?0.8:Math.ceil(Math.max(x1,0)+1),step=(xmax-xmin)/130,ds=[];
- QG.forEach(([g,lab])=>{const colr=css('--g-'+g),E=qWin(g),cnt={};
+ const pb=document.getElementById('qper');if(!pb.children.length)PRESETS.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p[0];b.onclick=()=>pbox.children[i].click();pb.appendChild(b);});
+ [...pb.children].forEach((b,i)=>b.classList.toggle('on',pbox.children[i].classList.contains('on')));document.getElementById('q-d0').value=dates[W.i0].replace(/-/g,'.');document.getElementById('q-d1').value=dates[W.i1].replace(/-/g,'.');
+ const all=qWin(null).filter(e=>!qOff[qGrp(e)]);let x0=Infinity,x1=-Infinity,ym=0;all.forEach(e=>{const x=qxv(e);if(x<x0)x0=x;if(x>x1)x1=x;if(QY==='dev')ym=Math.max(ym,Math.abs(e.surprise));});if(x0===Infinity){x0=-10;x1=0;}
+ const nw=qNow(),xmin=Math.floor(Math.min(x0,QTHR,nw==null?0:nw)-1),xmax=QX==='dd'?0.8:Math.ceil(Math.max(x1,0,nw==null?0:nw)+1),step=(xmax-xmin)/130,ds=[];
+ QG.forEach(([g,lab])=>{const colr=qCol(g),big=g==='warsh',E=qWin(g),cnt={};
   const pts=E.map(e=>{const x=qxv(e),y=qyv(e),k=x.toFixed(2)+'|'+y.toFixed(2),n=cnt[k]=(cnt[k]||0)+1;return {x:x+(n===1?0:(n%2?-1:1)*Math.floor(n/2)*step),y:y,e:e};});
-  const isW=c=>c.raw&&c.raw.e&&c.raw.e.key==='warsh';
-  ds.push({label:lab,_g:g,data:pts,hidden:!!qOff[g],pointRadius:c=>isW(c)?6.5:4.5,pointHoverRadius:8,pointBackgroundColor:hexA(colr,.72),pointBorderColor:c=>isW(c)?'#0b0b0b':'#fff',pointBorderWidth:c=>isW(c)?2.4:1,order:2});
+  ds.push({label:lab,_g:g,data:pts,hidden:!!qOff[g],pointRadius:big?6.5:4.5,pointHoverRadius:8,pointBackgroundColor:hexA(colr,big?.9:.72),pointBorderColor:'#fff',pointBorderWidth:big?1.6:1,order:big?1.5:2});
   const I=E.filter(qIn),O=E.filter(e=>!qIn(e)),m=[];
   if(O.length>=3)m.push({x:qavg(O.map(qxv)),y:qavg(O.map(qyv)),n:O.length,side:'out'});
   if(I.length>=3)m.push({x:qavg(I.map(qxv)),y:qavg(I.map(qyv)),n:I.length,side:'in'});
@@ -381,9 +387,8 @@ function drawQuad(){if(!QEV.length){document.getElementById('q-card').hidden=tru
  else{sy.min=-1;sy.max=11;sy.ticks.callback=v=>(v>=0&&v<=10)?v:'';sy.title.text='← 비둘기파(0)      발언 점수      매파(10) →';}
  C8.update();
  const sw='display:inline-block;flex:none;';
- document.getElementById('q-lg').innerHTML=QG.map(([g,lab])=>'<span class="lg'+(qOff[g]?' off':'')+'" data-g="'+g+'"><i style="'+sw+'width:9px;height:9px;border-radius:50%;background:'+css('--g-'+g)+'"></i>'+lab+'</span>').join('')
+ document.getElementById('q-lg').innerHTML=QG.map(([g,lab])=>'<span class="lg'+(qOff[g]?' off':'')+'" data-g="'+g+'"><i style="'+sw+(g==='warsh'?'width:11px;height:11px':'width:9px;height:9px')+';border-radius:50%;background:'+qCol(g)+'"></i>'+lab+'</span>').join('')
   +'<span class="lgsep">읽는 법</span><span class="lg" style="cursor:default"><i style="'+sw+'width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid #3f3e3b"></i>→<i style="'+sw+'width:9px;height:9px;border-radius:1px;transform:rotate(45deg);background:#3f3e3b"></i>집단 평균: 그 외 구간 → 하락 구간</span>'
-  +'<span class="lg" style="cursor:default"><i style="'+sw+'width:10px;height:10px;border-radius:50%;background:#b9b8b3;border:2px solid #0b0b0b"></i>워시 의장</span>'
   +'<span class="lg" style="cursor:default"><i style="'+sw+'width:9px;height:9px;border-radius:2px;background:rgba(214,40,40,.2)"></i>FED PUT 칸</span>'
   +'<span class="lg" style="cursor:default"><i style="'+sw+'width:14px;height:0;border-top:2px dashed #0b0b0b;border-radius:0;background:none"></i>지금 나스닥 위치</span>';
  document.querySelectorAll('#q-lg .lg[data-g]').forEach(s=>s.onclick=()=>{qOff[s.dataset.g]=!qOff[s.dataset.g];drawQuad();});
@@ -391,7 +396,9 @@ function drawQuad(){if(!QEV.length){document.getElementById('q-card').hidden=tru
  document.getElementById('q-sum').innerHTML='<b>연준 인사 전체</b> · 하락 구간 발언 <b>'+F.nI+'건</b> · 평소보다 비둘기 쪽 <b>'+pc(F.bI)+'</b> <span class="dim">↔</span> 그 외 구간 '+F.nO+'건 · 비둘기 쪽 '+pc(F.bO)+' · 본인 직전 수준 대비 평균 '+q2(F.sO)+' → <b>'+q2(F.sI)+'</b> <span class="dim">(PUT이 있으면 하락 구간 쪽 비율이 더 높고 평균이 더 낮음)</span>';
  const row=(lab,s,dot)=>'<tr><td>'+(dot?'<i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+dot+';margin-right:6px"></i>'+lab:'<b>'+lab+'</b>')+'</td><td>'+s.nO+' · '+f(s.mO)+'</td><td>'+s.nI+' · '+f(s.mI)+'</td><td>'+q2(s.sO)+' → '+q2(s.sI)+(s.sO!=null&&s.sI!=null?' <span class="dim">('+q2(s.sI-s.sO)+')</span>':'')+'</td><td>'+pc(s.bO)+' → '+pc(s.bI)+'</td><td>'+(s.nP?s.nP+'명: '+s.dn+' · '+s.sm+' · '+s.up+' <span class="dim">(평균 '+qfs(s.dm)+')</span>':'–')+'</td></tr>';
  document.getElementById('q-tbl').innerHTML='<tr><th>집단</th><th>그 외 구간<small>발언 수 · 평균 점수</small></th><th>하락 구간<small>발언 수 · 평균 점수</small></th><th>본인 직전 수준 대비<small>그 외 → 하락 (차이), −면 비둘기 쪽</small></th><th>평소보다 비둘기 쪽 비율<small>그 외 → 하락</small></th><th>같은 사람끼리<small>내려감 · 그대로 · 올라감</small></th></tr>'
-  +row('연준 인사 전체',F)+QG.filter(x=>!qOff[x[0]]).map(([g,lab])=>row(lab,qStats(g),css('--g-'+g))).join('');}
+  +row('연준 인사 전체',F)+QG.filter(x=>!qOff[x[0]]).map(([g,lab])=>row(lab,qStats(g),qCol(g))).join('');}
+['q-d0','q-d1'].forEach((id,j)=>{const el=document.getElementById(id);el.addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const d=parseD(el.value,dates[j?W.i1:W.i0]);let i=d?dates.findIndex(x=>x>=d):-1;
+  if(d&&i<0&&d>dates[N-1])i=N-1;if(i<0){el.classList.add('bad');return;}el.classList.remove('bad');if(j)setWindow(Math.min(W.i0,i-7),i,null);else setWindow(i,Math.max(W.i1,i+7),null);el.blur();});});
 [['qx',v=>{QX=v;}],['qy',v=>{QY=v;}],['qthr',v=>{QTHR=+v;}]].forEach(([id,set])=>document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{set(b.dataset.v);document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));drawQuad();}));
 
 // ---- 근거 비중 ----
