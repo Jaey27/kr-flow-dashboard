@@ -124,6 +124,18 @@ details.in>summary{font-size:12.5px;color:var(--text-dim)}
 <div class="ch"><canvas id="c1"></canvas></div>
 </div>
 
+<div class="card" id="q-card"><h2>사분면으로 보기: 시장이 빠질 때 말이 달라지나 (FED PUT 점검)</h2>
+<div class="note">점 = 발언 한 건, 색 = 집단. 가로 = 그 발언 직전 거래일의 나스닥 상태(발언에 주가가 반응한 것이 섞이지 않게 전날 종가 기준), 세로 = 발언 강도. 세로 실선 왼쪽이 하락 구간, 가로 실선 아래가 비둘기 쪽이라 <b>왼쪽 아래 분홍 칸이 FED PUT 칸</b>(시장이 빠졌는데 평소보다 비둘기)임. PUT이 있으면 하락 구간의 점이 아래로 쏠리고, 집단 평균(○ 그 외 구간 → ◆ 하락 구간)이 왼쪽 아래로 내려감. 평균은 한쪽에 3건 이상일 때만 그림.</div>
+<div class="row"><span class="dim" style="font-size:11.5px">가로축:</span><div class="seg" id="qx"><button type="button" data-v="dd" class="on">고점 대비 낙폭</button><button type="button" data-v="r20">직전 20거래일 수익률</button></div>
+<span class="dim" style="font-size:11.5px;margin-left:8px">세로축:</span><div class="seg" id="qy"><button type="button" data-v="dev" class="on">본인 직전 수준 대비</button><button type="button" data-v="raw">원점수</button></div>
+<span class="dim" style="font-size:11.5px;margin-left:8px">하락 구간 기준:</span><div class="seg" id="qthr"><button type="button" data-v="-5" class="on">-5% 이하</button><button type="button" data-v="-10">-10% 이하</button></div></div>
+<div class="row" id="q-lg"></div>
+<div class="ch" style="height:440px"><canvas id="c8"></canvas></div>
+<div id="q-sum" style="margin-top:8px;font-size:12.5px"></div>
+<div class="note" style="margin-top:10px">집단별로 하락 구간에서 평균이 달라졌나. 위 기간 막대와 버튼을 그대로 따름. 「본인 직전 수준 대비」 = 발언 점수 − 그 사람의 직전 수준(30일 반감기 평균). 하락 구간 쪽 숫자가 더 낮으면(괄호 안이 −) 시장이 빠질 때 평소보다 비둘기 쪽으로 말했다는 뜻. 이 값과 「비둘기 쪽 비율」(직전 수준보다 낮게 말한 발언의 비율)은 그 사람의 첫 발언처럼 직전 수준이 없는 건을 빼고 셈. 「같은 사람끼리」 = 두 구간에 모두 발언한 사람의 평균 점수가 하락 구간에서 내려감 · 그대로(±0.25 이내) · 올라감. 원점수 비교(평균 점수 · 같은 사람끼리 · 세로축 「원점수」)는 누가 매파인지 수준을 보는 용도이고, 기간이 길면 연중 추세가 섞이므로 3M 같은 짧은 기간에서 봄. 건수가 적으면 우연일 수 있음.</div>
+<div style="overflow-x:auto"><table id="q-tbl"></table></div>
+</div>
+
 <div class="card"><h2>발언 하나하나로 보기: 평균선과 나스닥 하락 구간</h2>
 <div class="note">점 = 발언 한 건의 점수(색은 톤 색과 같음). 검은 선 = 위 톤 차트에 쓰는 30일 반감기 평균. 평균선은 새 발언이 나올 때 다시 계산되는데 그때 옛 발언은 무게가 줄어 있어서, 새 발언이 평소와 같은 점수여도 선이 움직일 수 있음. 회색 음영 = 나스닥이 최근 60거래일 고점보다 기준 이상 내려와 있는 구간. 시장이 빠질 때 말이 실제로 달라졌는지는 선이 아니라 음영 안의 점으로 확인함.</div>
 <div class="row"><span class="dim" style="font-size:11.5px">인물:</span><select id="dsel"></select><span class="dim" style="font-size:11.5px;margin-left:8px">하락 구간 기준:</span><div class="seg" id="dthr"><button type="button" data-v="-5" class="on">고점 대비 -5% 이하</button><button type="button" data-v="-10">-10% 이하</button></div></div>
@@ -264,7 +276,7 @@ document.querySelectorAll('#tmode button').forEach(b=>b.onclick=()=>{TMODE=b.dat
 // ---- 발언 하나하나: 평균선 점검 + 나스닥 하락 구간 ----
 const TDI=D.market_tdays.map(d=>dates.indexOf(d)).filter(i=>i>=0),NQ=D.market.ndq||[];
 // 나스닥 60거래일 고점 대비 낙폭(%), 휴일은 직전 거래일 값
-const DDV=(function(){const o=new Array(N).fill(null),m={};TDI.forEach((i,p)=>{let mx=-Infinity;for(let q=Math.max(0,p-60);q<=p;q++){const v=NQ[TDI[q]];if(v!=null&&v>mx)mx=v;}if(NQ[i]!=null&&mx>0)m[i]=(NQ[i]/mx-1)*100;});let last=null;for(let i=0;i<N;i++){if(m[i]!=null)last=m[i];o[i]=last;}return o;})();
+const DDV=D.market.ndq_dd60||(function(){const o=new Array(N).fill(null),m={};TDI.forEach((i,p)=>{let mx=-Infinity;for(let q=Math.max(0,p-60);q<=p;q++){const v=NQ[TDI[q]];if(v!=null&&v>mx)mx=v;}if(NQ[i]!=null&&mx>0)m[i]=(NQ[i]/mx-1)*100;});let last=null;for(let i=0;i<N;i++){if(m[i]!=null)last=m[i];o[i]=last;}return o;})();
 let DTHR=-5,DSEL='bessent';
 const FEDG=['board','v26','v27','nv'];
 const DGRP={__fed:['연준 인사 전체',e=>FEDG.includes(e.g7),'fed_all'],__admin:['행정부(트럼프+베센트)',e=>e.key==='trump'||e.key==='bessent','political']};
@@ -306,6 +318,81 @@ function drawDots(){C6.data.datasets[0].data=dotPts();C6.data.datasets[1].data=d
 (function(){const cnt={};EVS.forEach(e=>cnt[e.key]=(cnt[e.key]||0)+1);const ks=Object.keys(cnt).filter(k=>cnt[k]>=3).sort((a,b)=>GO.indexOf(gOf(a))-GO.indexOf(gOf(b))||cnt[b]-cnt[a]);
  const sel=document.getElementById('dsel');sel.innerHTML=Object.keys(DGRP).map(k=>'<option value="'+k+'">'+DGRP[k][0]+'</option>').join('')+ks.map(k=>'<option value="'+k+'">'+esc(nm(k))+' · '+G7[gOf(k)]+' ('+cnt[k]+'건)</option>').join('');sel.value=DSEL;sel.onchange=()=>{DSEL=sel.value;drawDots();};
  document.querySelectorAll('#dthr button').forEach(b=>b.onclick=()=>{DTHR=+b.dataset.v;document.querySelectorAll('#dthr button').forEach(x=>x.classList.toggle('on',x===b));drawDots();});})();
+
+// ---- 사분면: 나스닥 상태 × 발언 강도 (FED PUT 점검) ----
+const QG=[['board','이사회'],['v26','26년 투표권 총재'],['v27','27년 투표권 총재'],['nv','비투표 총재'],['political','행정부(트럼프 · 베센트)'],['investor','투자자 · 은행 CEO'],['sellside','셀사이드']];
+const QFED=['board','v26','v27','nv'];
+let QX='dd',QY='dev',QTHR=-5;const qOff={investor:true,sellside:true};
+const QEV=D.events.filter(e=>e.score!=null&&e.x_dd!=null&&dates.indexOf(e.date)>=0).map(e=>Object.assign({i:dates.indexOf(e.date)},e));
+const qxv=e=>QX==='dd'?e.x_dd:e.x_r20,qyv=e=>QY==='dev'?e.surprise:e.score,qy0=()=>QY==='dev'?0:5;
+const qIn=e=>qxv(e)<=QTHR;
+const qSel=(e,g)=>g==null||(Array.isArray(g)?g.includes(e.g7):e.g7===g);
+const qWinAll=g=>QEV.filter(e=>e.i>=W.i0&&e.i<=W.i1&&qxv(e)!=null&&qSel(e,g));   // 표·요약: 세로축 버튼과 무관
+const qWin=g=>qWinAll(g).filter(e=>qyv(e)!=null);                              // 차트에 찍는 점
+const qavg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const qfs=v=>v==null?'–':(Math.abs(v)<0.05?'0.0':fs(v));
+const q2=v=>v==null?'–':(Math.abs(v)<0.005?'0.00':(v>0?'+':'')+v.toFixed(2));
+const hexA=(h,a)=>{const n=parseInt(h.replace('#',''),16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')';};
+const qNow=()=>{const a=QX==='dd'?D.market.ndq_dd60:D.market.ndq_r20;return a?a[W.i1]:null;};
+const quadBg={id:'qbg',beforeDatasetsDraw(c){const x=c.scales.x,y=c.scales.y,a=c.chartArea,g=c.ctx,px=Math.max(a.left,Math.min(a.right,x.getPixelForValue(QTHR))),py=y.getPixelForValue(qy0()),dv=QY==='dev';
+ g.save();g.fillStyle='rgba(214,40,40,.075)';g.fillRect(a.left,py,px-a.left,a.bottom-py);
+ g.strokeStyle='rgba(0,0,0,.55)';g.lineWidth=1;g.beginPath();g.moveTo(px,a.top);g.lineTo(px,a.bottom);g.moveTo(a.left,py);g.lineTo(a.right,py);g.stroke();
+ if(QX==='r20'){const p0=x.getPixelForValue(0);g.setLineDash([2,3]);g.strokeStyle='rgba(0,0,0,.3)';g.beginPath();g.moveTo(p0,a.top);g.lineTo(p0,a.bottom);g.stroke();g.setLineDash([]);}
+ const nv=qNow();if(nv!=null){const pn=x.getPixelForValue(nv);if(pn>=a.left&&pn<=a.right){g.setLineDash([5,3]);g.strokeStyle='#0b0b0b';g.lineWidth=1.2;g.beginPath();g.moveTo(pn,a.top);g.lineTo(pn,a.bottom);g.stroke();g.setLineDash([]);
+  g.fillStyle='#0b0b0b';g.font='700 11px sans-serif';const t=dates[W.i1].slice(5).replace('-','/')+' 현재 '+fs(nv)+'%',tw=g.measureText(t).width;g.fillText(t,Math.max(a.left,Math.min(pn-tw/2,a.right-tw)),a.top-6);}}
+ g.font='11px sans-serif';const put='하락 구간 · '+(dv?'평소보다 비둘기':'비둘기')+' = FED PUT 칸',tl='하락 구간 · '+(dv?'평소보다 매파':'매파'),tr='그 외 구간 · '+(dv?'평소보다 매파':'매파'),br='그 외 구간 · '+(dv?'평소보다 비둘기':'비둘기');
+ const fit=(t,w)=>g.measureText(t).width+14<w;
+ g.fillStyle='rgba(176,30,30,.95)';if(fit(put,px-a.left))g.fillText(put,a.left+6,a.bottom-7);else if(fit('FED PUT 칸',px-a.left))g.fillText('FED PUT 칸',a.left+6,a.bottom-7);
+ g.fillStyle='#6f6e69';if(fit(tl,px-a.left))g.fillText(tl,a.left+6,a.top+13);
+ g.textAlign='right';if(fit(tr,a.right-px))g.fillText(tr,a.right-6,a.top+13);if(fit(br,a.right-px))g.fillText(br,a.right-6,a.bottom-7);
+ g.restore();}};
+// 분홍 칸 안에서 크게 내려간 연준 발언에 이름표(최대 7개)
+const quadLbl={id:'qlb',afterDatasetsDraw(c){const g=c.ctx,a=c.chartArea,used=[],cand=[];
+ c.data.datasets.forEach((d,di)=>{if(d._mean||!c.isDatasetVisible(di)||!QFED.includes(d._g))return;const m=c.getDatasetMeta(di);d.data.forEach((p,pi)=>{if(qIn(p.e)&&(QY==='dev'?p.y<=-1.5:p.y<=3))cand.push([p.y,m.data[pi],p.e]);});});
+ g.save();g.font='10.5px sans-serif';g.fillStyle='#3f3e3b';
+ cand.sort((u,v)=>u[0]-v[0]).slice(0,7).forEach(k=>{const el=k[1],t=nm(k[2].key)+' '+k[2].date.slice(5).replace('-','/'),w=g.measureText(t).width;let x=el.x+8,y=el.y+3.5;if(x+w>a.right)x=el.x-8-w;
+  if(used.some(b=>x<b[0]+b[2]&&x+w>b[0]&&Math.abs(y-b[1])<11))return;used.push([x,y,w]);g.fillText(t,x,y);});g.restore();}};
+const C8=new Chart(document.getElementById('c8'),{type:'scatter',plugins:[quadBg,quadLbl],data:{datasets:[]},
+ options:{responsive:true,maintainAspectRatio:false,animation:false,layout:{padding:{top:20}},interaction:{mode:'nearest',intersect:true},
+  plugins:{legend:{display:false},tooltip:{callbacks:{
+   title:t=>{if(!t.length)return '';const d=t[0].dataset,r=t[0].raw;return d._mean?(d.label+' 평균'):(r.e.date+' · '+nm(r.e.key)+(roleOf(r.e.key)?' ('+roleOf(r.e.key)+')':''));},
+   label:t=>{const d=t.dataset,r=t.raw;if(d._mean)return (r.side==='in'?'하락 구간 ':'그 외 구간 ')+r.n+'건 · 가로 평균 '+fs(r.x)+'% · 세로 평균 '+(QY==='dev'?fs(r.y):r.y.toFixed(1));
+    const e=r.e;return ['점수 '+e.score+(e.surprise==null?'':' · 본인 직전 수준 대비 '+fs(e.surprise)),'나스닥(발언 전 거래일): 고점 대비 '+fs(e.x_dd)+'%'+(e.x_r20==null?'':' · 직전 20거래일 '+fs(e.x_r20)+'%')];},
+   afterLabel:t=>t.dataset._mean?[]:wrapKr(KR[t.raw.e.id],34)}}},
+  scales:{x:{type:'linear',title:{display:true,text:''},grid:{color:'rgba(0,0,0,.06)'},ticks:{callback:v=>Number.isInteger(v)?v+'%':''}},y:{title:{display:true,text:''},grid:{color:'rgba(0,0,0,.06)'},ticks:{stepSize:1}}}}});
+function qStats(g){const E=qWinAll(g),I=E.filter(qIn),O=E.filter(e=>!qIn(e)),sp=a=>a.filter(e=>e.surprise!=null).map(e=>e.surprise),dov=a=>{const s=sp(a);return s.length?s.filter(v=>v<0).length/s.length*100:null;};
+ const pi={},po={};I.forEach(e=>(pi[e.key]=pi[e.key]||[]).push(e.score));O.forEach(e=>(po[e.key]=po[e.key]||[]).push(e.score));const df=Object.keys(pi).filter(k=>po[k]).map(k=>qavg(pi[k])-qavg(po[k]));
+ return {nI:I.length,nO:O.length,mI:qavg(I.map(e=>e.score)),mO:qavg(O.map(e=>e.score)),sI:qavg(sp(I)),sO:qavg(sp(O)),bI:dov(I),bO:dov(O),nsI:sp(I).length,nsO:sp(O).length,nP:df.length,dn:df.filter(v=>v<-0.25).length,sm:df.filter(v=>Math.abs(v)<=0.25).length,up:df.filter(v=>v>0.25).length,dm:qavg(df)};}
+function drawQuad(){if(!QEV.length){document.getElementById('q-card').hidden=true;return;}
+ const all=qWin(null).filter(e=>!qOff[e.g7]);let x0=Infinity,x1=-Infinity,ym=0;all.forEach(e=>{const x=qxv(e);if(x<x0)x0=x;if(x>x1)x1=x;if(QY==='dev')ym=Math.max(ym,Math.abs(e.surprise));});if(x0===Infinity){x0=-10;x1=0;}
+ const xmin=Math.floor(Math.min(x0,QTHR)-1),xmax=QX==='dd'?0.8:Math.ceil(Math.max(x1,0)+1),step=(xmax-xmin)/130,ds=[];
+ QG.forEach(([g,lab])=>{const colr=css('--g-'+g),E=qWin(g),cnt={};
+  const pts=E.map(e=>{const x=qxv(e),y=qyv(e),k=x.toFixed(2)+'|'+y.toFixed(2),n=cnt[k]=(cnt[k]||0)+1;return {x:x+(n===1?0:(n%2?-1:1)*Math.floor(n/2)*step),y:y,e:e};});
+  const isW=c=>c.raw&&c.raw.e&&c.raw.e.key==='warsh';
+  ds.push({label:lab,_g:g,data:pts,hidden:!!qOff[g],pointRadius:c=>isW(c)?6.5:4.5,pointHoverRadius:8,pointBackgroundColor:hexA(colr,.72),pointBorderColor:c=>isW(c)?'#0b0b0b':'#fff',pointBorderWidth:c=>isW(c)?2.4:1,order:2});
+  const I=E.filter(qIn),O=E.filter(e=>!qIn(e)),m=[];
+  if(O.length>=3)m.push({x:qavg(O.map(qxv)),y:qavg(O.map(qyv)),n:O.length,side:'out'});
+  if(I.length>=3)m.push({x:qavg(I.map(qxv)),y:qavg(I.map(qyv)),n:I.length,side:'in'});
+  ds.push({label:lab,_g:g,_mean:true,type:'line',data:m,hidden:!!qOff[g],showLine:true,borderColor:colr,borderWidth:3,pointStyle:m.map(p=>p.side==='in'?'rectRot':'circle'),pointRadius:m.map(p=>p.side==='in'?8:6),pointHoverRadius:11,
+   pointBackgroundColor:m.map(p=>p.side==='in'?colr:'#fff'),pointBorderColor:m.map(p=>p.side==='in'?'#fff':colr),pointBorderWidth:m.map(p=>p.side==='in'?2:3),order:1});});
+ C8.data.datasets=ds;const sx=C8.options.scales.x,sy=C8.options.scales.y;sx.min=xmin;sx.max=xmax;
+ sx.title.text=QX==='dd'?'← 깊은 하락      나스닥 60거래일 고점 대비 낙폭 (발언 전 거래일 종가, %)':'← 하락      나스닥 직전 20거래일 수익률 (발언 전 거래일 종가, %)      상승 →';
+ if(QY==='dev'){const m=Math.max(3,Math.ceil(ym+0.3));sy.min=-m;sy.max=m;sy.ticks.callback=v=>(v>0?'+':'')+v;sy.title.text='← 평소보다 비둘기      본인 직전 수준 대비 (점)      평소보다 매파 →';}
+ else{sy.min=-1;sy.max=11;sy.ticks.callback=v=>(v>=0&&v<=10)?v:'';sy.title.text='← 비둘기파(0)      발언 점수      매파(10) →';}
+ C8.update();
+ const sw='display:inline-block;flex:none;';
+ document.getElementById('q-lg').innerHTML=QG.map(([g,lab])=>'<span class="lg'+(qOff[g]?' off':'')+'" data-g="'+g+'"><i style="'+sw+'width:9px;height:9px;border-radius:50%;background:'+css('--g-'+g)+'"></i>'+lab+'</span>').join('')
+  +'<span class="lgsep">읽는 법</span><span class="lg" style="cursor:default"><i style="'+sw+'width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid #3f3e3b"></i>→<i style="'+sw+'width:9px;height:9px;border-radius:1px;transform:rotate(45deg);background:#3f3e3b"></i>집단 평균: 그 외 구간 → 하락 구간</span>'
+  +'<span class="lg" style="cursor:default"><i style="'+sw+'width:10px;height:10px;border-radius:50%;background:#b9b8b3;border:2px solid #0b0b0b"></i>워시 의장</span>'
+  +'<span class="lg" style="cursor:default"><i style="'+sw+'width:9px;height:9px;border-radius:2px;background:rgba(214,40,40,.2)"></i>FED PUT 칸</span>'
+  +'<span class="lg" style="cursor:default"><i style="'+sw+'width:14px;height:0;border-top:2px dashed #0b0b0b;border-radius:0;background:none"></i>지금 나스닥 위치</span>';
+ document.querySelectorAll('#q-lg .lg[data-g]').forEach(s=>s.onclick=()=>{qOff[s.dataset.g]=!qOff[s.dataset.g];drawQuad();});
+ const f=v=>v==null?'–':v.toFixed(1),pc=v=>v==null?'–':Math.round(v)+'%',F=qStats(QFED);
+ document.getElementById('q-sum').innerHTML='<b>연준 인사 전체</b> · 하락 구간 발언 <b>'+F.nI+'건</b> · 평소보다 비둘기 쪽 <b>'+pc(F.bI)+'</b> <span class="dim">↔</span> 그 외 구간 '+F.nO+'건 · 비둘기 쪽 '+pc(F.bO)+' · 본인 직전 수준 대비 평균 '+q2(F.sO)+' → <b>'+q2(F.sI)+'</b> <span class="dim">(PUT이 있으면 하락 구간 쪽 비율이 더 높고 평균이 더 낮음)</span>';
+ const row=(lab,s,dot)=>'<tr><td>'+(dot?'<i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+dot+';margin-right:6px"></i>'+lab:'<b>'+lab+'</b>')+'</td><td>'+s.nO+' · '+f(s.mO)+'</td><td>'+s.nI+' · '+f(s.mI)+'</td><td>'+q2(s.sO)+' → '+q2(s.sI)+(s.sO!=null&&s.sI!=null?' <span class="dim">('+q2(s.sI-s.sO)+')</span>':'')+'</td><td>'+pc(s.bO)+' → '+pc(s.bI)+'</td><td>'+(s.nP?s.nP+'명: '+s.dn+' · '+s.sm+' · '+s.up+' <span class="dim">(평균 '+qfs(s.dm)+')</span>':'–')+'</td></tr>';
+ document.getElementById('q-tbl').innerHTML='<tr><th>집단</th><th>그 외 구간<small>발언 수 · 평균 점수</small></th><th>하락 구간<small>발언 수 · 평균 점수</small></th><th>본인 직전 수준 대비<small>그 외 → 하락 (차이), −면 비둘기 쪽</small></th><th>평소보다 비둘기 쪽 비율<small>그 외 → 하락</small></th><th>같은 사람끼리<small>내려감 · 그대로 · 올라감</small></th></tr>'
+  +row('연준 인사 전체',F)+QG.filter(x=>!qOff[x[0]]).map(([g,lab])=>row(lab,qStats(g),css('--g-'+g))).join('');}
+[['qx',v=>{QX=v;}],['qy',v=>{QY=v;}],['qthr',v=>{QTHR=+v;}]].forEach(([id,set])=>document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{set(b.dataset.v);document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));drawQuad();}));
 
 // ---- 근거 비중 ----
 const S3=[['infl','인플레','--s1'],['labor','고용·성장','--s2'],['fin','금융안정·신용','--s3'],['ai','그중 AI 조달 위험·자본 경쟁','--s4']];
@@ -498,7 +585,7 @@ function setWindow(a,b,preset){a=Math.max(0,Math.min(a,N-2));b=Math.max(a+7,Math
  document.getElementById('range-label').textContent=(b-a+1)+'일';
  drawOverview();drawTiles();
  [C1,C3].forEach(c=>{c.options.scales.x.min=a;c.options.scales.x.max=b;});after1(C1);after3(C3);C1.update();C3.update();drawWoW();
- drawDots();drawHM();drawAI();drawInfl();drawBT();render();
+ drawQuad();drawDots();drawHM();drawAI();drawInfl();drawBT();render();
  const n=D.items.filter(i=>inW(i.date)).length;document.getElementById('led-n').textContent='이 기간 '+n+'건 · 그룹·인물·근거·월로 거르기';}
 function onSlide(e){let a=+r0.value,b=+r1.value;if(b-a<7){if(e.target===r0)a=Math.max(0,b-7);else b=Math.min(N-1,a+7);}setWindow(a,b,null);}
 r0.addEventListener('input',onSlide);r1.addEventListener('input',onSlide);

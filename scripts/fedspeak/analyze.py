@@ -75,6 +75,18 @@ def g7(it) -> str:
     return r["group"]
 
 
+def ndq_state() -> pd.DataFrame:
+    """나스닥 종합(Yahoo 일봉 2년치) 거래일별 상태: 60거래일 고점 대비 낙폭(%), 직전 20거래일 수익률(%).
+    START 이전 이력까지 써서 연초에도 창이 다 찬다."""
+    fp = HERE / "market" / "IXIC.json"
+    if not fp.exists():
+        return pd.DataFrame(columns=["ndq_dd60", "ndq_r20"])
+    z = json.loads(fp.read_text(encoding="utf-8"))["chart"]["result"][0]
+    s = pd.Series({pd.Timestamp(t, unit="s").normalize(): c for t, c in zip(z["timestamp"], z["indicators"]["quote"][0]["close"]) if c})
+    s = s[~s.index.duplicated(keep="last")].sort_index()
+    return pd.DataFrame({"ndq_dd60": (s / s.rolling(61, min_periods=1).max() - 1) * 100, "ndq_r20": (s / s.shift(20) - 1) * 100})
+
+
 def load_market():
     m = json.loads((REPO / "data" / "macro.json").read_text(encoding="utf-8"))
     df = pd.DataFrame(m["series"], index=pd.to_datetime(m["dates"]))
@@ -100,6 +112,9 @@ def load_market():
             s = pd.Series({pd.Timestamp(t, unit="s").normalize(): c for t, c in zip(z["timestamp"], z["indicators"]["quote"][0]["close"]) if c})
             s = s[~s.index.duplicated(keep="last")]
             out[col] = s.reindex(out.index.union(s.index)).ffill().reindex(out.index)
+    ns = ndq_state()
+    for col in ns.columns:
+        out[col] = ns[col].reindex(out.index.union(ns.index)).ffill().reindex(out.index)
     out["y2"] = pd.to_numeric(df["y2"], errors="coerce")
     out["kospi"] = pd.to_numeric(df["kospi"], errors="coerce") if "kospi" in df else np.nan  # 코스피 종가(대시보드 flows.json 경유)
     out["brent"] = pd.to_numeric(df["brent"], errors="coerce") if "brent" in df else np.nan  # Brent 선물(대시보드 macro.json)
@@ -392,6 +407,13 @@ def main() -> None:
         row["fomc_day"] = "FOMC" in row["rel"]
         ev.append(row)
     E = pd.DataFrame(ev)
+
+    ns = ndq_state()  # 발언 직전 거래일 기준 나스닥 상태(사분면 카드)
+    if not E.empty and not ns.empty:
+        pos = ns.index.searchsorted(pd.to_datetime(E["t0"]), side="left") - 1
+        for col, nm_ in (("ndq_dd60", "x_dd"), ("ndq_r20", "x_r20")):
+            v = ns[col].to_numpy()
+            E[nm_] = [np.nan if (p < 0 or np.isnan(v[p])) else round(float(v[p]), 2) for p in pos]
 
     base = {c: float(mk.loc[tdays, c].abs().mean()) for c in ("d_dec", "d_y2")}
 
