@@ -137,7 +137,7 @@ details.in>summary{font-size:12.5px;color:var(--text-dim)}
 <div style="overflow-x:auto"><table id="q-tbl"></table></div>
 </div>
 
-<div class="card"><h2>발언 하나하나로 보기: 평균선과 나스닥 하락 구간</h2>
+<div class="card"><details id="d-dots"><summary>발언 하나하나로 보기: 평균선과 나스닥 하락 구간<small>인물 한 명씩 · 평균선의 착시 점검</small></summary>
 <div class="note">점 = 발언 한 건의 점수(색은 톤 색과 같음). 검은 선 = 위 톤 차트에 쓰는 30일 반감기 평균. 평균선은 새 발언이 나올 때 다시 계산되는데 그때 옛 발언은 무게가 줄어 있어서, 새 발언이 평소와 같은 점수여도 선이 움직일 수 있음. 회색 음영 = 나스닥이 최근 60거래일 고점보다 기준 이상 내려와 있는 구간. 시장이 빠질 때 말이 실제로 달라졌는지는 선이 아니라 음영 안의 점으로 확인함.</div>
 <div class="row"><span class="dim" style="font-size:11.5px">인물:</span><select id="dsel"></select><span class="dim" style="font-size:11.5px;margin-left:8px">하락 구간 기준:</span><div class="seg" id="dthr"><button type="button" data-v="-5" class="on">고점 대비 -5% 이하</button><button type="button" data-v="-10">-10% 이하</button></div></div>
 <div class="row"><span class="lg" style="cursor:default"><i style="width:9px;height:9px;border-radius:50%;background:#c38280;border:1px solid #0b0b0b"></i>발언 한 건</span><span class="lg" style="cursor:default"><i style="background:#0b0b0b"></i>30일 반감기 평균</span><span class="lg sq" style="cursor:default"><i style="background:rgba(0,0,0,.16)"></i>나스닥 하락 구간</span></div>
@@ -148,7 +148,7 @@ details.in>summary{font-size:12.5px;color:var(--text-dim)}
 <details class="in" style="margin-top:10px"><summary>하락 구간에서 누가 달라졌나 (인물별 표)</summary>
 <div class="note" style="margin-top:4px">위 기간 막대와 하락 구간 기준을 그대로 따름. 「본인 직전 수준 대비」가 -면 하락 구간에서 평소보다 비둘기 쪽으로 말했다는 뜻. 하락 구간과 그 외 구간에 각각 2건 이상 발언한 사람만 넣었고, 행을 누르면 위 차트가 그 사람으로 바뀜. 건수가 적으면 우연일 수 있음.</div>
 <div style="overflow-x:auto"><table id="dots-tbl"></table></div></details>
-</div>
+</details></div>
 
 <div class="card"><details id="d-hm"><summary>누가 언제 어떤 톤이었나<small>그룹 이름을 누르면 펼쳐짐</small></summary>
 <div class="note">칸 = 그 주 발언의 평균 점수(칸 안 숫자 = 평균 점수 0~10, 색이 진할수록 강함. 발언 건수는 칸에 마우스를 올리면 보임). 점선 칸 = 금리 언급 없는 발언(신용·AI만). 빈 칸 = 확인된 발언 없음. 칸을 누르면 맨 아래 원장이 그 인물·그 주로 걸러져 열림. 맨 오른쪽 = 현재 수준.</div>
@@ -316,6 +316,7 @@ function drawDots(){C6.data.datasets[0].data=dotPts();C6.data.datasets[1].data=d
  const s=ddStats(DSEL),f=v=>v==null?'–':v.toFixed(1);
  document.getElementById('dots-sum').innerHTML='<b>'+esc(dName(DSEL))+'</b> · 하락 구간(음영 '+s.dS+'일) 발언 <b>'+s.nS+'건</b> · 평균 <b>'+f(s.mS)+'</b> · 30일당 '+f(s.fS)+'건'+(s.nsp?' · 본인 직전 수준 대비 '+fs(s.sp):'')+' <span class="dim">↔</span> 그 외 구간 '+s.nN+'건 · 평균 '+f(s.mN)+' · 30일당 '+f(s.fN)+'건';
  drawDotsTbl();}
+document.getElementById('d-dots').addEventListener('toggle',e=>{if(e.target.open){C6.resize();C7.resize();drawDots();}});
 (function(){const cnt={};EVS.forEach(e=>cnt[e.key]=(cnt[e.key]||0)+1);const ks=Object.keys(cnt).filter(k=>cnt[k]>=3).sort((a,b)=>GO.indexOf(gOf(a))-GO.indexOf(gOf(b))||cnt[b]-cnt[a]);
  const sel=document.getElementById('dsel');sel.innerHTML=Object.keys(DGRP).map(k=>'<option value="'+k+'">'+DGRP[k][0]+'</option>').join('')+ks.map(k=>'<option value="'+k+'">'+esc(nm(k))+' · '+G7[gOf(k)]+' ('+cnt[k]+'건)</option>').join('');sel.value=DSEL;sel.onchange=()=>{DSEL=sel.value;drawDots();};
  document.querySelectorAll('#dthr button').forEach(b=>b.onclick=()=>{DTHR=+b.dataset.v;document.querySelectorAll('#dthr button').forEach(x=>x.classList.toggle('on',x===b));drawDots();});})();
