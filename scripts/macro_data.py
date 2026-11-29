@@ -308,6 +308,7 @@ def main() -> int:
     acm, s_acm = cached("acm", fetch_acm, a.offline)
     brent, s_br = cached("brent", lambda: fetch_yahoo("BZ=F"), a.offline)
     krw, s_krw = cached("usdkrw", lambda: fetch_yahoo("KRW=X"), a.offline)
+    nq, s_nq = cached("nasdaq", lambda: fetch_yahoo("^IXIC"), a.offline)   # 연준 기대 카드 보조선(기본 꺼짐)
     live, s_live = cached("cnbc", fetch_cnbc, a.offline)
     fed, s_fed = cached("fed", fetch_fed, a.offline)
     dec = run_decompose(a.offline)
@@ -318,7 +319,7 @@ def main() -> int:
     if acm is not None:
         df = df.join(acm, how="left")
     # Brent·원/달러는 거래일이 달라 '그 날짜 이전 마지막 값'으로 맞춘다
-    for name, s in (("brent", brent), ("usdkrw", krw)):
+    for name, s in (("brent", brent), ("usdkrw", krw), ("nasdaq", nq)):
         if s is not None:
             df[name] = s.reindex(idx.union(s.index)).ffill().reindex(idx)
     try:
