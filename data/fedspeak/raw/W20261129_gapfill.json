@@ -1,0 +1,100 @@
+{
+  "collector": "W5",
+  "speakers_covered": [
+    "Goldman Sachs",
+    "Deutsche Bank",
+    "John Williams",
+    "Scott Bessent",
+    "Donald Trump",
+    "Bill Ackman",
+    "Bank of America",
+    "J.P. Morgan",
+    "Mohamed El-Erian",
+    "Austan Goolsbee"
+  ],
+  "items": [
+    {
+      "date": "2026-11-23",
+      "time_et": null,
+      "date_basis": "event",
+      "speaker": "John Williams",
+      "role": "President, Federal Reserve Bank of New York",
+      "occasion": "Remarks to reporters after The Economic Mixdown speech, University of Mount Saint Vincent (Investopedia report)",
+      "type": "other",
+      "source_url": "https://finance.yahoo.com/economy/policy/articles/high-inflation-strong-gdp-reports-140546039.html",
+      "source_tier": "news_direct_quote",
+      "quote": "I would not exclude moving at consecutive meetings at all, if that was what was needed",
+      "summary": "After his speech Williams told reporters he could see the committee implementing multiple rate hikes in the coming months and would not rule out hiking at consecutive meetings if needed. The speech itself called for tightening over time without naming December.",
+      "score": 1,
+      "score_basis": "own_stance",
+      "score_note": "Open to back-to-back hikes but conditional ('if that was what was needed'); +1 not +2.",
+      "drivers": [
+        "inflation"
+      ],
+      "tool": "rates",
+      "ai_quote": null
+    },
+    {
+      "date": "2026-11-23",
+      "time_et": null,
+      "date_basis": "article",
+      "speaker": "Goldman Sachs economists (research note led by David Mericle)",
+      "role": "Chief US economist, Goldman Sachs",
+      "occasion": "Research note on tighter financial conditions (Investing.com report)",
+      "type": "client_note",
+      "source_url": "https://finance.yahoo.com/economy/policy/articles/could-tighter-financial-conditions-mean-124320141.html",
+      "source_tier": "news_direct_quote",
+      "quote": "further tightening -- especially if it is led by a deterioration in risk sentiment or is connected to concerns about a pullback in artificial intelligence spending -- could displace rate hikes next year",
+      "summary": "Goldman's financial conditions index tightened about 100bp in 2026, all since early September and 40bp in the last week, a possible 0.5pp drag on 2027 GDP. A second hike in December is 'a near certainty' and a third in March is still expected, but further hikes are 'more uncertain' and tightening led by risk sentiment or an AI spending pullback could displace them.",
+      "score": 1,
+      "score_basis": "forecast",
+      "score_note": "Forecasts December and March hikes, but stresses that tighter conditions could replace later hikes; +1 not +2.",
+      "drivers": [
+        "financial_stability_credit",
+        "growth",
+        "inflation"
+      ],
+      "tool": "rates",
+      "ai_quote": null,
+      "group": "sellside"
+    },
+    {
+      "date": "2026-11-25",
+      "time_et": null,
+      "date_basis": "article",
+      "speaker": "Deutsche Bank economists",
+      "role": "Economists, Deutsche Bank",
+      "occasion": "Weekly note quoted by Reuters ('Fed policymakers at odds over causes of high inflation')",
+      "type": "client_note",
+      "source_url": "https://finance.yahoo.com/economy/policy/articles/fed-policymakers-odds-over-causes-110139696.html",
+      "source_tier": "news_direct_quote",
+      "quote": "with the debate increasingly centered on the pace, size and total magnitude of additional tightening rather than whether further rate increases are needed",
+      "summary": "Deutsche Bank economists say Fed communication keeps leaning hawkish and the October minutes show a hiking bias, with officials seeing elevated inflation risk from resilient demand, accommodative financial conditions before the selloff, and AI investment outstripping capacity. The debate is about how fast and how far to tighten, not whether.",
+      "score": 1,
+      "score_basis": "forecast",
+      "score_note": "Reads the Fed as set on more tightening; no meeting or size in the quoted text, so +1.",
+      "drivers": [
+        "inflation",
+        "growth"
+      ],
+      "tool": "rates",
+      "ai_quote": null,
+      "group": "sellside"
+    }
+  ],
+  "unverified": [
+    {
+      "date": "2026-11-28",
+      "speaker": "BofA Global Research",
+      "what": "2027 outlook: three more 25bp hikes in December, January and March; only journalist paraphrase on the page, no direct quote",
+      "url": "https://finance.yahoo.com/economy/articles/bofa-2027-outlook-u-economy-143223527.html"
+    },
+    {
+      "date": "2026-11-25",
+      "speaker": "J.P. Morgan strategists (Dubravko Lakos-Bujas)",
+      "what": "2027 equity outlook says JPM expects three Fed hikes before April; Fed part is paraphrase only",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-headed-14-gain-132300836.html"
+    }
+  ],
+  "coverage_notes": "Gap check 2026-11-21..28 with StockNow news search plus direct page reads. Re-reports of items already in the ledger (not added): Bessent Face the Nation 11/22 (24/7 Wall St 11/24, TheStreet 11/26), Ackman X post 11/22, Cook 11/20 speech, Feroli JPM note 11/19, Williams speech 11/23. Trump 'inflation helps pay down debt' was a Time interview in October (outside window). Goolsbee PBS/Fox Business remarks are from mid-November and already covered. El-Erian 11/25 CNBC and Morgan Stanley 2027 outlook had no Fed rate view. FOMC blackout began 11/28."
+}

@@ -79,7 +79,7 @@ def merge() -> None:
                 it["source_tier"] = "full_interview_transcript"
             it["key"] = key_of(it.get("speaker", ""))
             r = ROSTER.get(it["key"])
-            grp = r["group"] if r else ("sellside" if col in ("A10", "B10") else "investor")
+            grp = r["group"] if r else (it.get("group") if it.get("group") in ("investor", "sellside") else ("sellside" if col in ("A10", "B10") else "investor"))  # 주간 W4처럼 투자자·셀사이드 섞인 묶음은 raw에 group을 적음
             it["group"] = grp
             items.append(it)
         for u in d.get("unverified", []):

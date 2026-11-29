@@ -238,5 +238,11 @@
  "e0b96b1ffe": {
   "score": -1,
   "note": "더 큰 인하 대신 '중립까지만'으로 물러섬 → −1"
+ },
+ "ba737bbde9": {
+  "ai_side": "watch"
+ },
+ "1b0096abec": {
+  "ai_side": "demand"
  }
 }
