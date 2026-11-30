@@ -1,8 +1,6 @@
 {
- "fetched_at": "2026-11-30T15:44:00+09:00",
- "prov": [
-  "2026-11-30"
- ],
+ "fetched_at": "2026-11-30T18:34:41+09:00",
+ "prov": [],
  "rows": {
   "2024-10-02": {
    "bank": -13.09,
@@ -7356,17 +7354,17 @@
   },
   "2026-11-30": {
    "bank": 61.54,
-   "etc_corp": 8548.05,
-   "etc_fin": 130.3,
-   "etc_foreign": -94.9,
-   "fin_invest": -17159.59,
-   "foreign": 28856.96,
-   "indiv": -27063.23,
-   "inst": -10341.78,
-   "insurance": -51.67,
+   "etc_corp": 8559.08,
+   "etc_fin": 128.73,
+   "etc_foreign": -112.48,
+   "fin_invest": -17223.21,
+   "foreign": 29371.65,
+   "indiv": -27692.15,
+   "inst": -10238.58,
+   "insurance": -52.7,
    "pension": 2453.0,
-   "private_fund": -20.47,
-   "trust": 4245.1
+   "private_fund": -20.77,
+   "trust": 4414.83
   }
  }
 }
