@@ -1,0 +1,39 @@
+{
+ "collector": "W5",
+ "speakers_covered": [
+  "Nomura"
+ ],
+ "items": [
+  {
+   "date": "2026-12-02",
+   "time_et": null,
+   "date_basis": "article",
+   "speaker": "Jeremy Schwartz",
+   "role": "Chief US economist, Nomura",
+   "occasion": "Reuters economist poll on the Fed path (Nov 30 to Dec 2)",
+   "type": "client_note",
+   "source_url": "https://finance.yahoo.com/news/fed-raise-interest-rates-month-122411280.html",
+   "source_tier": "news_direct_quote",
+   "quote": "We're currently forecasting December and March hikes.",
+   "summary": "Schwartz says the Fed has headroom to tighten more and will have to follow through; Nomura forecasts December and March hikes with January a close call. He adds the Fed is not especially serious about returning inflation to 2% quickly.",
+   "score": 1,
+   "score_basis": "forecast",
+   "score_note": "Forecast of two more 25bp hikes; forecast not a demand, so +1.",
+   "drivers": [
+    "inflation"
+   ],
+   "tool": "rates",
+   "ai_quote": null,
+   "group": "sellside"
+  }
+ ],
+ "unverified": [
+  {
+   "date": "2026-12-03",
+   "speaker": "Reuters factbox (BofA, DB, JPM, Nomura, Barclays, MS, UBS, GS, Citi, Wells)",
+   "what": "2027 rate-path table only, no direct quotes",
+   "url": "https://finance.yahoo.com/economy/policy/articles/factbox-wall-st-brokerages-expect-122155060.html"
+  }
+ ],
+ "coverage_notes": "Gap check via StockNow search_news 11/23-12/04 + in-app browser. Ackman 11/23-12/02 articles and Bessent 11/24-11/27 articles all recycle the 11/22 X post / CBS interview already in ledger. Goolsbee 11/26 article recycles 11/10 and 11/19 remarks."
+}

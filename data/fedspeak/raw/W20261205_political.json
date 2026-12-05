@@ -1,0 +1,33 @@
+{
+  "collector": "W3",
+  "speakers_covered": [
+    "Donald Trump",
+    "Scott Bessent"
+  ],
+  "items": [
+    {
+      "date": "2026-12-03",
+      "time_et": null,
+      "date_basis": "event",
+      "speaker": "Donald Trump",
+      "role": "President",
+      "occasion": "Bill-signing ceremony, Interior Department, Washington (remarks on Warsh call and Fed)",
+      "type": "statement",
+      "source_url": "https://www.foxbusiness.com/politics/trump-dismisses-feds-inflation-yips-says-strong-economy-demands-lower-rates.amp",
+      "source_tier": "news_direct_quote",
+      "quote": "No, now we should lower interest rates.",
+      "summary": "Trump said Fed Chair Warsh phoned him to praise the economy, predicted Warsh would argue rates must rise, and said the Fed should instead lower rates. He called the Fed's tightening mindset 'inflation yips' and said a great economy can reduce inflation. Pre-FOMC (Dec 8-9) pressure during the blackout.",
+      "score": -2,
+      "score_basis": "should",
+      "score_note": "Explicit call to lower rates now, in response to expected hike.",
+      "drivers": [
+        "growth",
+        "political"
+      ],
+      "tool": "rates",
+      "ai_quote": null
+    }
+  ],
+  "unverified": [],
+  "coverage_notes": "Window 2026-11-23 to 2026-12-04. Only one Trump item found with a verified quote; no Truth Social post on rates found in window via search (latest found: 2026-09-16, outside window). Bessent: no new in-window statements found; CBS Face the Nation 11/22 already in ledger; CNBC 11/20 and 11/13 are before window. Search tool coverage of transcripts is limited; whitehouse.gov/treasury.gov/CNBC transcripts for 11/24-12/04 not found. Unverified secondary report (Seoul Economic Daily, AI-translated) of same Dec 3 remarks not used."
+}

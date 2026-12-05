@@ -1,0 +1,7 @@
+{
+  "collector": "W1",
+  "speakers_covered": ["Kevin Warsh", "Philip Jefferson", "Michelle Bowman", "Christopher Waller", "Michael Barr", "Lisa Cook", "Jerome Powell"],
+  "items": [],
+  "unverified": [],
+  "coverage_notes": "Window 2026-11-23 to 2026-12-04. Official 2026 speeches index (federalreserve.gov/newsevents/2026-speeches.htm, fetched 2026-12-05) lists no Board speeches in the window other than Bowman 11/25 (Modernizing Banking Supervision, already in ledger as the ASBA-BCBS-FSI video remarks, not re-added). Latest other entries: Cook 11/20 and Waller 11/20 (opening remarks), Jefferson 11/19, all before the window. No testimony listed after 2026-02-26. Board bios page (last updated 2026-05-28) shows the same seven members; no newly sworn-in or nominated governor found. The press-release page fetched was a stale cache, so a nomination announcement could not be fully excluded. Web search found no Board member remarks dated 11/23-12/04. FOMC blackout 11/28-12/10 is consistent with the silence. A search snippet saying Jefferson was due to speak on a Thursday before blackout appears to be from a prior year; no matching 2026 entry exists. No interviews or media appearances by these speakers in the window were found."
+}

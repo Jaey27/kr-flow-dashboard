@@ -1,0 +1,100 @@
+{
+ "collector": "W4",
+ "speakers_covered": [
+  "Nomura",
+  "J.P. Morgan",
+  "Goldman Sachs Asset Management"
+ ],
+ "items": [
+  {
+   "date": "2026-12-04",
+   "time_et": null,
+   "date_basis": "article",
+   "speaker": "Michael Feroli",
+   "role": "Chief US economist, J.P. Morgan",
+   "occasion": "Reaction note to November payrolls, quoted by Reuters",
+   "type": "client_note",
+   "source_url": "https://www.spokesman.com/stories/2026/dec/04/fed-rate-hike-seen-next-week-with-two-on-tap-in-20/",
+   "source_tier": "news_direct_quote",
+   "quote": "We don't think this morning's numbers will impact next week's (Federal Open Market Committee) meeting",
+   "summary": "Feroli says labor conditions remain healthy and the weak November payrolls will not change the FOMC outcome; JPMorgan looks for a unanimous 25bp hike on Dec 9.",
+   "score": 1,
+   "score_basis": "forecast",
+   "score_note": "Forecasts a 25bp hike; consensus-style call with no push for more, so +1.",
+   "drivers": [
+    "labor",
+    "inflation"
+   ],
+   "tool": "rates",
+   "ai_quote": null,
+   "group": "sellside"
+  },
+  {
+   "date": "2026-12-04",
+   "time_et": null,
+   "date_basis": "article",
+   "speaker": "Lindsay Rosner",
+   "role": "Head of Multi-Sector Fixed Income Investing, Goldman Sachs Asset Management",
+   "occasion": "Reuters Instant View on November jobs report",
+   "type": "client_note",
+   "source_url": "https://www.investing.com/news/economic-indicators/instant-view-soft-november-jobs-report-complicates-fed-math-5067510",
+   "source_tier": "news_direct_quote",
+   "quote": "Combined with above-target inflation and robust growth, this leaves the FOMC with little option but to keep tightening",
+   "summary": "Rosner expects a hike next week followed by another in January or March, and flags risk that tightening extends further if inflation and growth stay strong.",
+   "score": 1,
+   "score_basis": "forecast",
+   "score_note": "Expects hike plus follow-up; between +1 and +2, chose nearer 0 because it is a forecast not a demand.",
+   "drivers": [
+    "inflation",
+    "growth"
+   ],
+   "tool": "rates",
+   "ai_quote": null,
+   "group": "sellside"
+  },
+  {
+   "date": "2026-12-04",
+   "time_et": null,
+   "date_basis": "article",
+   "speaker": "Ruchir Sharma",
+   "role": "Nomura Holdings (as named by Bloomberg survey article)",
+   "occasion": "Bloomberg economist survey on Fed path",
+   "type": "client_note",
+   "source_url": "https://finance.yahoo.com/economy/policy/articles/economists-see-fed-hiking-twice-110000863.html",
+   "source_tier": "news_direct_quote",
+   "quote": "The Fed tends to be sensitive to tightening financial conditions, but risk sentiment has stabilized over the past week",
+   "summary": "Nomura expects the Fed to hike in December and says recent market volatility should not deter it.",
+   "score": 1,
+   "score_basis": "forecast",
+   "score_note": "Forecast of a December hike; quote itself is neutral, direction from surrounding text.",
+   "drivers": [
+    "inflation",
+    "financial_stability_credit"
+   ],
+   "tool": "rates",
+   "ai_quote": null,
+   "group": "sellside"
+  }
+ ],
+ "unverified": [
+  {
+   "date": "2026-11-24",
+   "speaker": "BlackRock",
+   "what": "Weekly commentary expects Dec hike plus one more in 1H27, says markets overprice hikes; only paraphrase seen, no direct quote",
+   "url": "https://investinglive.com/central-banks/blackrock-says-markets-overprice-fed-hikes-sees-two-not-three-as-energy-shock-fades/"
+  },
+  {
+   "date": "2026-12-02",
+   "speaker": "Nomura (Schwartz)",
+   "what": "Quoted fragment about Fed not 'especially serious about getting inflation back to 2%' inside a paraphrase; no first name, aggregator site",
+   "url": "https://political.org/2026/12/02/fed-expected-to-raise-interest-rates-on-december-9-and-again-in-early-2027-economists-say/"
+  },
+  {
+   "date": null,
+   "speaker": "Morgan Stanley (Gapen, Hornbach, Sheets)",
+   "what": "Thoughts on the Market podcast pages on Fed hike; fetch failed (timeout/reset), date unknown",
+   "url": "https://www.morganstanley.com/insights/podcasts/thoughts-on-the-market/fed-rate-hike-tests-inflation-matthew-hornbach-michael-gapen"
+  }
+ ],
+ "coverage_notes": "WebSearch is weak for this period. No in-window items found for Druckenmiller, El-Erian, Dimon, Dalio, Gundlach (his 10/28 'must hike in December' is before window), Fink, Solomon, Pick, Ackman (already in ledger), Marks, Griffin, Rowan, PTJ, Burry, Einhorn, nor for Goldman Sachs, Morgan Stanley, BofA, Citi, Barclays, Deutsche, Wells Fargo, UBS, PIMCO. DealBook 2026 appears to have been Nov 18 (outside window). Goldman Mericle Nov 10-11 note is outside window and paraphrase-only. Several pages summarised by WebFetch; quotes are as returned, not independently re-opened."
+}

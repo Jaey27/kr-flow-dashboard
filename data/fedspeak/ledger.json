@@ -21964,6 +21964,145 @@
    "id": "1b0096abec",
    "verify": "exact",
    "verify_note": "cache 1.0"
+  },
+  {
+   "date": "2026-12-02",
+   "time_et": null,
+   "date_basis": "article",
+   "speaker": "Jeremy Schwartz",
+   "role": "Chief US economist, Nomura",
+   "occasion": "Reuters economist poll on the Fed path (Nov 30 to Dec 2)",
+   "type": "client_note",
+   "source_url": "https://finance.yahoo.com/news/fed-raise-interest-rates-month-122411280.html",
+   "source_tier": "news_direct_quote",
+   "quote": "We're currently forecasting December and March hikes.",
+   "summary": "Schwartz says the Fed has headroom to tighten more and will have to follow through; Nomura forecasts December and March hikes with January a close call. He adds the Fed is not especially serious about returning inflation to 2% quickly.",
+   "score": 1,
+   "score_basis": "forecast",
+   "score_note": "Forecast of two more 25bp hikes; forecast not a demand, so +1.",
+   "drivers": [
+    "inflation"
+   ],
+   "tool": "rates",
+   "ai_quote": null,
+   "group": "sellside",
+   "collector": "W5",
+   "key": "jeremy_schwartz",
+   "id": "de62f358cb",
+   "verify": "exact",
+   "verify_note": "cache 1.0"
+  },
+  {
+   "date": "2026-12-03",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Donald Trump",
+   "role": "President",
+   "occasion": "Bill-signing ceremony, Interior Department, Washington (remarks on Warsh call and Fed)",
+   "type": "statement",
+   "source_url": "https://www.foxbusiness.com/politics/trump-dismisses-feds-inflation-yips-says-strong-economy-demands-lower-rates.amp",
+   "source_tier": "news_direct_quote",
+   "quote": "No, now we should lower interest rates.",
+   "summary": "Trump said Fed Chair Warsh phoned him to praise the economy, predicted Warsh would argue rates must rise, and said the Fed should instead lower rates. He called the Fed's tightening mindset 'inflation yips' and said a great economy can reduce inflation. Pre-FOMC (Dec 8-9) pressure during the blackout.",
+   "score": -2,
+   "score_basis": "should",
+   "score_note": "Explicit call to lower rates now, in response to expected hike.",
+   "drivers": [
+    "growth",
+    "political"
+   ],
+   "tool": "rates",
+   "ai_quote": null,
+   "collector": "W3",
+   "key": "trump",
+   "group": "political",
+   "id": "fad3b82d19",
+   "verify": "exact",
+   "verify_note": "cache 1.0"
+  },
+  {
+   "date": "2026-12-04",
+   "time_et": null,
+   "date_basis": "article",
+   "speaker": "Lindsay Rosner",
+   "role": "Head of Multi-Sector Fixed Income Investing, Goldman Sachs Asset Management",
+   "occasion": "Reuters Instant View on November jobs report",
+   "type": "client_note",
+   "source_url": "https://www.investing.com/news/economic-indicators/instant-view-soft-november-jobs-report-complicates-fed-math-5067510",
+   "source_tier": "news_direct_quote",
+   "quote": "Combined with above-target inflation and robust growth, this leaves the FOMC with little option but to keep tightening",
+   "summary": "Rosner expects a hike next week followed by another in January or March, and flags risk that tightening extends further if inflation and growth stay strong.",
+   "score": 1,
+   "score_basis": "forecast",
+   "score_note": "Expects hike plus follow-up; between +1 and +2, chose nearer 0 because it is a forecast not a demand.",
+   "drivers": [
+    "inflation",
+    "growth"
+   ],
+   "tool": "rates",
+   "ai_quote": null,
+   "group": "sellside",
+   "collector": "W4",
+   "key": "lindsay_rosner",
+   "id": "314ec40e4e",
+   "verify": "agent_ok",
+   "verify_note": "브라우저로 원문 열어 확인"
+  },
+  {
+   "date": "2026-12-04",
+   "time_et": null,
+   "date_basis": "article",
+   "speaker": "Michael Feroli",
+   "role": "Chief US economist, J.P. Morgan",
+   "occasion": "Reaction note to November payrolls, quoted by Reuters",
+   "type": "client_note",
+   "source_url": "https://www.spokesman.com/stories/2026/dec/04/fed-rate-hike-seen-next-week-with-two-on-tap-in-20/",
+   "source_tier": "news_direct_quote",
+   "quote": "We don't think this morning's numbers will impact next week's (Federal Open Market Committee) meeting",
+   "summary": "Feroli says labor conditions remain healthy and the weak November payrolls will not change the FOMC outcome; JPMorgan looks for a unanimous 25bp hike on Dec 9.",
+   "score": 1,
+   "score_basis": "forecast",
+   "score_note": "Forecasts a 25bp hike; consensus-style call with no push for more, so +1.",
+   "drivers": [
+    "labor",
+    "inflation"
+   ],
+   "tool": "rates",
+   "ai_quote": null,
+   "group": "sellside",
+   "collector": "W4",
+   "key": "michael_feroli",
+   "id": "8bfff9bd73",
+   "verify": "exact",
+   "verify_note": "cache 1.0"
+  },
+  {
+   "date": "2026-12-04",
+   "time_et": null,
+   "date_basis": "article",
+   "speaker": "Ruchir Sharma",
+   "role": "Nomura Holdings (as named by Bloomberg survey article)",
+   "occasion": "Bloomberg economist survey on Fed path",
+   "type": "client_note",
+   "source_url": "https://finance.yahoo.com/economy/policy/articles/economists-see-fed-hiking-twice-110000863.html",
+   "source_tier": "news_direct_quote",
+   "quote": "The Fed tends to be sensitive to tightening financial conditions, but risk sentiment has stabilized over the past week",
+   "summary": "Nomura expects the Fed to hike in December and says recent market volatility should not deter it.",
+   "score": 1,
+   "score_basis": "forecast",
+   "score_note": "Forecast of a December hike; quote itself is neutral, direction from surrounding text.",
+   "drivers": [
+    "inflation",
+    "financial_stability_credit"
+   ],
+   "tool": "rates",
+   "ai_quote": null,
+   "group": "sellside",
+   "collector": "W4",
+   "key": "ruchir_sharma",
+   "id": "e8f2b295e0",
+   "verify": "exact",
+   "verify_note": "cache 1.0"
   }
  ],
  "unverified": [
@@ -23470,6 +23609,34 @@
    "what": "2027 equity outlook says JPM expects three Fed hikes before April; Fed part is paraphrase only",
    "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-headed-14-gain-132300836.html",
    "collector": "W5"
+  },
+  {
+   "date": "2026-12-03",
+   "speaker": "Reuters factbox (BofA, DB, JPM, Nomura, Barclays, MS, UBS, GS, Citi, Wells)",
+   "what": "2027 rate-path table only, no direct quotes",
+   "url": "https://finance.yahoo.com/economy/policy/articles/factbox-wall-st-brokerages-expect-122155060.html",
+   "collector": "W5"
+  },
+  {
+   "date": "2026-11-24",
+   "speaker": "BlackRock",
+   "what": "Weekly commentary expects Dec hike plus one more in 1H27, says markets overprice hikes; only paraphrase seen, no direct quote",
+   "url": "https://investinglive.com/central-banks/blackrock-says-markets-overprice-fed-hikes-sees-two-not-three-as-energy-shock-fades/",
+   "collector": "W4"
+  },
+  {
+   "date": "2026-12-02",
+   "speaker": "Nomura (Schwartz)",
+   "what": "Quoted fragment about Fed not 'especially serious about getting inflation back to 2%' inside a paraphrase; no first name, aggregator site",
+   "url": "https://political.org/2026/12/02/fed-expected-to-raise-interest-rates-on-december-9-and-again-in-early-2027-economists-say/",
+   "collector": "W4"
+  },
+  {
+   "date": null,
+   "speaker": "Morgan Stanley (Gapen, Hornbach, Sheets)",
+   "what": "Thoughts on the Market podcast pages on Fed hike; fetch failed (timeout/reset), date unknown",
+   "url": "https://www.morganstanley.com/insights/podcasts/thoughts-on-the-market/fed-rate-hike-tests-inflation-matthew-hornbach-michael-gapen",
+   "collector": "W4"
   }
  ],
  "dropped": [],
@@ -23644,11 +23811,11 @@
    "B7": "Presidents and occasions were taken from each bank's own lists, then cross-checked against wire coverage. Musalem: every entry on the St. Louis Fed 'Remarks and Speeches' list dated Jan 1 to May 31, 2026 was opened (9 policy occasions: Jan 13 MNI, Jan 30 Arkansas, Feb 20 Fox Business, Feb 25 Missouri Athletic Club, Apr 1 AEI, Apr 15 Reuters, May 6 Mississippi Bankers, May 28 Reykjavik speech, May 28 Bloomberg TV); the list shows no remarks in March (only a March 2 agriculture roundtable and an April 8-9 Memphis visit, no texts). Schmid: the kansascityfed.org sitemap was filtered for /speeches/ pages by Jeff Schmid (Jan 15, Feb 11, Mar 3, Mar 31, May 14, May 29); the other /speeches/ entries in the window are staff presentations. Wire coverage added Feb 25 (Economic Club of Colorado). Nothing was found for Schmid in April. Daly: SF Fed speeches, events and news-coverage posts for the window were pulled through the site's WordPress API and every Daly entry was opened; event dates and times come from the event pages (Pacific time converted to ET). Transcripts are posted for Feb 17, Feb 19, Mar 6, Apr 8, Apr 17 and May 8. Wire layer: Kitco's off-the-wire sitemap lists every Reuters reprint by date; all 864 Fed- and market-related reprints dated Jan 1 to Jun 2, 2026 were downloaded and searched for the three names, and a headline feed (Newsquawk via StockNow) was used to confirm that no occasion was missed. Read in a browser because command-line fetches time out: all stlouisfed.org and kansascityfed.org URLs in items (quotes confirmed there by exact substring match on the page text). All other quotes were matched by script against saved page text. Not readable: reuters.com, bloomberg.com, cnbc.com video, LinkedIn. investinglive.com was not used because its robots.txt disallows Anthropic agents. Substitutes: Kitco and Yahoo Finance Reuters copies, a radio-station syndication page (Daly Jan 15), Bloomberg Government teasers, and the machine-generated transcripts that Bloomberg publishes with its 'Bloomberg Talks' podcast clips on Omny (Musalem May 28, Daly May 7; source_url is the transcript endpoint, which returns plain text). Those two transcripts contain recognition errors in names, so treat wording as approximate to the audio although it is verbatim to the page. Zero-width characters: several Kitco reprints embed them; all quotes were cut to spans without them (Daly Mar 23 is a fragment for that reason; full sentence in summary). The Musalem Feb 20 quote is only the two words Fox Business put in quotation marks in its page title. Dates: Daly Jan 9 uses the Substack page date (the SF Fed coverage post is stamped Jan 6); Musalem Apr 15 uses the date on the St. Louis Fed list although the quotes were read in an April 27 Reuters story; Daly Apr 9 is the interview day stated by Reuters (exclusive published Apr 10). One occasion, one item: where a speech and its Q&A were both reported (Schmid May 29, Musalem May 28 Reykjavik, Daly Feb 17 and Apr 8) the Q&A remarks are in the summary. Musalem's May 28 Bloomberg interview is a separate occasion from his Reykjavik speech the same day. ai_financing is tagged once (Musalem Apr 1, private credit stress); Daly's Apr 17 mention of private credit was about crypto opacity and Musalem/Schmid/Daly remarks on AI capex were about demand, not financing, so they are not tagged. Skipped as non-policy or without remarks text: Daly's introductions at SF Fed conferences (Feb 5 AI event, Mar 24 Macroeconomics and Monetary Policy Conference), her May 3 Bloomberg 'Wall Street Week' segment on the Las Vegas economy, an April 15 Reuters feature quoting her on the regional-bank structure, and a Bloomberg Talks clip dated Feb 17 that is the same San Jose conversation already in items. Thin spots: Musalem March (no public remarks listed), Schmid April (none found), Daly January (two items). Three Daly video or audio appearances and two Schmid remarks without usable policy quotations are in unverified. Context check: pages opened agree with the brief (holds in January, March and April at 3.50-3.75%; Warsh sworn in by late May). Additional detail seen: Reuters describes the January vote as 10-2 and reports three hawkish dissents in April over the statement's easing bias (Kashkari named); Musalem, a non-voter, said he also wanted the easing bias removed. Reuters labels Musalem and Schmid 2028 voters and Daly a 2027 voter. A Feb 11 Reuters story mentions a June 16-17 FOMC meeting.",
    "B8": "Sources and method. Trump: (1) every Truth Social post in the window that mentions Powell, the Fed, Warsh or interest rates, read in full on the trumpstruth.org archive (timestamps are US Eastern); (2) Roll Call Factba.se full transcripts of speeches, interviews and press gaggles. Factba.se transcript pages are rendered by JavaScript, so source_url for those items is the site's own JSON endpoint that the page loads (rollcall.com/api/factbase/transcripts?person=trump&slug=...), where the quote can be matched as plain text; the human-readable page is rollcall.com/factbase/trump/transcript/<slug>/. These are third-party transcripts, labelled official_transcript only for want of a closer tier. (3) CNBC transcripts on the Versant press room. Bessent: all Treasury press releases sb0340-sb0560 were scanned by title; CNBC transcripts from the Versant press room; Reuters reports republished by SRN News (found through the site's WordPress search API for 'Bessent' over the window); Semafor. Thin spots. Bessent in March: the March 16 CNBC interview has no Fed content (only that inflation expectations are anchored) and was left out; Fox Business March 19 is covered only through a Reuters report. Bessent in May: the May 20 remarks on Treasury yields could not be opened (see unverified). Fox News, Fox Business, NBC, CBS and ABC interview transcripts for Bessent were not found as full texts, so those occasions rest on Reuters direct quotes or are missing. Bloomberg, WSJ and FT were not opened (paywall). Trump occasions were limited to those where he said something about rates, the Fed Chair or the Powell probe; passing mentions of the Fed building alone (for example March 24, March 26 Fox 'The Five', March 31 remarks, April 25, April 30 Newsmax, May 19) were not itemised. On days with several occasions (January 13, January 29, April 23, May 22) each occasion is a separate item, so same-day duplicates should be averaged before use. Scoring conventions. Posts or remarks that only attack Powell or discuss the Fed Chair choice are scored null. 'Too late' or 'rates too high' without an explicit demand is -1; an explicit call to cut now or for lower rates is -2. Balance-sheet-only remarks: the January 9 MBS comment is null, the February 8 forecast is 0 with score_basis 'forecast'. Dating notes. The CNBC Halftime excerpts page prints 'February 6, 2025' in its header but the body and video link show February 6, 2026. The Factba.se slug for the Kudlow interview ends in 2023 but the record is dated February 9, 2026. The Trump CNBC Davos interview is listed by Factba.se as airing on 'The Exchange' and by CNBC as airing during 'Closing Bell', both January 21. Discrepancy. The January 8 Bessent text on treasury.gov does not contain the line 'the Fed should not delay' that CNBC-based press reports quote from the remarks; see that item's score_note. The ai_financing tag is used twice: April 15 (Bessent on private credit, saying Treasury's work shows no systemic problem) and March 3 (liquidity rules reducing bank lending to AI hyperscalers). Neither links AI or private-credit stress to the policy rate.",
    "B9": "Window 2026-01-01 to 2026-05-31. Every quote and ai_quote was re-checked by substring match against its page, both with a browser-style fetch and with the same curl method pipeline.py uses (89 of 89 exact on 2026-11-23). Method: firms' own pages first (Oaktree memos, JPMorgan letter and official call transcripts, BlackRock letter, Goldman and Morgan Stanley shareholder letters), Motley Fool transcript pages for BlackRock, Goldman, Morgan Stanley and Apollo calls, then news articles with direct quotes found mostly through StockNow news search (Yahoo Finance, CNBC, Fortune, Business Insider) and El-Erian's own LinkedIn posts. Gaps: David Tepper, no on-topic statement found in the window (0 items). Paul Tudor Jones, only the Apr 28 podcast and the May 7 CNBC interview; no CNBC full-transcript page found and nothing for January to March. Howard Marks, the two memos only; a Mar 17 fireside chat and a May 5 podcast are in unverified. Bill Ackman, January only. Ken Griffin, Davos Jan 21 and Milken May 5 only. Ted Pick, Davos and Apr 15 Bloomberg interviews are video-only. Gundlach's Mar 10, Mar 18 (FOMC day) and Mar 26 appearances have no open direct quote. El-Erian weekly notes for Jan 25, Apr 26, May 3, May 24 and May 31 were not located. Steve Cohen, nothing found. Earnings calls: JPMorgan Jan 13 call had no Fed or credit-cycle remarks by Dimon (his Fed-independence remarks that day were on the media call, which is itemized); Goldman Jan 15 call had only a passing mention of monetary stimulus and is not itemized; no open transcript page was found for the BlackRock Jan 15 call (Fink's CNBC interview that day is itemized instead). Scoring: 57 of 89 items are unscored because they address only credit stress, AI financing or Fed independence. Judgment calls to review: Gundlach Mar 23 (+1 rests on DoubleLine's recap, the quote is about credit), Gundlach Jan 13 (0 from a paraphrase), Dimon Apr 28 (+1 leans on Fortune's report of the same event), Ackman Jan 11 (+1 for fewer cuts than priced, although he also expects the Fed to drop the 2% goal), Dalio Jan 8 and May 7 (set to null by the lead collector: long-run debt-monetization thesis, not a rate-path call). Private-credit warnings tied to AI disruption of software loans are tagged ai_financing. Where score is null and the sub-collector left score_basis empty it was filled with 'forecast' as a placeholder. Dates: Dimon's Shanghai Bloomberg interview is dated May 20 ET (aired May 21 local time). Fink's letter page has no date; Mar 23 comes from the Reuters release report (date_basis article). The Apr 29 El-Erian item uses X's syndication JSON URL as source_url. One Gundlach X post in unverified carries a placeholder date (2026-01-31) because only the month is known. Nothing found contradicts the context section of the brief.",
-   "W1": "Fed Board calendar (2026-november.htm) and 2026 speeches page show only Cook and Waller (Nov 20, already in ledger) and Bowman (Nov 25) in Nov 20-27. No Warsh, Jefferson, Barr, Powell speeches in window. Thanksgiving week searches found no wire-reported interviews/panels by assigned speakers; search tool coverage is limited so interviews may exist undetected. No new governor sworn in found. Waller calendar title is 'Welcoming Remarks' vs speeches page 'Opening Remarks' (already in ledger).",
-   "W4": "No in-window (2026-11-20..27) item could be verified for any assigned name. Search results for the firms were dated outside the window: JPM (Feroli, 2026-11-03, jpmorgan.com), Goldman (2026-11-11, investinglive), BofA (2026-11-13 January-hike call), Citi (2026-10-14), Morgan Stanley (2026-09-15), Gundlach (2026-10-28, roic.ai). Nothing found for Dimon, Dalio, Druckenmiller, El-Erian, Fink, Solomon, Pick, Marks, Griffin, Rowan, Jones, Burry, Einhorn in window. Bill Ackman X post 11/22 already in ledger. WebFetch returns model summaries, so verbatim quotes could not be guaranteed; none were included. Barclays, Deutsche, Wells Fargo, UBS, Nomura, BlackRock: no in-window note found.",
-   "W3": "Window 2026-11-20..27. Only Bessent Face the Nation (Nov 22) found with an openable direct quote. No new Trump Fed/rates remarks found Nov 21-27 in search (Thanksgiving week); Bloomberg and CBS transcript pages were not accessible (403/404). Bessent/Trump Nov 20 items already in ledger.",
-   "W2": "Only Williams Nov 23 found within Nov 20-27. Official pages checked with no entries in window: Cleveland (latest Nov 17), Dallas (latest Nov 13), Richmond (Nov 9), Kansas City (Nov 19 Smith, not Schmid), Boston (Nov 13). Philadelphia page 404, Minneapolis/Chicago/St. Louis/Atlanta/SF pages returned no listings or stale ones, so those are not confirmed empty. No Kitco/Reuters Nov 23 reprint found by search. Search index shows nothing after Nov 19 for Hammack, Paulson, Logan, Kashkari, Goolsbee, Daly, Musalem, Barkin, Schmid, Collins, Venable; Thanksgiving week likely quiet. Williams Nov 12 Berkeley panel (investinglive) has no verbatim quote and is outside window.",
-   "W5": "Gap check 2026-11-21..28 with StockNow news search plus direct page reads. Re-reports of items already in the ledger (not added): Bessent Face the Nation 11/22 (24/7 Wall St 11/24, TheStreet 11/26), Ackman X post 11/22, Cook 11/20 speech, Feroli JPM note 11/19, Williams speech 11/23. Trump 'inflation helps pay down debt' was a Time interview in October (outside window). Goolsbee PBS/Fox Business remarks are from mid-November and already covered. El-Erian 11/25 CNBC and Morgan Stanley 2027 outlook had no Fed rate view. FOMC blackout began 11/28."
+   "W1": "Window 2026-11-23 to 2026-12-04. Official 2026 speeches index (federalreserve.gov/newsevents/2026-speeches.htm, fetched 2026-12-05) lists no Board speeches in the window other than Bowman 11/25 (Modernizing Banking Supervision, already in ledger as the ASBA-BCBS-FSI video remarks, not re-added). Latest other entries: Cook 11/20 and Waller 11/20 (opening remarks), Jefferson 11/19, all before the window. No testimony listed after 2026-02-26. Board bios page (last updated 2026-05-28) shows the same seven members; no newly sworn-in or nominated governor found. The press-release page fetched was a stale cache, so a nomination announcement could not be fully excluded. Web search found no Board member remarks dated 11/23-12/04. FOMC blackout 11/28-12/10 is consistent with the silence. A search snippet saying Jefferson was due to speak on a Thursday before blackout appears to be from a prior year; no matching 2026 entry exists. No interviews or media appearances by these speakers in the window were found.",
+   "W4": "WebSearch is weak for this period. No in-window items found for Druckenmiller, El-Erian, Dimon, Dalio, Gundlach (his 10/28 'must hike in December' is before window), Fink, Solomon, Pick, Ackman (already in ledger), Marks, Griffin, Rowan, PTJ, Burry, Einhorn, nor for Goldman Sachs, Morgan Stanley, BofA, Citi, Barclays, Deutsche, Wells Fargo, UBS, PIMCO. DealBook 2026 appears to have been Nov 18 (outside window). Goldman Mericle Nov 10-11 note is outside window and paraphrase-only. Several pages summarised by WebFetch; quotes are as returned, not independently re-opened.",
+   "W3": "Window 2026-11-23 to 2026-12-04. Only one Trump item found with a verified quote; no Truth Social post on rates found in window via search (latest found: 2026-09-16, outside window). Bessent: no new in-window statements found; CBS Face the Nation 11/22 already in ledger; CNBC 11/20 and 11/13 are before window. Search tool coverage of transcripts is limited; whitehouse.gov/treasury.gov/CNBC transcripts for 11/24-12/04 not found. Unverified secondary report (Seoul Economic Daily, AI-translated) of same Dec 3 remarks not used.",
+   "W2": "Window 2026-11-23 to 2026-12-04. No new items beyond the two Williams 11/23 entries already in the ledger. Bank speech pages checked (latest entries): NY Fed (Williams 11/23; Athreya 12/4 is not a president), Cleveland (Hammack 11/17), Dallas (Logan 11/13), Philadelphia (Paulson 11/19), Boston (Collins 11/13), Richmond (Barkin 11/9), Kansas City (latest listed item 11/19, a staff outlook PDF, no Schmid speech after 11/23), St. Louis/Minneapolis/Chicago pages did not render or were not retrievable (Chicago URL 404; SF Daly page latest 4/8/2026 listing, possibly stale), Atlanta page empty and does not name a current president. Federal Reserve Board calendar for 11/23-11/30 lists only a Bowman pre-recorded speech 11/25 (not a regional president). The National (2026-11-29) reports the blackout began over the weekend of 11/28 and cites no regional president remarks dated 11/23-11/28. Wire searches found no dated regional-president interview or essay in the window. An undated Hammack Ohio State quote seen in a secondary article could not be dated or opened, so it was not recorded. Thin coverage possible for Chicago, Minneapolis, St. Louis, Atlanta, San Francisco sites because pages failed to load; wire searches were the only check.",
+   "W5": "Gap check via StockNow search_news 11/23-12/04 + in-app browser. Ackman 11/23-12/02 articles and Bessent 11/24-11/27 articles all recycle the 11/22 X post / CBS interview already in ledger. Goolsbee 11/26 article recycles 11/10 and 11/19 remarks."
   },
   "latest_calls": {
    "A10": [

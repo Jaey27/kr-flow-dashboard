@@ -2783,5 +2783,30 @@
 "s": 7,
 "path_bp": null,
 "note": "Reads debate as pace and size of more tightening; no meeting or size"
+},
+"de62f358cb": {
+"s": 8,
+"path_bp": 50,
+"note": "Forecasts Dec and March hikes, January close call; forecast so 8 not 9"
+},
+"fad3b82d19": {
+"s": 1,
+"path_bp": null,
+"note": "Says lower rates now instead of hiking; no size, not explicitly big"
+},
+"314ec40e4e": {
+"s": 8,
+"path_bp": 50,
+"note": "Hike next week plus another in Jan or March; forecast so 8 not 9"
+},
+"8bfff9bd73": {
+"s": 8,
+"path_bp": 25,
+"note": "Expects unanimous 25bp December hike; forecast, nothing beyond stated"
+},
+"e8f2b295e0": {
+"s": 8,
+"path_bp": null,
+"note": "Expects December hike undeterred by volatility; forecast, no size stated"
 }
 }
