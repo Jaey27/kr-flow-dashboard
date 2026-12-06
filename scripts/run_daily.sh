@@ -48,7 +48,8 @@ step "$PY" cpi_dashboard/scripts/run_cpi.py --no-send   # CPI(발표일에만 �
 [ -f cpi_dashboard/cpi.html ] && cp cpi_dashboard/cpi.html docs/cpi.html
 step "$PY" scripts/retail_data.py               # 소매판매 세부(Census MARTS, .env CENSUS_KEY) — 경제지표 탭
 step "$PY" scripts/emp_data.py                  # 고용 세부(BLS CES 플랫파일 + FRED 실업률 등) — 경제지표 탭
-step "$PY" scripts/ppi_data.py                  # PPI 세부(BLS wp.data.22.FD-ID, Last-Modified 같으면 재다운로드 안 함) — 경제지표 탭
+step "$PY" scripts/consensus_data.py            # 시장 예상치 원장(ForexFactory 이번 주 파일만 있음 → 매일 쌓기) — 고용 카드 예상치·예상 대비
+step "$PY" scripts/ppi_data.py                 # PPI 세부(BLS wp.data.22.FD-ID, Last-Modified 같으면 재다운로드 안 함) — 경제지표 탭
 step "$PY" scripts/pce_data.py                  # PCE 추정(CPI·PPI 브릿지) + 실제값 대조 — ppi_data 다음
 # 네이버 업종·소속 종목 목록(섹터 수급 기준) — 월요일 아침에만 다시 받는다(신규 상장·업종 변경 반영, 11/23)
 if [ "$(date +%u)" = 1 ] && [ "$(date +%H)" -lt 12 ]; then

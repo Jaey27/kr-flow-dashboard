@@ -593,24 +593,33 @@ if(RT){rtTable();}else{document.getElementById('ec-rt-tbl').innerHTML='<div clas
 var EM=window.__EMP__,EV=0,ECH=null;try{EV=+(localStorage.getItem('krflow.ec.emv')||0);}catch(e){}
 function man(v){return v==null?'–':(v>0?'+':v<0?'−':'')+(Math.abs(v)/10).toFixed(1)+'만';}
 function emTable(){var i=EM.months.length-1,c=EM.cps,pr=EM.prelim.indexOf(EM.latest)>=0?' <span class="prov-tag">잠정</span>':'';
-  var row=function(k,a,b,cc,dd,bold){return '<tr><td class="l" style="'+(bold?'font-weight:700':'padding-left:22px;color:var(--text-dim)')+'">'+k+'</td><td><b>'+a+'</b></td><td>'+b+'</td><td>'+cc+'</td><td>'+dd+'</td></tr>';};
+  var CS=(EM.cons||{})[EM.latest]||{},srcs={};
+  // 예상치 칸(scripts/consensus_data.py): kind = 'k' 천 명 / 'p' 예상·차이 소수 1자리 / 'm' 예상·차이 2자리 / 'y' 예상 1자리·차이 2자리
+  var ce=function(k,act,kind){var o=CS[k];if(!o) return ['–',''];srcs[o.src]=1;var d=act==null?null:act-o.v;
+    if(kind==='k') return [man(o.v)+' 명',d==null?'–':man(Math.round(d))+' 명'];
+    var t=function(v,n){var x=Math.abs(v).toFixed(n);return (+x===0?'':v>0?'+':'−')+x;};
+    return [(kind==='m'?t(o.v,2):o.v.toFixed(1))+'%',d==null?'–':t(d,kind==='p'?1:2)+'%p'];};
+  var row=function(k,a,b,cc,dd,bold,cs){cs=cs||['',''];return '<tr><td class="l" style="'+(bold?'font-weight:700':'padding-left:22px;color:var(--text-dim)')+'">'+k+'</td><td><b>'+a+'</b></td><td>'+cs[0]+'</td><td><b>'+cs[1]+'</b></td><td>'+b+'</td><td>'+cc+'</td><td>'+dd+'</td></tr>';};
   var lv=function(a,d){return a[i]==null?'–':Number(a[i]).toFixed(d==null?1:d)+'%';},lp=function(a,d){return a[i-1]==null?'–':Number(a[i-1]).toFixed(d==null?1:d)+'%';},dl=function(a){return a[i]==null||a[i-1]==null?'–':((a[i]-a[i-1])>0?'+':'')+(a[i]-a[i-1]).toFixed(1)+'%p';};
-  var h='<div style="overflow-x:auto"><table class="mx-tbl ec-tbl"><thead><tr><th class="l">'+EM.latest+pr+'</th><th>이번 달</th><th>직전 달</th><th>3개월 평균 / 변화</th><th>비고</th></tr></thead><tbody>';
+  var h='<div style="overflow-x:auto"><table class="mx-tbl ec-tbl"><thead><tr><th class="l">'+EM.latest+pr+'</th><th>이번 달</th><th>예상치</th><th>예상 대비</th><th>직전 달</th><th>3개월 평균 / 변화</th><th>비고</th></tr></thead><tbody>';
   var rv=EM.revision&&EM.revision.rows&&EM.revision.rows.length?'직전 2개월 수정 '+man(EM.revision.sum)+' 명':'수정치: 다음 발표부터 기록';
-  h+=row('비농업 고용 증감',man(EM.nfp[i])+' 명',man(EM.nfp[i-1])+' 명',man(EM.nfp_avg3[i])+' 명',rv,true);
-  h+=row('민간 고용 증감',man(EM.private[i])+' 명',man(EM.private[i-1])+' 명','','',false);
-  h+=row('실업률',lv(c.ur),lp(c.ur),dl(c.ur),'U-6(광의) '+lv(c.u6)+' ('+dl(c.u6)+')',true);
+  h+=row('비농업 고용 증감',man(EM.nfp[i])+' 명',man(EM.nfp[i-1])+' 명',man(EM.nfp_avg3[i])+' 명',rv,true,ce('nfp',EM.nfp[i],'k'));
+  h+=row('민간 고용 증감',man(EM.private[i])+' 명',man(EM.private[i-1])+' 명','','',false,ce('private',EM.private[i],'k'));
+  h+=row('실업률',lv(c.ur),lp(c.ur),dl(c.ur),'U-6(광의) '+lv(c.u6)+' ('+dl(c.u6)+')',true,ce('ur',c.ur[i],'p'));
   h+=row('경제활동참가율',lv(c.lfpr),lp(c.lfpr),dl(c.lfpr),'',false);
   h+=row('핵심연령(25~54) 고용률',lv(c.epop),lp(c.epop),dl(c.epop),'실업률보다 노동시장 체력을 덜 왜곡',false);
-  h+=row('시간당 임금 MoM',pf(EM.ahe_mom[i]),pf(EM.ahe_mom[i-1]),'YoY '+pf(EM.ahe_yoy[i],1),'',true);
+  h+=row('시간당 임금 MoM',pf(EM.ahe_mom[i]),pf(EM.ahe_mom[i-1]),'','',true,ce('ahe_mom',EM.ahe_mom[i],'m'));
+  h+=row('시간당 임금 YoY',pf(EM.ahe_yoy[i],1),pf(EM.ahe_yoy[i-1],1),'','',false,ce('ahe_yoy',EM.ahe_yoy[i],'y'));
   h+=row('실질 시간당 임금 YoY',pf(EM.real_yoy[i],1),pf(EM.real_yoy[i-1],1),'','명목 임금 − 물가(1982-84 달러)',false);
   h+=row('주당 근로시간',EM.hours[i]==null?'–':EM.hours[i].toFixed(1)+'시간',EM.hours[i-1]==null?'–':EM.hours[i-1].toFixed(1)+'시간','','',false);
-  document.getElementById('ec-em-tbl').innerHTML=h+'</tbody></table></div>';}
+  var sl=Object.keys(srcs);
+  h+='</tbody></table></div><div class="card-sub" style="margin-top:6px">예상치 = 발표 직전 시장 컨센서스'+(sl.length?' · 출처 '+sl.join(' · '):' · 이번 달 예상치 없음')+'. 예상 대비 = 실제 − 예상. 임금은 BLS 원수치로 계산해 반올림 발표치(예 0.2%)와 0.0x%p 다를 수 있음.</div>';
+  document.getElementById('ec-em-tbl').innerHTML=h;}
 function emDraw(){if(!EM) return;var css=getComputedStyle(document.documentElement),cv=function(n){return css.getPropertyValue(n).trim();};
   var C={dim:cv('--text-dim'),muted:cv('--text-muted'),grid:'rgba(151,252,228,.13)'},n=24,L=EM.months.slice(-n),cut=function(a){return a.slice(-n);},i=EM.months.length-1;
   var sb=document.getElementById('ec-em-v');sb.innerHTML='';[['고용 증감',0],['실업률·U-6',1],['임금 YoY',2],['업종별(최근월)',3]].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];if(x[1]===EV) b.className='on';b.onclick=function(){EV=x[1];try{localStorage.setItem('krflow.ec.emv',EV);}catch(e){}emDraw();};sb.appendChild(b);});
   var type='bar',labels=L.map(function(m){return m.slice(2).replace('-','.');}),ds,idx='x',note,fmt=function(v){return man(v)+' 명';},y2=false;
-  if(EV===0){ds=[{label:'비농업 고용 증감',data:cut(EM.nfp),backgroundColor:cut(EM.nfp).map(function(v){return (v||0)>=0?'rgba(42,165,138,.75)':'rgba(240,117,106,.75)';})},{type:'line',label:'3개월 평균',data:cut(EM.nfp_avg3),borderColor:'#F2FFFC',pointRadius:0,borderWidth:2},{type:'line',label:'민간',data:cut(EM.private),borderColor:'#3987e5',pointRadius:2,borderWidth:1.4}];
+  if(EV===0){ds=[{label:'비농업 고용 증감',data:cut(EM.nfp),backgroundColor:cut(EM.nfp).map(function(v){return (v||0)>=0?'rgba(42,165,138,.75)':'rgba(240,117,106,.75)';})},{type:'line',label:'3개월 평균',data:cut(EM.nfp_avg3),borderColor:'#F2FFFC',pointRadius:0,borderWidth:2},{type:'line',label:'민간',data:cut(EM.private),borderColor:'#3987e5',pointRadius:2,borderWidth:1.4},{type:'line',label:'예상치(NFP)',data:L.map(function(m){var o=((EM.cons||{})[m]||{}).nfp;return o?o.v:null;}),borderColor:'#e8823a',backgroundColor:'#e8823a',showLine:false,pointStyle:'line',pointRadius:9,pointBorderWidth:3}];
     note='막대 = 전월 대비 고용 증감(천 명 → 만 명 표시). 최근 두 달은 잠정이라 다음 두 번의 발표에서 수정된다.';}
   else if(EV===1){type='line';fmt=function(v){return v==null?'–':v.toFixed(1)+'%';};y2=true;
     ds=[{label:'실업률',data:cut(EM.cps.ur),borderColor:'#e8823a',pointRadius:2,borderWidth:2.2,yAxisID:'y'},{label:'U-6(광의 실업률)',data:cut(EM.cps.u6),borderColor:'#d55181',pointRadius:0,borderWidth:1.6,yAxisID:'y2'},{label:'핵심연령 고용률',data:cut(EM.cps.epop),borderColor:'#2aa58a',pointRadius:0,borderWidth:1.6,yAxisID:'y2',hidden:true}];
@@ -1168,7 +1177,12 @@ def _pce_json() -> str:
 
 def _emp_json() -> str:
     p = ROOT / "data" / "emp.json"
-    return p.read_text(encoding="utf-8").replace("</", "<\\/") if p.exists() else "null"
+    if not p.exists():
+        return "null"
+    emp = json.loads(p.read_text(encoding="utf-8"))
+    c = ROOT / "data" / "consensus.json"  # scripts/consensus_data.py — 시장 예상치(기준월별)
+    emp["cons"] = json.loads(c.read_text(encoding="utf-8")).get("emp", {}) if c.exists() else {}
+    return json.dumps(emp, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
 def _retail_json() -> str:
