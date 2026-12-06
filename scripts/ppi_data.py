@@ -20,7 +20,7 @@ OUT = ROOT / "data" / "ppi.json"
 CACHE = ROOT / "data" / "ppi_cache.txt"
 URL = "https://download.bls.gov/pub/time.series/wp/wp.data.22.FD-ID"
 UA = "cpi-dashboard (pjy0992@gmail.com)"  # cpi_dashboard/scripts/fetch.py 와 같은 연락처
-MONTHS = 36
+DISPLAY_START = "2020-01"   # 화면 기간 바(경제지표 탭 공통)가 2020-01부터 (12/06 Jae)
 
 # (코드 뒷부분, 한국어 이름) — 앞에 WPS(계절조정)·WPU(원계열)를 붙인다
 HEAD = [
@@ -71,7 +71,7 @@ def main() -> int:
         except ValueError:
             pass
     allm = sorted(set().union(*[v.keys() for v in S.values()]))
-    months = allm[-MONTHS:]
+    months = [m for m in allm if m >= DISPLAY_START]
 
     def mom(code, m):
         a = S.get("WPS" + code, {})

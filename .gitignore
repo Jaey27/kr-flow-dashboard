@@ -43,3 +43,5 @@ data/fedspeak/ledger_raw.json
 data/fedspeak/artifact/
 data/fedspeak/fedspeak.html
 data/raw/bea_pce.json
+data/claims.json
+data/consensus_cache/

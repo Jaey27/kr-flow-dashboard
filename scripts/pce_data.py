@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "pce.json"
 LOG = ROOT / "data" / "pce_nowcast_log.json"
 START = "2021-01"   # 회귀 표본 시작(팬데믹 직후 왜곡 구간 제외)
-MONTHS = 36
+DISPLAY_START = "2020-01"   # 화면 기간 바(경제지표 탭 공통)가 2020-01부터 (12/06 Jae)
 CPI_CORE = ["SACL1E", "SAH1", "SUPERCORE"]
 CPI_HEAD = CPI_CORE + ["SAF1", "SA0E"]
 PPI_X = ["WPSFD42111", "WPSFD42211"]
@@ -154,7 +154,7 @@ def main() -> int:
         res[key] = {"nowx": nowx, "coef": {"const": round(float(b[0]), 4), **{x: round(float(v), 4) for x, v in zip(xs, b[1:])}},
                     "r2": round(float(r2), 3), "n": len(train), "bt_mae": round(mae, 3), "fitted": fitted, "bt": bt, "now": now, "now_yoy": nyoy,
                     "xs": list(xs), "xm": {m: [round(v, 3) for v in row(m)] for m in allm if ok(m)}, "bcoef": bcoef}
-    months = [m for m in allm if m >= START][-MONTHS:]
+    months = [m for m in allm if m >= DISPLAY_START]  # 회귀 표본(START)과 별개로 화면은 2020-01부터
     yoy = {k: {m: (lvl[k][m] / lvl[k][f"{int(m[:4]) - 1}-{m[5:]}"] - 1) * 100 for m in lvl[k] if f"{int(m[:4]) - 1}-{m[5:]}" in lvl[k]} for k in lvl}
     r = lambda d, m, n=3: round(d[m], n) if m in d and d[m] is not None else None  # noqa: E731
     out = {"src": f"{src_name} · CPI(cpi_dashboard) · PPI(BLS FD-ID)", "months": months, "last_actual": last_act,

@@ -1,5 +1,5 @@
 {
- "_설명": "scripts/consensus_data.py 수기 보완. ff = 원장 시작 전 ForexFactory 주간 스냅샷 원문, items = ForexFactory에 없는 항목(ref 기준월·key·v·src 필수, 단위 nfp·private 천 명 / 나머지 %)",
+ "_설명": "scripts/consensus_data.py 수기 보완. ff = 원장 시작 전 ForexFactory 주간 스냅샷 원문, items = 다른 원천보다 우선하는 수기 예상치(ref 기준월 또는 주 마지막 토요일·key·v·src 필수, 단위 고용·청구·JOLTS 천 / 나머지 %)",
  "ff": [
   {
    "seen": "2026-12-06T16:40+09:00",
@@ -71,20 +71,5 @@
    ]
   }
  ],
- "items": [
-  {
-   "ref": "2026-11",
-   "key": "private",
-   "v": 86,
-   "src": "Investing.com 경제 캘린더 (Jae 캡처 2026-12-06)",
-   "release": "2026-12-04"
-  },
-  {
-   "ref": "2026-11",
-   "key": "ahe_yoy",
-   "v": 3.0,
-   "src": "Investing.com 경제 캘린더 (Jae 캡처 2026-12-06)",
-   "release": "2026-12-04"
-  }
- ]
+ "items": []
 }

@@ -109,6 +109,8 @@ MACRO_CSS = r"""
 .rk-below{color:var(--down);font-size:10px;margin-right:3px}.rk-fit td,.rk-fit th{white-space:normal!important;vertical-align:top}.rk-fit .rk-wrap{min-width:160px;max-width:none}.rk-src{font-size:10.5px;color:var(--hl-teal);text-decoration:none;font-weight:500;white-space:nowrap}.rk-src:hover,.rk-name:hover{text-decoration:underline}.rk-name{color:var(--text);text-decoration:none}
 .rk-grow td{background:rgba(151,252,228,.06);color:var(--hl-teal);font-weight:700;font-size:11.5px}.rk-sub{font-size:11px;color:var(--text-muted);font-weight:400}.rk-tag{font-size:10px;padding:0 5px;border-radius:4px;background:rgba(157,179,176,.15);color:var(--text-muted)}.rk-wrap{white-space:normal!important;min-width:180px;max-width:300px}.rk-hy{grid-template-columns:repeat(6,1fr)}@media (max-width:1100px){.rk-hy{grid-template-columns:repeat(3,1fr)}}#tab-risk .card-tools{max-width:100%;min-width:0;flex-wrap:wrap}#tab-risk .card-tools .seg{flex-wrap:wrap;border-radius:14px}#tab-risk .card-head > div:first-child{min-width:0}#rk-grp,#rk-ism,#rk-cg,#rk-dcm,#rk-dcg{max-width:100%;overflow-x:auto}@media (max-width:560px){.rk-hy{grid-template-columns:1fr 1fr}}
 .ec-tbl td.next{color:var(--hl-teal);font-weight:700}
+.ec-rbar{padding:10px 16px}.ec-rrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px}.ec-rrow .card-sub{margin:0}
+.ec-ym{font:inherit;font-size:12px;padding:3px 6px;border-radius:6px;background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
 
 /* 전체화면(차트 카드) — iOS 는 요소 Fullscreen API 가 없어 CSS 오버레이로 처리 */
 .fs-btn{padding:3px 9px;border-radius:999px;font-size:13px;line-height:1.2;color:var(--text-dim);background:rgba(151,252,228,.04);border:1px solid rgba(151,252,228,.12);cursor:pointer}
@@ -163,6 +165,10 @@ MACRO_HTML = r"""
 </div><!-- /mx-main -->
 </div>
 <div id="tab-econ" hidden>
+<script>window.__CONS__ = __CONSDATA__;</script>
+<section class="card ec-rbar" id="ec-range-card"><div class="ec-rrow"><b>기간</b><div class="seg" id="ec-rng"></div>
+  <input type="month" id="ec-r0" min="2020-01" class="ec-ym" aria-label="시작 월"> ~ <input type="month" id="ec-r1" min="2020-01" class="ec-ym" aria-label="끝 월">
+  <span class="card-sub">아래 PPI·소매판매·고용·청구·PCE 차트에 같이 적용 · 데이터 2020-01부터 · CPI 세부는 자체 기간 바</span></div></section>
 <section class="card"><div class="card-head"><div><div class="card-title">발표 일정 — 발표 전후에만 본다</div>
   <div class="card-sub">미국 날짜 · 출처: BLS·BEA·연준 공식 일정(rates/config.py) · 매일 1장에는 넣지 않음</div></div></div><div id="ec-cal"></div></section>
 <section class="card"><div class="card-head"><div><div class="card-title">CPI 세부 (근원 30항목 기여도 · 3/6개월 연율)</div>
@@ -189,6 +195,13 @@ MACRO_HTML = r"""
   <details class="ec-learn"><summary>고용 보고서가 뭐고 이 카드는 어떻게 읽나 <span>눌러서 펼치기</span></summary><div class="ec-lb"><h4>한 줄 요약</h4><p>미국 노동부(BLS)의 「Employment Situation」이다. 지난달 일자리가 몇 개 늘었는지, 실업률과 임금이 어떤지를 한 번에 보여준다. 연준의 두 목표(물가 안정·최대 고용) 가운데 고용을 판단하는 핵심 자료라서 시장 반응이 가장 큰 지표 중 하나다.</p><h4>누가 · 언제</h4><ul><li>대개 매월 첫째 금요일에 전월분이 나온다. 발표 시각은 미 동부 08:30 = 한국 21:30 (미국 서머타임이 끝나는 11월 첫 일요일~3월 둘째 일요일 전에는 22:30).</li><li><b>서로 다른 두 조사</b>가 한 보고서에 담긴다.</li><li>사업체조사(CES): 기업 약 12만 곳의 급여 명부를 본다. 비농업 고용(NFP)·업종·시간당 임금·근로시간이 여기서 나온다.</li><li>가계조사(CPS): 약 6만 가구에 묻는다. 실업률·경제활동참가율이 여기서 나온다.</li><li>두 조사가 반대로 움직이는 달도 있다. 그래서 한 숫자만 보지 않는다.</li></ul><h4>수정이 크다</h4><ul><li>NFP는 다음 두 번의 발표에서 직전 두 달이 수정된다. 표의 「직전 2개월 수정」이 그 합이다.</li><li>매년 2월에는 실제 실업보험 세금 기록과 맞추는 연례 수정(benchmark)이 있다. 이때 지난 1년치가 크게 바뀔 수 있다.</li><li>그래서 「이번 달 숫자 + 수정치」를 같이 봐야 한다. 헤드라인이 좋아도 이전 달이 크게 하향 수정되면 실제로는 약한 보고서다.</li></ul><h4>숫자 감 잡기</h4><ul><li><b>손익분기 고용</b>: 인구가 늘어나는 만큼 일자리가 늘어야 실업률이 그대로 유지되는 수준이다. 이민이 줄면 이 기준이 낮아져서, 예전보다 작은 고용 증가로도 실업률이 안 오를 수 있다(추정치마다 폭이 넓다).</li><li><b>Sahm 룰</b>: 실업률 3개월 평균이 지난 12개월 최저치보다 0.5%p 이상 오르면 경기 침체가 시작됐을 가능성이 높다는 경험칙이다.</li><li><b>임금</b>: 시간당 임금 MoM 0.3%는 연율 약 3.6%다. 생산성 증가(약 1.5%)와 물가 목표(2%)를 더한 3~3.5%가 「인플레를 자극하지 않는 임금」이라는 통념이 있다.</li><li><b>U-6</b>: 시간제로 일하지만 전일제를 원하는 사람과 구직 단념자까지 넣은 넓은 실업률이다. 공식 실업률보다 먼저 오르기도 한다.</li></ul><h4>이 카드 읽는 법</h4><ul><li><b>고용 증감</b>: 막대는 매달 증감이고, 흰 선(3개월 평균)이 추세다. 민간(파랑)은 정부 고용을 뺀 값이다.</li><li><b>실업률·U-6</b>: 실업률의 방향과, 둘 사이 간격이 벌어지는지 본다.</li><li><b>임금 YoY</b>: 명목 임금과 물가를 뺀 실질 임금이다. 실질 임금이 0 아래로 내려가면 구매력이 줄어 소비가 둔화하는 경로다.</li><li><b>업종별</b>: 이번 달 증가가 의료·정부처럼 경기와 덜 관련된 업종에 몰렸는지 본다. 임시직(temp help)은 기업이 정규직보다 먼저 줄이는 경기 선행 성격이 있다.</li></ul><h4>그래서 주식엔 (만약 X면 Y)</h4><ul><li>물가가 문제인 국면에서는 고용이 강할 때 금리 인하 기대가 줄고 금리가 올라 주가에 부담이 된다(「good news is bad news」).</li><li>침체가 걱정인 국면에서는 고용이 약할 때 「침체 확인」으로 읽혀서 주가와 금리가 같이 내릴 수 있다. 어느 국면인지가 반응 방향을 정한다.</li><li>실업률이 Sahm 룰 기준에 가까워지면 경기민감주보다 방어주, 장기채가 상대적으로 강해지는 쪽이다.</li></ul><h4>흔한 함정</h4><ul><li>파업·허리케인·정부 셧다운이 한 달 숫자를 크게 왜곡할 수 있다.</li><li>근로시간이 줄면 같은 고용 숫자라도 실제 노동 투입은 줄어든 것이다. 주당 근로시간도 같이 본다.</li></ul></div></details>
 </section>
 <script>window.__EMP__ = __EMPDATA__;</script>
+<section class="card" id="ec-cl-card"><div class="card-head"><div><div class="card-title">실업수당 청구 · JOLTS — 해고는 늘었나, 채용은 줄었나</div>
+  <div class="card-sub" id="ec-cl-sub">DOL 주간 청구 · BLS JOLTS</div></div><div class="card-tools"><div class="seg" id="ec-cl-v"></div></div></div>
+  <div id="ec-cl-tbl"></div><div class="mx-box" style="height:320px;margin-top:10px"><canvas id="ec-cl-c"></canvas></div>
+  <div class="mx-note" id="ec-cl-note"></div>
+  <details class="ec-learn"><summary>실업수당 청구·JOLTS가 뭐고 이 카드는 어떻게 읽나 <span>눌러서 펼치기</span></summary><div class="ec-lb"><h4>한 줄 요약</h4><p><b>신규 청구</b>는 막 일자리를 잃고 실업급여를 처음 신청한 사람 수(주간), <b>연속 청구</b>는 실업급여를 계속 받고 있는 사람 수다. <b>JOLTS</b>는 기업 쪽에서 본 구인·채용·자발적 이직·해고의 흐름(월간)이다. 고용 보고서(NFP)가 「순증」만 보여준다면, 이 둘은 그 안의 들어오고 나가는 흐름을 보여준다.</p><h4>누가 · 언제</h4><ul><li>청구: 미국 노동부(DOL)가 매주 목요일 미 동부 08:30(한국 22:30, 서머타임 땐 21:30)에 발표한다. 신규 청구는 직전 토요일로 끝난 주, 연속 청구는 그보다 1주 앞선 주의 숫자다.</li><li>JOLTS: BLS가 기준월 약 5주 뒤(다음다음 달 초)에 발표한다. 그래서 같은 시점의 고용 보고서보다 한 달 늦은 그림이다.</li></ul><h4>숫자 감 잡기</h4><ul><li>신규 청구는 해고의 가장 빠른 신호다. 주마다 출렁이므로 4주 평균으로 방향을 본다.</li><li>연속 청구가 오르는데 신규 청구가 조용하면 「해고는 적지만 다시 일자리를 찾기가 어려워진」 것이다(채용 둔화).</li><li>채용률·이직률이 낮고 해고율도 낮으면 「안 뽑고 안 자르는(low hire, low fire)」 시장이다. 실업률은 낮게 유지돼도 일자리를 잃은 사람에게는 힘든 시장이다.</li><li>자발적 이직률(quits)은 근로자가 다른 일자리를 쉽게 구할 수 있다고 느끼는 정도다. 임금 상승 압력의 선행 지표로 쓰인다.</li></ul><h4>이 카드 읽는 법</h4><ul><li><b>표</b>: 최근 주·달 값, 시장 예상치, 예상 대비(첫 발표치 − 예상). 청구는 +면 예상보다 해고가 많았던 것(노동시장에 나쁜 쪽)이다.</li><li><b>청구(주간)</b>: 신규(왼쪽 축)와 4주 평균, 연속(오른쪽 축). 주황 점 = 그 주 예상치.</li><li><b>JOLTS 비율</b>: 채용률·해고율·이직률(취업자 대비 %).</li><li><b>예상 대비(신규 청구)</b>: 주마다 첫 발표치 − 예상. 빨강이 몰리면 시장이 해고 증가를 과소평가하고 있는 것이다.</li></ul><h4>그래서 주식엔 (만약 X면 Y)</h4><ul><li>신규 청구 4주 평균이 꾸준히 오르면 노동시장 둔화가 「채용 감소」에서 「해고」 단계로 넘어간 것이다. 금리 인하(또는 인상 중단) 기대가 커지고 경기민감주에는 부담이다.</li><li>채용률이 내려가고 연속 청구가 오르면 실업 기간이 길어지는 것이다. 몇 달 뒤 소비 둔화로 이어지는 경로다.</li><li>이직률이 내려가면 임금 상승세가 꺾이는 쪽이다. 서비스 물가에는 우호적이다.</li></ul><h4>흔한 함정</h4><ul><li>명절이 낀 주(추수감사절·연말)나 7월 자동차 공장 정비 기간은 계절조정이 어려워 크게 튄다.</li><li>일부 주(state)의 제도 변경이나 부정 청구가 숫자를 흔들기도 한다.</li><li>2020년 봄은 신규 청구가 주당 수백만 건이라, 기간을 「전체」로 두면 축이 커져 최근 변화가 안 보인다. 기간 바를 줄여서 본다.</li></ul></div></details>
+</section>
+<script>window.__CLAIMS__ = __CLAIMSDATA__;</script>
 <section class="card" id="ec-pc-card"><div class="card-head"><div><div class="card-title">PCE — CPI·PPI로 근원 PCE 추정 · 실제값 대조</div>
   <div class="card-sub" id="ec-pc-sub">BEA · 월 1회</div></div><div class="card-tools"><div class="seg" id="ec-pc-v"></div></div></div>
   <div id="ec-pc-tbl"></div><div class="mx-box" style="height:320px;margin-top:10px"><canvas id="ec-pc-c"></canvas></div>
@@ -541,16 +554,43 @@ fr.addEventListener('load',function(){try{var b=fr.contentDocument.documentEleme
 // ---- PPI 세부 (scripts/ppi_data.py → data/ppi.json) ----
 var P=window.__PPI__,PV=0,PCH=null;try{PV=+(localStorage.getItem('krflow.ec.ppiv')||0);}catch(e){}
 function pf(v,d){if(v==null) return '–';var t=Number(v).toFixed(d==null?2:d);if(/^-0\.0+$/.test(t)) t=t.slice(1);return (+t>0?'+':'')+t+'%';}
-function ppiTable(){var i=P.months.length-1,h='<div style="overflow-x:auto"><table class="mx-tbl ec-tbl"><thead><tr><th class="l">'+P.latest+' (계절조정 MoM · 원계열 YoY)</th><th>MoM</th><th>직전 MoM</th><th>YoY</th><th>3개월 연율</th></tr></thead><tbody>';
-  P.head.forEach(function(r){var sub=/^ /.test(r.ko);h+='<tr><td class="l" style="'+(sub?'padding-left:22px;color:var(--text-dim)':'font-weight:700')+'">'+r.ko.trim()+'</td><td><b>'+pf(r.mom[i])+'</b></td><td>'+pf(r.mom[i-1])+'</td><td>'+pf(r.yoy[i],1)+'</td><td>'+pf(r.ann3[i],1)+'</td></tr>';});
-  document.getElementById('ec-ppi-tbl').innerHTML=h+'</tbody></table></div>';}
+// ---- 공통: 기간 바(2020-01~) · 시장 예상치(scripts/consensus_data.py → window.__CONS__) ----
+var CN=(window.__CONS__||{}).cons||{},ECR={p:'2Y',a:'',b:''};try{var _r=JSON.parse(localStorage.getItem('krflow.ec.range')||'null');if(_r&&_r.p) ECR=_r;}catch(e){}
+var ECP=[['6M',6],['1Y',12],['2Y',24],['3Y',36],['5Y',60],['전체',0]];
+// 기간 바 → 차트 구간. months = 'YYYY-MM' 또는 주간 'YYYY-MM-DD'(앞 7자리로 비교)
+function ecWin(months){var n=months.length,last=months[n-1].slice(0,7),lo,hi;
+  if(ECR.p==='custom'&&ECR.a){lo=ECR.a;hi=ECR.b||last;}
+  else{var k=0;ECP.forEach(function(x){if(x[0]===ECR.p) k=x[1];});hi=last;
+    if(!k) lo='2020-01';else{var y=+last.slice(0,4),mo=+last.slice(5,7)-k+1;while(mo<1){mo+=12;y--;}lo=y+'-'+('0'+mo).slice(-2);}}
+  var s=0,e=n-1;while(s<n&&months[s].slice(0,7)<lo) s++;while(e>s&&months[e].slice(0,7)>hi) e--;
+  if(s>=n){s=Math.max(0,n-24);e=n-1;}
+  return {L:months.slice(s,e+1),cut:function(a){return (a||[]).slice(s,e+1);}};}
+function ecO(k,ref){return (CN[k]||{})[ref]||null;}
+// 예상치 칸 [예상, 예상 대비]. 실제 = 첫 발표치(a1) 우선, 없으면 own(이 카드 값). u='k' 천 → 만(명·건), 'p' %
+function ecC(k,ref,own,u,unit,sign){var o=ecO(k,ref);if(!o||o.f==null) return ['–',''];var a=o.a1!=null?o.a1:own,d=a==null?null:a-o.f;
+  if(u==='k'){var mf=function(v,sg){return (v<0?'−':sg&&v>0?'+':'')+(Math.abs(v)/10).toFixed(1)+'만'+(unit||'');};return [mf(o.f,sign),d==null?'–':mf(Math.round(d*10)/10,true)];}
+  var t=Math.abs(d==null?0:d).toFixed(o.a1!=null?1:2);
+  return [Number(o.f).toFixed(1)+'%',d==null?'–':(+t===0?'0.0':(d>0?'+':'−')+t)+'%p'];}
+function ecFoot(ref,keys){var o=null,src={};keys.forEach(function(k){var x=ecO(k,ref);if(x&&x.f!=null){o=o||x;if(x.src) src[x.src]=1;}});
+  return '<div class="card-sub" style="margin-top:6px">'+(o?'예상치 = 발표 직전 시장 컨센서스('+Object.keys(src).join(' · ')+(o.rel?' · '+o.rel.slice(5).replace('-','/')+' 발표':'')+') · 예상 대비 = 첫 발표치 − 예상(첫 발표치가 없으면 이 카드 값으로 계산)':'예상치: 이 기준월('+ref+')은 아직 없음')+'</div>';}
+function ecPts(k,L,label,color,style){return {type:'line',label:label,data:L.map(function(m){var o=ecO(k,m);return o&&o.f!=null?o.f:null;}),borderColor:color,backgroundColor:color,showLine:false,pointStyle:style||'line',pointRadius:style?5:9,pointBorderWidth:style?1:3,order:0};}
+function ecRangeUI(){var sb=document.getElementById('ec-rng');if(!sb) return;sb.innerHTML='';
+  ECP.forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];if(ECR.p===x[0]) b.className='on';b.onclick=function(){ECR={p:x[0],a:'',b:''};ecSave();};sb.appendChild(b);});
+  var a=document.getElementById('ec-r0'),b=document.getElementById('ec-r1');a.value=ECR.p==='custom'?ECR.a:'';b.value=ECR.p==='custom'?(ECR.b||''):'';
+  a.onchange=b.onchange=function(){if(!a.value) return;ECR={p:'custom',a:a.value,b:b.value||''};ecSave();};}
+function ecSave(){try{localStorage.setItem('krflow.ec.range',JSON.stringify(ECR));}catch(e){}ecRangeUI();if(P) ppiDraw();if(RT) rtDraw();if(EM) emDraw();if(CL) clDraw();if(PC) pcDraw();}
+var PK=[['ppi_mom','ppi_yoy'],['ppi_core_mom','ppi_core_yoy'],['ppi_xfet_mom','ppi_xfet_yoy']];
+function ppiTable(){var i=P.months.length-1,ref=P.latest,h='<div style="overflow-x:auto"><table class="mx-tbl ec-tbl"><thead><tr><th class="l">'+P.latest+' (계절조정 MoM · 원계열 YoY)</th><th>MoM</th><th>예상</th><th>예상 대비</th><th>직전 MoM</th><th>YoY</th><th>예상 YoY · 대비</th><th>3개월 연율</th></tr></thead><tbody>';
+  P.head.forEach(function(r,j){var sub=/^ /.test(r.ko),k=PK[j],c1=k?ecC(k[0],ref,r.mom[i],'p'):['',''],c2=k?ecC(k[1],ref,r.yoy[i],'p'):['',''];
+    h+='<tr><td class="l" style="'+(sub?'padding-left:22px;color:var(--text-dim)':'font-weight:700')+'">'+r.ko.trim()+'</td><td><b>'+pf(r.mom[i])+'</b></td><td>'+c1[0]+'</td><td><b>'+c1[1]+'</b></td><td>'+pf(r.mom[i-1])+'</td><td>'+pf(r.yoy[i],1)+'</td><td>'+(c2[0]===''||c2[0]==='–'?c2[0]:c2[0]+' · <b>'+c2[1]+'</b>')+'</td><td>'+pf(r.ann3[i],1)+'</td></tr>';});
+  document.getElementById('ec-ppi-tbl').innerHTML=h+'</tbody></table></div>'+ecFoot(ref,['ppi_mom','ppi_core_mom','ppi_yoy']);}
 function ppiDraw(){if(!P) return;var css=getComputedStyle(document.documentElement),cv=function(n){return css.getPropertyValue(n).trim();};
-  var C={dim:cv('--text-dim'),muted:cv('--text-muted'),grid:'rgba(151,252,228,.13)'},L=P.months.slice(-24),n=L.length,cut=function(a){return a.slice(-n);};
+  var C={dim:cv('--text-dim'),muted:cv('--text-muted'),grid:'rgba(151,252,228,.13)'},W=ecWin(P.months),L=W.L,cut=W.cut;
   var sb=document.getElementById('ec-ppi-v');sb.innerHTML='';[['MoM·YoY 추이',0],['파이프라인 YoY',1],['유통마진 MoM',2]].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];if(x[1]===PV) b.className='on';b.onclick=function(){PV=x[1];try{localStorage.setItem('krflow.ec.ppiv',PV);}catch(e){}ppiDraw();};sb.appendChild(b);});
   var ds,y2=false,note;
   if(PV===0){var H=P.head[0],K=P.head[1];y2=true;
     ds=[{type:'bar',label:'헤드라인 MoM',data:cut(H.mom),backgroundColor:'rgba(232,130,58,.7)',yAxisID:'y'},{type:'bar',label:'근원(식품·에너지 제외) MoM',data:cut(K.mom),backgroundColor:'rgba(57,135,229,.7)',yAxisID:'y'},
-        {type:'line',label:'헤드라인 YoY',data:cut(H.yoy),borderColor:'#e8823a',pointRadius:0,borderWidth:2,yAxisID:'y2'},{type:'line',label:'근원 YoY',data:cut(K.yoy),borderColor:'#3987e5',pointRadius:0,borderWidth:2,yAxisID:'y2'}];
+        {type:'line',label:'헤드라인 YoY',data:cut(H.yoy),borderColor:'#e8823a',pointRadius:0,borderWidth:2,yAxisID:'y2'},{type:'line',label:'근원 YoY',data:cut(K.yoy),borderColor:'#3987e5',pointRadius:0,borderWidth:2,yAxisID:'y2'},ecPts('ppi_mom',L,'예상 MoM(헤드라인)','#F2FFFC')];
     note='막대 = 전월 대비(계절조정, 왼쪽 축) · 선 = 전년 대비(원계열, 오른쪽 축). 근원 = 최종수요에서 식품·에너지 제외(WPSFD49104).';}
   else if(PV===1){var col=['#d55181','#e8823a','#d4a72c','#2aa58a','#F2FFFC'];
     ds=P.pipe.map(function(r,j){return {type:'line',label:r.ko,data:cut(r.yoy),borderColor:col[j%col.length],backgroundColor:col[j%col.length],pointRadius:0,borderWidth:j===P.pipe.length-1?2.6:1.8};});
@@ -567,15 +607,16 @@ function ppiDraw(){if(!P) return;var css=getComputedStyle(document.documentEleme
 if(P){ppiTable();}else{document.getElementById('ec-ppi-tbl').innerHTML='<div class="card-sub">PPI 데이터 없음 — scripts/ppi_data.py 실행 필요</div>';}
 // ---- 소매판매 세부 (scripts/retail_data.py → data/retail.json) ----
 var RT=window.__RETAIL__,RV=0,RCH=null;try{RV=+(localStorage.getItem('krflow.ec.rtv')||0);}catch(e){}
-function rtTable(){var i=RT.months.length-1,h='<div style="overflow-x:auto"><table class="mx-tbl ec-tbl"><thead><tr><th class="l">'+RT.latest+' (계절조정 판매액 기준)</th><th>MoM</th><th>직전 MoM</th><th>YoY</th><th>3개월 연율</th></tr></thead><tbody>';
-  RT.head.forEach(function(r,j){h+='<tr><td class="l" style="'+(j===0||j===4?'font-weight:700':'padding-left:22px;color:var(--text-dim)')+'">'+r.ko+(j===4?' <span class="rk-sub">(전체 − 자동차·건축자재·주유소·음식점)</span>':'')+'</td><td><b>'+pf(r.mom[i])+'</b></td><td>'+pf(r.mom[i-1])+'</td><td>'+pf(r.yoy[i],1)+'</td><td>'+pf(r.ann3[i],1)+'</td></tr>';});
+var RK=['rs_mom','rs_xauto',null,'rs_xautogas','rs_ctrl'];
+function rtTable(){var i=RT.months.length-1,ref=RT.latest,h='<div style="overflow-x:auto"><table class="mx-tbl ec-tbl"><thead><tr><th class="l">'+RT.latest+' (계절조정 판매액 기준)</th><th>MoM</th><th>예상</th><th>예상 대비</th><th>직전 MoM</th><th>YoY</th><th>3개월 연율</th></tr></thead><tbody>';
+  RT.head.forEach(function(r,j){var c1=RK[j]?ecC(RK[j],ref,r.mom[i],'p'):['–',''];h+='<tr><td class="l" style="'+(j===0||j===4?'font-weight:700':'padding-left:22px;color:var(--text-dim)')+'">'+r.ko+(j===4?' <span class="rk-sub">(전체 − 자동차·건축자재·주유소·음식점)</span>':'')+'</td><td><b>'+pf(r.mom[i])+'</b></td><td>'+c1[0]+'</td><td><b>'+c1[1]+'</b></td><td>'+pf(r.mom[i-1])+'</td><td>'+pf(r.yoy[i],1)+'</td><td>'+pf(r.ann3[i],1)+'</td></tr>';});
   var rv=RT.revision&&RT.revision.rows&&RT.revision.rows.length?'수정: '+RT.revision.rows.map(function(x){return x.month.slice(2).replace('-','.')+' '+pf(x.prev)+' → '+pf(x.now);}).join(', '):'';
-  document.getElementById('ec-rt-tbl').innerHTML=h+'</tbody></table></div>'+(rv?'<div class="card-sub" style="margin-top:4px">'+rv+'</div>':'');}
+  document.getElementById('ec-rt-tbl').innerHTML=h+'</tbody></table></div>'+(rv?'<div class="card-sub" style="margin-top:4px">'+rv+'</div>':'')+ecFoot(ref,['rs_mom','rs_ctrl']);}
 function rtDraw(){if(!RT) return;var css=getComputedStyle(document.documentElement),cv=function(n){return css.getPropertyValue(n).trim();};
-  var C={dim:cv('--text-dim'),muted:cv('--text-muted'),grid:'rgba(151,252,228,.13)'},n=24,L=RT.months.slice(-n),cut=function(a){return a.slice(-n);},i=RT.months.length-1;
+  var C={dim:cv('--text-dim'),muted:cv('--text-muted'),grid:'rgba(151,252,228,.13)'},W=ecWin(RT.months),L=W.L,cut=W.cut,i=RT.months.length-1;
   var sb=document.getElementById('ec-rt-v');sb.innerHTML='';[['MoM 추이',0],['업종 기여(최근월)',1],['주유소 가격 vs 물량',2]].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];if(x[1]===RV) b.className='on';b.onclick=function(){RV=x[1];try{localStorage.setItem('krflow.ec.rtv',RV);}catch(e){}rtDraw();};sb.appendChild(b);});
   var type='bar',labels=L.map(function(m){return m.slice(2).replace('-','.');}),ds,idx='x',note;
-  if(RV===0){ds=[{label:'헤드라인',data:cut(RT.head[0].mom),backgroundColor:'rgba(232,130,58,.7)'},{label:'컨트롤그룹',data:cut(RT.head[4].mom),backgroundColor:'rgba(57,135,229,.75)'},{type:'line',label:'주유소 제외',data:cut(RT.head[2].mom),borderColor:'#2aa58a',pointRadius:2,borderWidth:1.6}];
+  if(RV===0){ds=[{label:'헤드라인',data:cut(RT.head[0].mom),backgroundColor:'rgba(232,130,58,.7)'},{label:'컨트롤그룹',data:cut(RT.head[4].mom),backgroundColor:'rgba(57,135,229,.75)'},{type:'line',label:'주유소 제외',data:cut(RT.head[2].mom),borderColor:'#2aa58a',pointRadius:2,borderWidth:1.6},ecPts('rs_mom',L,'예상(헤드라인)','#F2FFFC'),ecPts('rs_ctrl',L,'예상(컨트롤그룹)','#9db3b0','rectRot')];
     note='헤드라인과 컨트롤그룹(GDP 소비 계산에 들어가는 묶음)이 갈리면 자동차·주유소·음식점 같은 변동 큰 항목이 헤드라인을 끌고 간 것.';}
   else if(RV===1){var cs=RT.cats.slice().sort(function(a,b){return (b.contrib[i]||0)-(a.contrib[i]||0);});idx='y';labels=cs.map(function(c){return c.ko+' ('+c.share+'%)';});
     ds=[{label:RT.latest+' 전체 MoM 기여(%p)',data:cs.map(function(c){return c.contrib[i];}),backgroundColor:cs.map(function(c){return (c.contrib[i]||0)>=0?'rgba(240,117,106,.75)':'rgba(120,170,255,.75)';})}];
@@ -593,12 +634,7 @@ if(RT){rtTable();}else{document.getElementById('ec-rt-tbl').innerHTML='<div clas
 var EM=window.__EMP__,EV=0,ECH=null;try{EV=+(localStorage.getItem('krflow.ec.emv')||0);}catch(e){}
 function man(v){return v==null?'–':(v>0?'+':v<0?'−':'')+(Math.abs(v)/10).toFixed(1)+'만';}
 function emTable(){var i=EM.months.length-1,c=EM.cps,pr=EM.prelim.indexOf(EM.latest)>=0?' <span class="prov-tag">잠정</span>':'';
-  var CS=(EM.cons||{})[EM.latest]||{},srcs={};
-  // 예상치 칸(scripts/consensus_data.py): kind = 'k' 천 명 / 'p' 예상·차이 소수 1자리 / 'm' 예상·차이 2자리 / 'y' 예상 1자리·차이 2자리
-  var ce=function(k,act,kind){var o=CS[k];if(!o) return ['–',''];srcs[o.src]=1;var d=act==null?null:act-o.v;
-    if(kind==='k') return [man(o.v)+' 명',d==null?'–':man(Math.round(d))+' 명'];
-    var t=function(v,n){var x=Math.abs(v).toFixed(n);return (+x===0?'':v>0?'+':'−')+x;};
-    return [(kind==='m'?t(o.v,2):o.v.toFixed(1))+'%',d==null?'–':t(d,kind==='p'?1:2)+'%p'];};
+  var ref=EM.latest,ce=function(k,own,u){return ecC(k,ref,own,u,u==='k'?' 명':'',true);};
   var row=function(k,a,b,cc,dd,bold,cs){cs=cs||['',''];return '<tr><td class="l" style="'+(bold?'font-weight:700':'padding-left:22px;color:var(--text-dim)')+'">'+k+'</td><td><b>'+a+'</b></td><td>'+cs[0]+'</td><td><b>'+cs[1]+'</b></td><td>'+b+'</td><td>'+cc+'</td><td>'+dd+'</td></tr>';};
   var lv=function(a,d){return a[i]==null?'–':Number(a[i]).toFixed(d==null?1:d)+'%';},lp=function(a,d){return a[i-1]==null?'–':Number(a[i-1]).toFixed(d==null?1:d)+'%';},dl=function(a){return a[i]==null||a[i-1]==null?'–':((a[i]-a[i-1])>0?'+':'')+(a[i]-a[i-1]).toFixed(1)+'%p';};
   var h='<div style="overflow-x:auto"><table class="mx-tbl ec-tbl"><thead><tr><th class="l">'+EM.latest+pr+'</th><th>이번 달</th><th>예상치</th><th>예상 대비</th><th>직전 달</th><th>3개월 평균 / 변화</th><th>비고</th></tr></thead><tbody>';
@@ -608,19 +644,22 @@ function emTable(){var i=EM.months.length-1,c=EM.cps,pr=EM.prelim.indexOf(EM.lat
   h+=row('실업률',lv(c.ur),lp(c.ur),dl(c.ur),'U-6(광의) '+lv(c.u6)+' ('+dl(c.u6)+')',true,ce('ur',c.ur[i],'p'));
   h+=row('경제활동참가율',lv(c.lfpr),lp(c.lfpr),dl(c.lfpr),'',false);
   h+=row('핵심연령(25~54) 고용률',lv(c.epop),lp(c.epop),dl(c.epop),'실업률보다 노동시장 체력을 덜 왜곡',false);
-  h+=row('시간당 임금 MoM',pf(EM.ahe_mom[i]),pf(EM.ahe_mom[i-1]),'','',true,ce('ahe_mom',EM.ahe_mom[i],'m'));
-  h+=row('시간당 임금 YoY',pf(EM.ahe_yoy[i],1),pf(EM.ahe_yoy[i-1],1),'','',false,ce('ahe_yoy',EM.ahe_yoy[i],'y'));
+  h+=row('시간당 임금 MoM',pf(EM.ahe_mom[i]),pf(EM.ahe_mom[i-1]),'','',true,ce('ahe_mom',EM.ahe_mom[i],'p'));
+  h+=row('시간당 임금 YoY',pf(EM.ahe_yoy[i],1),pf(EM.ahe_yoy[i-1],1),'','',false,ce('ahe_yoy',EM.ahe_yoy[i],'p'));
   h+=row('실질 시간당 임금 YoY',pf(EM.real_yoy[i],1),pf(EM.real_yoy[i-1],1),'','명목 임금 − 물가(1982-84 달러)',false);
   h+=row('주당 근로시간',EM.hours[i]==null?'–':EM.hours[i].toFixed(1)+'시간',EM.hours[i-1]==null?'–':EM.hours[i-1].toFixed(1)+'시간','','',false);
-  var sl=Object.keys(srcs);
-  h+='</tbody></table></div><div class="card-sub" style="margin-top:6px">예상치 = 발표 직전 시장 컨센서스'+(sl.length?' · 출처 '+sl.join(' · '):' · 이번 달 예상치 없음')+'. 예상 대비 = 실제 − 예상. 임금은 BLS 원수치로 계산해 반올림 발표치(예 0.2%)와 0.0x%p 다를 수 있음.</div>';
+  h+='</tbody></table></div>'+ecFoot(ref,['nfp','private','ur','ahe_mom','ahe_yoy']);
   document.getElementById('ec-em-tbl').innerHTML=h;}
 function emDraw(){if(!EM) return;var css=getComputedStyle(document.documentElement),cv=function(n){return css.getPropertyValue(n).trim();};
-  var C={dim:cv('--text-dim'),muted:cv('--text-muted'),grid:'rgba(151,252,228,.13)'},n=24,L=EM.months.slice(-n),cut=function(a){return a.slice(-n);},i=EM.months.length-1;
-  var sb=document.getElementById('ec-em-v');sb.innerHTML='';[['고용 증감',0],['실업률·U-6',1],['임금 YoY',2],['업종별(최근월)',3]].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];if(x[1]===EV) b.className='on';b.onclick=function(){EV=x[1];try{localStorage.setItem('krflow.ec.emv',EV);}catch(e){}emDraw();};sb.appendChild(b);});
+  var C={dim:cv('--text-dim'),muted:cv('--text-muted'),grid:'rgba(151,252,228,.13)'},W=ecWin(EM.months),L=W.L,cut=W.cut,i=EM.months.length-1;
+  var sb=document.getElementById('ec-em-v');sb.innerHTML='';[['고용 증감',0],['예상 대비',4],['실업률·U-6',1],['임금 YoY',2],['업종별(최근월)',3]].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];if(x[1]===EV) b.className='on';b.onclick=function(){EV=x[1];try{localStorage.setItem('krflow.ec.emv',EV);}catch(e){}emDraw();};sb.appendChild(b);});
   var type='bar',labels=L.map(function(m){return m.slice(2).replace('-','.');}),ds,idx='x',note,fmt=function(v){return man(v)+' 명';},y2=false;
-  if(EV===0){ds=[{label:'비농업 고용 증감',data:cut(EM.nfp),backgroundColor:cut(EM.nfp).map(function(v){return (v||0)>=0?'rgba(42,165,138,.75)':'rgba(240,117,106,.75)';})},{type:'line',label:'3개월 평균',data:cut(EM.nfp_avg3),borderColor:'#F2FFFC',pointRadius:0,borderWidth:2},{type:'line',label:'민간',data:cut(EM.private),borderColor:'#3987e5',pointRadius:2,borderWidth:1.4},{type:'line',label:'예상치(NFP)',data:L.map(function(m){var o=((EM.cons||{})[m]||{}).nfp;return o?o.v:null;}),borderColor:'#e8823a',backgroundColor:'#e8823a',showLine:false,pointStyle:'line',pointRadius:9,pointBorderWidth:3}];
+  if(EV===0){ds=[{label:'비농업 고용 증감',data:cut(EM.nfp),backgroundColor:cut(EM.nfp).map(function(v){return (v||0)>=0?'rgba(42,165,138,.75)':'rgba(240,117,106,.75)';})},{type:'line',label:'3개월 평균',data:cut(EM.nfp_avg3),borderColor:'#F2FFFC',pointRadius:0,borderWidth:2},{type:'line',label:'민간',data:cut(EM.private),borderColor:'#3987e5',pointRadius:2,borderWidth:1.4},ecPts('nfp',L,'예상치(NFP)','#e8823a')];
     note='막대 = 전월 대비 고용 증감(천 명 → 만 명 표시). 최근 두 달은 잠정이라 다음 두 번의 발표에서 수정된다.';}
+  else if(EV===4){var sp=function(k){return L.map(function(m){var o=ecO(k,m);return o&&o.f!=null&&o.a1!=null?Math.round((o.a1-o.f)*10)/10:null;});},sn=sp('nfp');
+    ds=[{label:'NFP 첫 발표 − 예상',data:sn,backgroundColor:sn.map(function(v){return (v||0)>=0?'rgba(42,165,138,.75)':'rgba(240,117,106,.75)';})},{type:'line',label:'민간 첫 발표 − 예상',data:sp('private'),borderColor:'#3987e5',backgroundColor:'#3987e5',pointRadius:2,borderWidth:1.4}];
+    var se=sn.filter(function(v){return v!=null;}),up=se.filter(function(v){return v>0;}).length;
+    note='막대 = 그달 첫 발표치 − 발표 직전 시장 예상(Investing). 초록 = 예상보다 좋았음. 표시 구간 '+se.length+'번 중 '+up+'번 상회'+(se.length?', 평균 '+man(Math.round(se.reduce(function(s,v){return s+v;},0)/se.length*10)/10)+' 명':'')+'. 첫 발표치 기준이라 나중 수정은 반영 안 됨(수정은 표의 「직전 2개월 수정」).';}
   else if(EV===1){type='line';fmt=function(v){return v==null?'–':v.toFixed(1)+'%';};y2=true;
     ds=[{label:'실업률',data:cut(EM.cps.ur),borderColor:'#e8823a',pointRadius:2,borderWidth:2.2,yAxisID:'y'},{label:'U-6(광의 실업률)',data:cut(EM.cps.u6),borderColor:'#d55181',pointRadius:0,borderWidth:1.6,yAxisID:'y2'},{label:'핵심연령 고용률',data:cut(EM.cps.epop),borderColor:'#2aa58a',pointRadius:0,borderWidth:1.6,yAxisID:'y2',hidden:true}];
     note='왼쪽 축 = 실업률, 오른쪽 축 = U-6(시간제 원하는 사람·구직 단념자 포함)·핵심연령 고용률(범례로 켬). 출처 FRED(BLS 가계조사).';}
@@ -638,6 +677,50 @@ function emDraw(){if(!EM) return;var css=getComputedStyle(document.documentEleme
     scales:{x:{grid:{display:idx==='y',color:C.grid},ticks:{color:C.muted,maxRotation:0,autoSkip:idx==='x',maxTicksLimit:12}},y:{grid:{color:C.grid,display:idx==='x'},ticks:{color:C.muted,autoSkip:false}},
       y2:{display:y2,position:'right',grid:{display:false},ticks:{color:C.muted}}}}});}
 if(EM){emTable();}else{document.getElementById('ec-em-tbl').innerHTML='<div class="card-sub">고용 데이터 없음 — scripts/emp_data.py 실행 필요</div>';}
+// ---- 실업수당 청구 · JOLTS (scripts/claims_data.py → data/claims.json) ----
+var CL=window.__CLAIMS__,CLV=0,CLCH=null;try{CLV=+(localStorage.getItem('krflow.ec.clv')||0);}catch(e){}
+function lastIx(a){for(var j=a.length-1;j>=0;j--) if(a[j]!=null) return j;return -1;}
+function m10(v,u){return v==null?'–':(v/10).toFixed(1)+'만'+(u||'');}
+function avgN(a,j,n){var s=0;for(var t=j-n+1;t<=j;t++){if(t<0||a[t]==null) return null;s+=a[t];}return s/n;}
+function clTable(){var W=CL.weeks,iw=lastIx(CL.icsa),ic=lastIx(CL.ccsa),M=CL.months,jm=lastIx(CL.hires),wl=function(d){return d.slice(2).replace(/-/g,'.');};
+  var row=function(k,a,c,b,d,e,bold){return '<tr><td class="l" style="'+(bold?'font-weight:700':'padding-left:22px;color:var(--text-dim)')+'">'+k+'</td><td><b>'+a+'</b></td><td>'+c[0]+'</td><td><b>'+c[1]+'</b></td><td>'+b+'</td><td>'+d+'</td><td>'+e+'</td></tr>';};
+  var rt=function(v){return v==null?'–':v.toFixed(1)+'%';},none=['',''];
+  var h='<div style="overflow-x:auto"><table class="mx-tbl ec-tbl"><thead><tr><th class="l">지표</th><th>최근</th><th>예상치</th><th>예상 대비</th><th>직전</th><th>평균</th><th>1년 전</th></tr></thead><tbody>';
+  h+=row('신규 청구 <span class="rk-sub">주 '+wl(W[iw])+' 마감</span>',m10(CL.icsa[iw],' 건'),ecC('icsa',W[iw],CL.icsa[iw],'k',' 건'),m10(CL.icsa[iw-1],' 건'),m10(CL.ic4w[iw],' 건')+' (4주)',m10(CL.icsa[iw-52],' 건'),true);
+  h+=row('연속 청구 <span class="rk-sub">주 '+wl(W[ic])+' 마감</span>',m10(CL.ccsa[ic],' 건'),ecC('ccsa',W[ic],CL.ccsa[ic],'k',' 건'),m10(CL.ccsa[ic-1],' 건'),m10(avgN(CL.ccsa,ic,4),' 건')+' (4주)',m10(CL.ccsa[ic-52],' 건'),true);
+  h+=row('JOLTS 구인 건수 <span class="rk-sub">'+M[jm]+'</span>',m10(CL.openings[jm],' 건'),ecC('jolts_open',M[jm],CL.openings[jm],'k',' 건'),m10(CL.openings[jm-1],' 건'),m10(avgN(CL.openings,jm,3),' 건')+' (3개월)',m10(CL.openings[jm-12],' 건'),false);
+  [['채용률','hires','신규 채용 ÷ 취업자'],['해고율','layoffs','해고(layoffs & discharges) ÷ 취업자'],['자발적 이직률','quits','스스로 그만둔 사람 ÷ 취업자 — 임금 압력 선행'],['구인율','open_rate','구인 ÷ (취업자 + 구인)']].forEach(function(r,j){var a=CL[r[1]];
+    h+=row(r[0]+' <span class="rk-sub">'+r[2]+'</span>',rt(a[jm]),none,rt(a[jm-1]),rt(avgN(a,jm,3))+' (3개월)',rt(a[jm-12]),j<2);});
+  var nx=Object.keys(CN.icsa||{}).filter(function(d){return d>W[iw]&&CN.icsa[d].f!=null;}).sort()[0],nc=Object.keys(CN.ccsa||{}).filter(function(d){return d>W[ic]&&CN.ccsa[d].f!=null;}).sort()[0];
+  var nt=nx?'다음 발표 예상('+CN.icsa[nx].rel.slice(5).replace('-','/')+'): 신규 '+m10(CN.icsa[nx].f,' 건')+' (주 '+wl(nx)+')'+(nc?' · 연속 '+m10(CN.ccsa[nc].f,' 건')+' (주 '+wl(nc)+')':''):'';
+  document.getElementById('ec-cl-tbl').innerHTML=h+'</tbody></table></div>'+ecFoot(W[iw],['icsa'])+(nt?'<div class="card-sub">'+nt+'</div>':'');}
+function clDraw(){if(!CL) return;var css=getComputedStyle(document.documentElement),cv=function(n){return css.getPropertyValue(n).trim();};
+  var C={dim:cv('--text-dim'),muted:cv('--text-muted'),grid:'rgba(151,252,228,.13)'};
+  var sb=document.getElementById('ec-cl-v');sb.innerHTML='';[['청구(주간)',0],['JOLTS 비율',1],['예상 대비(신규 청구)',2]].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];if(x[1]===CLV) b.className='on';b.onclick=function(){CLV=x[1];try{localStorage.setItem('krflow.ec.clv',CLV);}catch(e){}clDraw();};sb.appendChild(b);});
+  var W,L,ds,type='line',note,fmt=function(v){return m10(v,' 건');},y2=false,yt=function(v){return (v/10)+'만';};
+  if(CLV===1){W=ecWin(CL.months);L=W.L;fmt=function(v){return v==null?'–':v.toFixed(1)+'%';};yt=function(v){return v+'%';};
+    ds=[{label:'채용률',data:W.cut(CL.hires),borderColor:'#2aa58a',pointRadius:0,borderWidth:2.2},{label:'해고율',data:W.cut(CL.layoffs),borderColor:'#f0756a',pointRadius:0,borderWidth:2.2},
+        {label:'자발적 이직률',data:W.cut(CL.quits),borderColor:'#3987e5',pointRadius:0,borderWidth:1.8},{label:'구인율',data:W.cut(CL.open_rate),borderColor:'#d4a72c',pointRadius:0,borderWidth:1.6,hidden:true}];
+    note='JOLTS(월간, 계절조정, 취업자 대비 %). 채용률이 내려가는데 해고율이 그대로면 「안 뽑고 안 자르는」 시장 → 실업률은 버텨도 일자리를 잃은 사람은 재취업이 어려움. 구인율은 범례로 켬. 최신 '+CL.months[lastIx(CL.hires)]+'(기준월 약 5주 뒤 발표).';}
+  else if(CLV===2){W=ecWin(CL.weeks);L=W.L;type='bar';
+    var sv=L.map(function(d){var o=ecO('icsa',d);return o&&o.f!=null&&o.a1!=null?Math.round((o.a1-o.f)*10)/10:null;});
+    ds=[{label:'신규 청구 첫 발표 − 예상',data:sv,backgroundColor:sv.map(function(v){return (v||0)>0?'rgba(240,117,106,.75)':'rgba(42,165,138,.75)';})}];
+    fmt=function(v){return v==null?'–':(v>0?'+':v<0?'−':'')+(Math.abs(v)/10).toFixed(1)+'만 건';};yt=function(v){return (v/10)+'만';};
+    var se=sv.filter(function(v){return v!=null;}),up=se.filter(function(v){return v>0;}).length;
+    note='막대 = 그 주 신규 청구 첫 발표치 − 발표 직전 시장 예상(Investing). 빨강 = 예상보다 청구가 많았음(노동시장에 나쁜 쪽). 표시 구간 '+se.length+'주 중 '+up+'주 예상 상회.';}
+  else{W=ecWin(CL.weeks);L=W.L;y2=true;
+    ds=[{label:'신규 청구',data:W.cut(CL.icsa),borderColor:'#f0756a',pointRadius:0,borderWidth:2,yAxisID:'y'},{label:'신규 4주 평균',data:W.cut(CL.ic4w),borderColor:'#F2FFFC',borderDash:[5,4],pointRadius:0,borderWidth:1.6,yAxisID:'y'},
+        {label:'연속 청구(오른쪽 축)',data:W.cut(CL.ccsa),borderColor:'#3987e5',pointRadius:0,borderWidth:2,yAxisID:'y2'},Object.assign(ecPts('icsa',L,'예상(신규)','#e8823a','circle'),{pointRadius:2.5,yAxisID:'y'})];
+    note='주간(계절조정, 주 마지막 토요일). 신규 청구 = 해고의 가장 빠른 신호 → 4주 평균(점선)으로 방향을 본다. 연속 청구(오른쪽 축)가 오르는데 신규가 조용하면 재취업이 어려워진 것. 주황 점 = 그 주 시장 예상. 2020년 봄은 축이 커지니 기간을 줄여서 본다.';}
+  var labels=L.map(function(m){return m.length>7?m.slice(2).replace(/-/g,'.'):m.slice(2).replace('-','.');});
+  document.getElementById('ec-cl-sub').textContent='FRED(DOL 청구·BLS JOLTS) · 청구 '+CL.weeks[lastIx(CL.icsa)]+' 주까지 · JOLTS '+CL.months[lastIx(CL.hires)]+'까지 · 받은 날 '+CL.fetched;
+  document.getElementById('ec-cl-note').textContent=note;
+  if(CLCH) CLCH.destroy();
+  CLCH=new Chart(document.getElementById('ec-cl-c'),{type:type,data:{labels:labels,datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
+    plugins:{legend:{labels:{color:C.dim,boxWidth:12,boxHeight:6}},tooltip:{callbacks:{label:function(it){return ' '+it.dataset.label+'  '+fmt(it.raw);}}}},
+    scales:{x:{grid:{display:false},ticks:{color:C.muted,maxRotation:0,autoSkip:true,maxTicksLimit:12}},y:{grid:{color:C.grid},ticks:{color:C.muted,callback:yt}},
+      y2:{display:y2,position:'right',grid:{display:false},ticks:{color:'#3987e5',callback:function(v){return (v/10)+'만';}}}}}});}
+if(CL){clTable();}else{document.getElementById('ec-cl-tbl').innerHTML='<div class="card-sub">청구·JOLTS 데이터 없음 — scripts/claims_data.py 실행 필요</div>';}
 // ---- PCE 추정·대조 (scripts/pce_data.py → data/pce.json) ----
 var PC=window.__PCE__,PCV=0,PCH2=null;try{PCV=+(localStorage.getItem('krflow.ec.pcv')||0);}catch(e){}
 function pcTable(){var M=PC.months,la=M.indexOf(PC.last_actual),nm=null;for(var j=M.length-1;j>=0;j--) if(PC.core.now_mom[j]!=null){nm=j;break;}
@@ -647,7 +730,14 @@ function pcTable(){var M=PC.months,la=M.indexOf(PC.last_actual),nm=null;for(var 
     var ec=er==null?'':(Math.abs(er)<=0.05?'color:var(--hl-teal)':'color:'+(er>0?'#DC2626':'#2563EB'));
     h+='<tr><td class="l" style="font-weight:700">'+k[1]+'</td><td><b>'+pf(x.act_mom[la])+'</b></td><td>'+(est!=null?pf(est)+' → <span style="font-weight:700;'+ec+'">'+(er>0?'+':'')+er.toFixed(2)+'%p</span>'+(e?'':' <span style="color:var(--text-muted)">(백테스트)</span>'):'–')+'</td><td>'+pf(x.act_yoy[la],2)+'</td><td><b>'+(nm!=null?pf(x.now_mom[nm]):'–')+'</b></td><td><b>'+(nm!=null?pf(x.now_yoy[nm],2):'–')+'</b></td><td>평균 ±'+x.bt_mae.toFixed(2)+'%p · R² '+x.r2+'</td></tr>';});
   var lg=Object.keys(PC.log||{}).sort().map(function(m){var c=(PC.log[m]||{}).core;if(!c) return null;return lab(m)+' 첫 추정 '+pf(c.first)+(c.actual!=null?' → 실제 '+pf(c.actual)+' (오차 '+(c.err_first>0?'+':'')+c.err_first.toFixed(2)+'%p)':' (실제 발표 전)');}).filter(Boolean);
-  document.getElementById('ec-pc-tbl').innerHTML=h+'</tbody></table></div><div class="card-sub" style="margin-top:4px">추정 기록(근원): '+(lg.length?lg.join(' · '):'–')+' · 오차 = 추정 − 실제(+ 면 추정이 높았음)</div>';}
+  var pk=[['pce_core_mom','pce_core_yoy','core','근원'],['pce_mom','pce_yoy','head','헤드라인']];
+  var ch='<div style="overflow-x:auto;margin-top:8px"><table class="mx-tbl ec-tbl"><thead><tr><th class="l">시장 예상(컨센서스)</th><th>MoM 예상</th><th>MoM 실제 · 예상 대비</th><th>YoY 예상</th><th>YoY 실제 · 예상 대비</th></tr></thead><tbody>';
+  pk.forEach(function(q){var x=PC[q[2]],a=ecO(q[0],lm),b=ecO(q[1],lm),cm=ecC(q[0],lm,x.act_mom[la],'p'),cy=ecC(q[1],lm,x.act_yoy[la],'p');
+    ch+='<tr><td class="l" style="font-weight:700">'+lab(lm)+' '+q[3]+'</td><td>'+cm[0]+'</td><td>'+(a&&a.a1!=null?a.a1.toFixed(1)+'%':pf(x.act_mom[la]))+(cm[1]?' · <b>'+cm[1]+'</b>':'')+'</td><td>'+cy[0]+'</td><td>'+(b&&b.a1!=null?b.a1.toFixed(1)+'%':pf(x.act_yoy[la],2))+(cy[1]?' · <b>'+cy[1]+'</b>':'')+'</td></tr>';});
+  if(nm!=null&&M[nm]>lm) pk.forEach(function(q){var x=PC[q[2]],a=ecO(q[0],M[nm]),b=ecO(q[1],M[nm]);
+    ch+='<tr><td class="l">'+lab(M[nm])+' '+q[3]+' <span class="rk-sub">발표 전</span></td><td>'+(a&&a.f!=null?a.f.toFixed(1)+'%':'아직 없음')+'</td><td>우리 추정 '+pf(x.now_mom[nm])+(a&&a.f!=null?' · 차이 <b>'+((x.now_mom[nm]-a.f)>0?'+':'')+(x.now_mom[nm]-a.f).toFixed(2)+'%p</b>':'')+'</td><td>'+(b&&b.f!=null?b.f.toFixed(1)+'%':'–')+'</td><td>우리 추정 '+pf(x.now_yoy[nm],2)+'</td></tr>';});
+  ch+='</tbody></table></div>'+ecFoot(lm,['pce_core_mom','pce_mom'])+'<div class="card-sub">발표 전 달의 시장 예상은 발표 2~3주 전부터 들어온다.</div>';
+  document.getElementById('ec-pc-tbl').innerHTML=h+'</tbody></table></div>'+ch+'<div class="card-sub" style="margin-top:4px">추정 기록(근원): '+(lg.length?lg.join(' · '):'–')+' · 오차 = 추정 − 실제(+ 면 추정이 높았음)</div>';}
 var PCK='core',PCM=null;try{PCK=localStorage.getItem('krflow.ec.pck')||'core';}catch(e){}
 // 그달 추정값(쪼개기·오차 막대 공통): 처음 낸 추정(기록) > 1개월 앞 백테스트 > 발표 전 추정
 function pcEst(k,m){var x=PC[k],i=PC.months.indexOf(m),e=((PC.log||{})[m]||{})[k];
@@ -660,7 +750,7 @@ function pcGo(code){var st=PC.ko[code]||'';
     if(w&&w.goItem) go(); else fr.addEventListener('load',function(){setTimeout(go,300);},{once:true});}
   else if(/^PPI/.test(st)) document.getElementById('ec-ppi-card').scrollIntoView({behavior:'smooth'});}
 function pcDraw(){if(!PC) return;var css=getComputedStyle(document.documentElement),cv=function(n){return css.getPropertyValue(n).trim();};
-  var C={dim:cv('--text-dim'),muted:cv('--text-muted'),grid:'rgba(151,252,228,.13)'},n=24,L=PC.months.slice(-n),cut=function(a){return a.slice(-n);};
+  var C={dim:cv('--text-dim'),muted:cv('--text-muted'),grid:'rgba(151,252,228,.13)'},W=ecWin(PC.months),L=W.L,cut=W.cut;
   var sb=document.getElementById('ec-pc-v');sb.innerHTML='';[['근원: 실제 vs 예측',0],['헤드라인: 실제 vs 예측',1],['추정치 쪼개기',2]].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];if(x[1]===PCV) b.className='on';b.onclick=function(){PCV=x[1];if(PCV<2){PCK=PCV?'head':'core';try{localStorage.setItem('krflow.ec.pck',PCK);}catch(e){}}try{localStorage.setItem('krflow.ec.pcv',PCV);}catch(e){}pcDraw();};sb.appendChild(b);});
   var type='bar',labels=L.map(function(m){return m.slice(2).replace('-','.');}),ds,idx='x',note,onClick=null,codes=null;
   if(PCV<2){var k=PCV?'head':'core',x=PC[k];
@@ -671,6 +761,7 @@ function pcDraw(){if(!PC) return;var css=getComputedStyle(document.documentEleme
         {type:'bar',label:'추정(실제 발표 전)',data:cut(x.now_mom),backgroundColor:'rgba(232,130,58,.45)',borderColor:'#e8823a',borderWidth:1.5,order:3},
         {type:'line',label:'실제 YoY(오른쪽 축)',data:cut(x.act_yoy),yAxisID:'y2',borderColor:'#7C3AED',backgroundColor:'#7C3AED',borderWidth:2,pointRadius:0,pointHitRadius:6,order:0},
         {type:'line',label:'추정 YoY(오른쪽 축)',data:cut(x.now_yoy).map(function(v,i,a){if(v!=null) return v;return a[i+1]!=null?cut(x.act_yoy)[i]:null;}),yAxisID:'y2',borderColor:'#7C3AED',backgroundColor:'#fff',borderDash:[5,4],borderWidth:2,pointRadius:function(c){return cut(x.now_yoy)[c.dataIndex]!=null?4:0;},order:0},
+        ecPts(k==='core'?'pce_core_mom':'pce_mom',L,'시장 예상 MoM','#94a3b8','rectRot'),
         {type:'bar',label:'오차 = 추정 − 실제(%p)',data:err,backgroundColor:err.map(function(v){return v>0?'rgba(220,38,38,.55)':'rgba(37,99,235,.55)';}),order:2}];
     var me=err.filter(function(v){return v!=null;});
     note='막대(초록) = 실제 PCE MoM(BEA) · 주황 점 = 그달 직전까지의 데이터로만 맞춘 1개월 앞 예측 · 점선 = 전체 표본 적합값 · 주황 테두리 = 아직 발표 전인 달의 추정 · 보라 실선 = 실제 YoY, 보라 점선 = 추정 YoY(오른쪽 축) · 빨강/파랑 막대 = 오차(추정 − 실제, 빨강=추정이 높았음; 처음 낸 추정 기록이 있으면 그것, 없으면 1개월 앞 예측)'+(me.length?' · 표시 구간 평균 |오차| '+(me.reduce(function(s,v){return s+Math.abs(v);},0)/me.length).toFixed(3)+'%p':'')+'. 막대를 누르면 그 달 추정치 쪼개기. 회귀 표본 '+PC.start+'~'+PC.last_actual+'('+x.n+'개월).';
@@ -698,7 +789,8 @@ function pcDraw(){if(!PC) return;var css=getComputedStyle(document.documentEleme
       footer:function(){return PCV<2?'눌러서 그 달 쪼개기':(codes?'CPI·PPI 항목은 눌러서 이동':'');}}}},
     scales:{x:{grid:{display:idx==='y',color:C.grid},ticks:{color:C.muted,maxRotation:0,autoSkip:idx==='x',maxTicksLimit:12}},y:{grid:{color:C.grid,display:idx==='x'},ticks:{color:C.muted,autoSkip:false},title:{display:PCV<2,text:'MoM %',color:C.muted}},y2:{display:PCV<2,position:'right',beginAtZero:false,grace:'10%',grid:{display:false},ticks:{color:'#7C3AED',callback:function(v){return v.toFixed(1)+'%';}},title:{display:true,text:'YoY %',color:'#7C3AED'}}}}});}
 if(PC){pcTable();}else{document.getElementById('ec-pc-tbl').innerHTML='<div class="card-sub">PCE 데이터 없음 — scripts/pce_data.py 실행 필요</div>';}
-window.ECON={show:function(){if(!loaded){loaded=true;fr.src='cpi.html';}if(P) setTimeout(ppiDraw,30);if(RT) setTimeout(rtDraw,40);if(EM) setTimeout(emDraw,50);if(PC) setTimeout(pcDraw,60);}};
+window.ECON={show:function(){if(!loaded){loaded=true;fr.src='cpi.html';}if(P) setTimeout(ppiDraw,30);if(RT) setTimeout(rtDraw,40);if(EM) setTimeout(emDraw,50);if(CL) setTimeout(clDraw,55);if(PC) setTimeout(pcDraw,60);}};
+ecRangeUI();
 if(!document.getElementById('tab-econ').hidden) window.ECON.show();
 })();
 
@@ -1177,12 +1269,21 @@ def _pce_json() -> str:
 
 def _emp_json() -> str:
     p = ROOT / "data" / "emp.json"
+    return p.read_text(encoding="utf-8").replace("</", "<\\/") if p.exists() else "null"
+
+
+def _cons_json() -> str:
+    """scripts/consensus_data.py — 시장 예상치·첫 발표치(기준월별). FF 원장(events)은 화면에 안 씀."""
+    p = ROOT / "data" / "consensus.json"
     if not p.exists():
         return "null"
-    emp = json.loads(p.read_text(encoding="utf-8"))
-    c = ROOT / "data" / "consensus.json"  # scripts/consensus_data.py — 시장 예상치(기준월별)
-    emp["cons"] = json.loads(c.read_text(encoding="utf-8")).get("emp", {}) if c.exists() else {}
-    return json.dumps(emp, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    d = json.loads(p.read_text(encoding="utf-8"))
+    return json.dumps({"cons": d.get("cons", {}), "updated": d.get("updated"), "ok": d.get("ok")}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def _claims_json() -> str:
+    p = ROOT / "data" / "claims.json"
+    return p.read_text(encoding="utf-8").replace("</", "<\\/") if p.exists() else "null"
 
 
 def _retail_json() -> str:
@@ -1196,7 +1297,7 @@ def _ppi_json() -> str:
 
 
 def macro_html() -> str:
-    return MACRO_HTML.replace("__LINKS__", _links_html()).replace("__PPIDATA__", _ppi_json()).replace("__RETAILDATA__", _retail_json()).replace("__EMPDATA__", _emp_json()).replace("__PCEDATA__", _pce_json()).replace("__FUNDDATA__", _fund_json())
+    return MACRO_HTML.replace("__LINKS__", _links_html()).replace("__PPIDATA__", _ppi_json()).replace("__RETAILDATA__", _retail_json()).replace("__EMPDATA__", _emp_json()).replace("__CONSDATA__", _cons_json()).replace("__CLAIMSDATA__", _claims_json()).replace("__PCEDATA__", _pce_json()).replace("__FUNDDATA__", _fund_json())
 
 
 def macro_data_json() -> str:

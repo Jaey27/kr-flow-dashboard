@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "retail.json"
 VIN = ROOT / "data" / "retail_vintage.json"
 API = "https://api.census.gov/data/timeseries/eits/marts"
-MONTHS = 36
+DISPLAY_START = "2020-01"   # 화면 기간 바(경제지표 탭 공통)가 2020-01부터 (12/06 Jae)
 
 HEAD = [("44X72", "소매판매 (헤드라인)"), ("44Y72", "자동차 제외"), ("44Z72", "주유소 제외"), ("44W72", "자동차·주유소 제외"), ("CTRL", "컨트롤그룹")]
 CATS = [("441", "자동차·부품"), ("447", "주유소"), ("722", "음식점·주점"), ("454", "무점포(온라인)"), ("452", "일반상품(백화점 등)"),
@@ -79,12 +79,11 @@ def fetch(start: str) -> dict[str, dict[str, float]]:
 
 
 def main() -> int:
-    y = date.today().year
-    S = fetch(f"{y - 4}-01")
+    S = fetch(f"{int(DISPLAY_START[:4]) - 1}-01")  # YoY 계산용으로 1년 앞부터
     allm = sorted(S["44X72"])
     S["CTRL"] = {m: S["44X72"][m] - S["441"][m] - S["444"][m] - S["447"][m] - S["722"][m] for m in allm
                  if all(m in S[c] for c in ("441", "444", "447", "722"))}
-    months = allm[-MONTHS:]
+    months = [m for m in allm if m >= DISPLAY_START]
 
     def mom(c, m):
         a, i = S.get(c, {}), allm.index(m)

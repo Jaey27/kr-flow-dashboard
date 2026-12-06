@@ -27,7 +27,7 @@ CACHE = ROOT / "data" / "emp_cache"
 UA = "cpi-dashboard (pjy0992@gmail.com)"  # cpi_dashboard/scripts/fetch.py 와 같은 연락처
 BLS = "https://download.bls.gov/pub/time.series/ce/"
 FILES = ["ce.data.01a.CurrentSeasAE", "ce.data.05b.TotalPrivate.AllEmployeeHoursAndEarnings", "ce.data.02b.AllRealEarningsAE"]
-MONTHS = 36
+DISPLAY_START = "2020-01"   # 화면 기간 바(경제지표 탭 공통)가 2020-01부터 (12/06 Jae)
 
 IND = [("CES0500000001", "민간 전체"), ("CES0600000001", "  재화 생산"), ("CES2000000001", "    건설"), ("CES3000000001", "    제조"),
        ("CES4200000001", "  소매"), ("CES4300000001", "  운송·창고"), ("CES5000000001", "  정보"), ("CES5500000001", "  금융"),
@@ -90,7 +90,7 @@ def main() -> int:
         for k, v in b.items():
             prelim.setdefault(k, set()).update(v)
     allm = sorted(S["CES0000000001"])
-    months = allm[-MONTHS:]
+    months = [m for m in allm if m >= DISPLAY_START]
     start = f"{int(months[0][:4]) - 1}-01-01"
     F = {k: fred(v, start) for k, v in FRED.items()}
 
