@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-09T09:59:23+09:00",
+ "fetched_at": "2026-12-09T15:08:31+09:00",
  "prov": [],
  "rows": {
   "2024-10-02": {
@@ -4265,6 +4265,14 @@
    "credit_total": 24611509,
    "ipo_loan": 0,
    "short_total": 44134
+  },
+  "2026-12-08": {
+   "collateral_loan": 24628888,
+   "credit_kosdaq": 5985266,
+   "credit_kospi": 18860839,
+   "credit_total": 24846105,
+   "ipo_loan": 0,
+   "short_total": 34864
   }
  }
 }
