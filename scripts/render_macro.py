@@ -209,6 +209,15 @@ MACRO_HTML = r"""
   <details class="ec-learn"><summary>PCE가 뭐고 이 카드는 어떻게 읽나 <span>눌러서 펼치기</span></summary><div class="ec-lb"><h4>한 줄 요약</h4><p>개인소비지출(Personal Consumption Expenditures) 물가지수다. <b>연준이 공식 목표(연 2%)로 삼는 물가</b>다. 연준은 2012년부터 이 지수를 기준으로 목표를 명시했다.</p><h4>누가 · 언제</h4><ul><li>미국 상무부 경제분석국(BEA)의 「개인소득·지출」 보고서에 담긴다. 대개 월말 무렵 전월분이 나오고, 발표 시각은 미 동부 08:30 = 한국 21:30 (미국 서머타임이 끝나는 11월 첫 일요일~3월 둘째 일요일 전에는 22:30).</li><li>CPI·PPI보다 늦게 나온다. 그래서 발표 전에 이미 시장 예상치가 꽤 정확하게 맞춰져 있고, 예상을 벗어나는 폭(서프라이즈)은 보통 작다.</li></ul><h4>CPI와 무엇이 다른가</h4><ul><li><b>범위</b>: CPI는 가계가 직접 낸 돈만 본다. PCE는 고용주·정부가 대신 낸 의료비까지 포함한다.</li><li><b>비중</b>: 주거비 비중이 CPI는 약 3분의 1인데 PCE는 약 15%다. 대신 의료 비중이 크다. 그래서 집세가 오르는 시기에는 CPI가 PCE보다 높게 나온다.</li><li><b>계산 방식</b>: PCE는 사람들이 비싸진 물건 대신 싼 물건으로 옮겨 가는 것(대체효과)을 매달 반영한다. 그래서 장기적으로 CPI보다 조금 낮게 나오는 경향이 있다.</li><li><b>재료</b>: 일부 항목은 CPI가 아니라 PPI 숫자를 쓴다. 의료 서비스, 항공료, 금융 서비스 수수료 등이다.</li></ul><h4>숫자 감 잡기</h4><ul><li>근원 PCE MoM 0.17%가 연율 약 2%다. 0.3%가 몇 달 이어지면 연 3.5% 페이스라 연준이 불편해한다.</li><li>같은 보고서에 개인소득·소비지출·저축률도 나온다. 물가뿐 아니라 「소비할 체력이 남아 있나」도 같이 본다.</li></ul><h4>이 카드 읽는 법</h4><ul><li><b>표</b>: 최근 실제값(BEA)과, CPI·PPI는 나왔지만 PCE는 아직 안 나온 달의 <b>추정치</b>를 나란히 놓았다. 「1개월 앞 오차」는 지난 12개월 동안 이 방식이 실제와 평균 몇 %p 틀렸는지다.</li><li><b>추정 방법</b>: 과거 데이터로 「근원 PCE MoM ≈ 상수 + 계수 × (CPI 근원상품·주거비·슈퍼코어, PPI 의료·금융 등 소비자 서비스·항공료)」 회귀식을 맞춘다. 계수는 대략 각 항목이 PCE 안에서 차지하는 무게다.</li><li>이 추정은 월가가 CPI·PPI 직후에 하는 근원 PCE 계산과 같은 아이디어를 단순하게 만든 것이다. 오차가 크면 월가 컨센서스를 우선한다.</li></ul><h4>그래서 주식엔 (만약 X면 Y)</h4><ul><li>CPI는 높았는데 PPI 의료·수수료 항목이 낮아서 근원 PCE 추정이 낮게 나오면, 시장은 「연준이 보는 물가는 덜 나쁘다」로 읽는다. 이때 금리 상승 폭이 줄어든다.</li><li>근원 PCE 3개월 연율이 2%대 후반을 넘어 오르는 추세면 금리 인하 기대가 줄어든다. 장기채·성장주에 부담이 되고 달러는 강해지는 쪽이다.</li><li>소비지출은 강한데 저축률이 계속 떨어지면, 지금 소비가 저축을 깎아서 버티는 것이다. 몇 달 뒤 소비 둔화 위험이 커진다.</li></ul><h4>흔한 함정</h4><ul><li>추정치는 CPI·PPI가 다시 계산되는 계절조정 수정(매년 2월)이나 BEA 연례 수정에 흔들린다.</li><li>헤드라인 PCE는 에너지 가격에 크게 움직인다. 연준이 보는 추세는 근원 PCE다.</li></ul></div></details>
 </section>
 <script>window.__PCE__ = __PCEDATA__;</script>
+<section class="card" id="ec-pb-card"><div class="card-head"><div><div class="card-title">잭슨홀 프레임워크 (워시) — PCE 세부 항목 중 3% 넘게 오른 비중 · 기준금리</div>
+  <div class="card-sub" id="ec-pb-sub">BEA PCE 세부 항목 · 뉴욕 연은 기준금리</div></div><div class="card-tools"><div class="seg" id="ec-pb-v"></div></div></div>
+  <div id="ec-pb-sum" class="card-sub" style="font-size:13px;line-height:1.6"></div>
+  <div class="mx-box" style="height:300px;margin-top:8px"><canvas id="ec-pb-c"></canvas></div>
+  <div class="mx-box" style="height:150px;margin-top:4px"><canvas id="ec-pb-r"></canvas></div>
+  <div class="mx-note" id="ec-pb-note"></div>
+  <details class="ec-learn"><summary>워시의 잭슨홀 프레임워크가 뭐고 이 카드는 어떻게 읽나 <span>눌러서 펼치기</span></summary><div class="ec-lb" id="ec-pb-learn"></div></details>
+</section>
+<script>window.__PB__ = __PBDATA__;</script>
 </div>
 <div id="tab-risk" hidden>
 <div class="mx-bar"><span class="lbl">기간</span><div class="seg" id="rk-presets"></div>
@@ -789,7 +798,42 @@ function pcDraw(){if(!PC) return;var css=getComputedStyle(document.documentEleme
       footer:function(){return PCV<2?'눌러서 그 달 쪼개기':(codes?'CPI·PPI 항목은 눌러서 이동':'');}}}},
     scales:{x:{grid:{display:idx==='y',color:C.grid},ticks:{color:C.muted,maxRotation:0,autoSkip:idx==='x',maxTicksLimit:12}},y:{grid:{color:C.grid,display:idx==='x'},ticks:{color:C.muted,autoSkip:false},title:{display:PCV<2,text:'MoM %',color:C.muted}},y2:{display:PCV<2,position:'right',beginAtZero:false,grace:'10%',grid:{display:false},ticks:{color:'#7C3AED',callback:function(v){return v.toFixed(1)+'%';}},title:{display:true,text:'YoY %',color:'#7C3AED'}}}}});}
 if(PC){pcTable();}else{document.getElementById('ec-pc-tbl').innerHTML='<div class="card-sub">PCE 데이터 없음 — scripts/pce_data.py 실행 필요</div>';}
-window.ECON={show:function(){if(!loaded){loaded=true;fr.src='cpi.html';}if(P) setTimeout(ppiDraw,30);if(RT) setTimeout(rtDraw,40);if(EM) setTimeout(emDraw,50);if(CL) setTimeout(clDraw,55);if(PC) setTimeout(pcDraw,60);}};
+// ---- 잭슨홀 프레임워크 (scripts/pce_breadth.py → data/pce_breadth.json, 12/10) : 워시가 정책 기준으로 둔 'PCE 세부 항목 중 3% 넘게 오른 비중' + 기준금리 ----
+var PB=window.__PB__,PBF='2019-01',PBH=null,PBH2=null;try{var _pbf=localStorage.getItem('krflow.ec.pbf');if(_pbf!=null) PBF=_pbf;}catch(e){}
+function pbDraw(){if(!PB) return;var css=getComputedStyle(document.documentElement),cv=function(n){return css.getPropertyValue(n).trim();};
+  var C={dim:cv('--text-dim'),muted:cv('--text-muted'),grid:'rgba(151,252,228,.13)'},lab=function(m){return m.slice(2).replace('-','.');};
+  var sb=document.getElementById('ec-pb-v');sb.innerHTML='';[['2000-01','2000~'],['2019-01','2019~'],['','최근 3년']].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[1];if(x[0]===PBF) b.className='on';b.onclick=function(){PBF=x[0];try{localStorage.setItem('krflow.ec.pbf',PBF);}catch(e){}pbDraw();};sb.appendChild(b);});
+  var fk=Object.keys(PB.ffr).sort(),last=fk[fk.length-1]>PB.months[PB.months.length-1]?fk[fk.length-1]:PB.months[PB.months.length-1],all=[],y=2000,m=1;
+  while(true){var t=y+'-'+(m<10?'0':'')+m;all.push(t);if(t>=last||all.length>600) break;m++;if(m>12){m=1;y++;}}
+  var i0=PBF?Math.max(0,all.indexOf(PBF)):Math.max(0,all.length-36),L=all.slice(i0),ix={};PB.months.forEach(function(t,i){ix[t]=i;});
+  var pick=function(a){return L.map(function(t){return ix[t]!=null?a[ix[t]]:null;});},labels=L.map(lab);
+  var k=PB.months.length-1,ffNow=PB.ffr[fk[fk.length-1]];
+  document.getElementById('ec-pb-sum').innerHTML='<b>'+lab(PB.months[k])+' 기준 '+PB.s12[k].toFixed(0)+'%</b> (6개월 연율 '+PB.s6[k].toFixed(0)+'%) · 팬데믹 전 20년 평균 '+PB.pre12.toFixed(0)+'% · 팬데믹 후 고점 '+PB.peak12.v.toFixed(0)+'% ('+lab(PB.peak12.ym)+') · 기준금리 '+ffNow.toFixed(2)+'% (상단, '+PB.ffr_last.slice(5).replace('-','/')+' 기준)';
+  var ttl=function(it){return ' '+it.dataset.label+'  '+(it.raw==null?'–':Number(it.raw).toFixed(/기준금리/.test(it.dataset.label)?2:0)+'%');};
+  var xs={grid:{display:false},ticks:{color:C.muted,maxRotation:0,autoSkip:true,maxTicksLimit:12}},fit=function(a){a.width=64;};  // 두 차트 y축 폭을 맞춰 x 위치를 정렬
+  if(PBH) PBH.destroy();if(PBH2) PBH2.destroy();
+  PBH=new Chart(document.getElementById('ec-pb-c'),{type:'line',data:{labels:labels,datasets:[
+      {label:'12개월 상승률 > 3% 비중',data:pick(PB.s12),borderColor:'#2aa58a',backgroundColor:'#2aa58a',borderWidth:2.2,pointRadius:0,pointHitRadius:6},
+      {label:'6개월 연율 > 3% 비중',data:pick(PB.s6),borderColor:'#e8823a',backgroundColor:'#e8823a',borderDash:[5,3],borderWidth:1.6,pointRadius:0,pointHitRadius:6},
+      {label:'팬데믹 전 20년 평균 '+PB.pre12.toFixed(0)+'%',data:L.map(function(){return PB.pre12;}),borderColor:C.muted,backgroundColor:C.muted,borderDash:[2,3],borderWidth:1,pointRadius:0,pointHitRadius:0}]},
+    options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
+      plugins:{legend:{labels:{color:C.dim,boxWidth:12,boxHeight:6}},tooltip:{callbacks:{label:ttl}}},
+      scales:{x:{grid:{display:false},ticks:{display:false}},y:{min:0,max:100,afterFit:fit,grid:{color:C.grid},ticks:{color:C.muted,callback:function(v){return v+'%';}},title:{display:true,text:'항목 비중 %',color:C.muted}}}}});
+  PBH2=new Chart(document.getElementById('ec-pb-r'),{type:'line',data:{labels:labels,datasets:[
+      {label:'기준금리 (목표 범위 상단)',data:L.map(function(t){return PB.ffr[t]!=null?PB.ffr[t]:null;}),borderColor:'#7C3AED',backgroundColor:'#7C3AED',stepped:'after',borderWidth:2,pointRadius:0,pointHitRadius:6}]},
+    options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
+      plugins:{legend:{labels:{color:C.dim,boxWidth:12,boxHeight:6}},tooltip:{callbacks:{label:ttl}}},
+      scales:{x:xs,y:{beginAtZero:true,afterFit:fit,grid:{color:C.grid},ticks:{color:C.muted,callback:function(v){return v+'%';}},title:{display:true,text:'기준금리 %',color:C.muted}}}}});
+  document.getElementById('ec-pb-sub').textContent='BEA 표 2.4.4U·2.4.5U 맨 아래 항목 '+PB.n_items+'개(항목 수 기준) · '+PB.months[k]+'까지 · 기준금리 = 뉴욕 연은 목표금리 월말('+PB.ffr_last+'까지)';
+  document.getElementById('ec-pb-note').textContent='초록 = 지난 12개월 가격이 3% 넘게 오른 항목 비중 · 주황 점선 = 최근 6개월 상승을 연율로 바꿨을 때 3% 넘는 비중(더 빠른 신호) · 회색 점선 = 2000~19 평균. 아래 보라 = 기준금리(2008-12 전은 단일 목표금리, 이후 목표 범위 상단, 2000-07부터). 6개월 선이 12개월 선 아래로 내려가면 물가가 번지는 폭이 줄고 있다는 뜻이다.';
+  var w=PB.warsh.map(function(x){return x.date.slice(5).replace('-','/')+' '+x.where+' '+x.s12+'%'+(x.s6!=null?' (6개월 '+x.s6+'%)':'');}).join(' · '),at=function(t,a){var i=PB.months.indexOf(t);return i<0?'–':a[i].toFixed(0)+'%';};
+  document.getElementById('ec-pb-learn').innerHTML='<h4>한 줄 요약</h4><p>워시 의장이 8/28 잭슨홀 연설에서 제시하고 12/9 FOMC 회견에서 「내 정책 기준」이라고 다시 말한 지표다. PCE 물가를 개별 항목 199개로 쪼개서, 지난 12개월 가격이 3% 넘게 오른 항목이 몇 %인지 본다. 평균 물가 하나 대신 「물가 상승이 얼마나 넓게 퍼져 있나」를 보는 것이다.</p>'+
+    '<h4>워시 원문 숫자</h4><ul><li>'+w+'</li><li>팬데믹 전 20년 평균 32%, 팬데믹 후 고점 약 77%.</li><li>12/9 회견: 정책 기준은 「기저 인플레가 목표로 분명하게, 충분한 속도로 내려간다고 확신할 수 있어야 한다」. 6개월 지표는 조금 개선.</li></ul>'+
+    '<h4>이 카드의 재현 방법</h4><ul><li>연준이 쓴 199개 목록은 공개되지 않았다. 그래서 BEA 표 2.4.5U에서 하위 항목이 없는 맨 아래 항목 '+PB.n_items+'개를 골라 같은 행의 2.4.4U 가격지수로 계산했다.</li><li>항목 수로 센 비중이다(가중치 없음). 12개월 = 전년 동월 대비, 6개월 = 6개월 변화를 연율로 환산.</li><li>검증: 2000~19 평균 '+PB.pre12+'%(워시 32%) · 고점 '+PB.peak12.v+'% '+PB.peak12.ym+'(워시 약 77%) · 26년 6월 '+at('2026-06',PB.s12)+'·'+at('2026-06',PB.s6)+'(잭슨홀 54%·49%) · 26년 10월 '+at('2026-10',PB.s12)+'(12/9 회견 52%). 수준은 1~3%p 차이, 방향은 같다.</li><li>2000~19 평균이 28~36%를 벗어나면 빌드를 멈추고 직전 값을 그대로 둔다(BEA 표 구조가 바뀌었을 때 엉뚱한 숫자가 나가지 않게).</li></ul>'+
+    '<h4>그래서 주식엔 (만약 X면 Y)</h4><ul><li>6개월 선이 32% 쪽으로 빠르게 내려오면 워시 기준의 「분명하게, 충분한 속도로」에 가까워진다. 추가 인상 기대가 줄어드는 쪽이다.</li><li>헤드라인이 내려와도 이 비중이 50%대에 머물면 연준은 기다린다. 유가 하락만으로는 이 지표가 크게 움직이지 않는다(에너지는 222개 중 몇 개뿐).</li></ul>'+
+    '<h4>원문</h4><ul><li><a href="https://www.federalreserve.gov/newsevents/speech/warsh20260828a.htm" target="_blank" rel="noopener">잭슨홀 연설 8/28</a> · <a href="https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf" target="_blank" rel="noopener">12월 FOMC 기자회견 12/9</a></li></ul>';}
+if(!PB){document.getElementById('ec-pb-sum').textContent='데이터 없음 — scripts/pce_breadth.py 실행 필요';}
+window.ECON={show:function(){if(!loaded){loaded=true;fr.src='cpi.html';}if(P) setTimeout(ppiDraw,30);if(RT) setTimeout(rtDraw,40);if(EM) setTimeout(emDraw,50);if(CL) setTimeout(clDraw,55);if(PC) setTimeout(pcDraw,60);if(PB) setTimeout(pbDraw,65);}};
 ecRangeUI();
 if(!document.getElementById('tab-econ').hidden) window.ECON.show();
 })();
@@ -1262,6 +1306,11 @@ def _fund_json() -> str:
     return p.read_text(encoding="utf-8").replace("</", "<\\/") if p.exists() else "null"
 
 
+def _pb_json() -> str:
+    p = ROOT / "data" / "pce_breadth.json"
+    return p.read_text(encoding="utf-8").replace("</", "<\\/") if p.exists() else "null"
+
+
 def _pce_json() -> str:
     p = ROOT / "data" / "pce.json"
     return p.read_text(encoding="utf-8").replace("</", "<\\/") if p.exists() else "null"
@@ -1297,7 +1346,7 @@ def _ppi_json() -> str:
 
 
 def macro_html() -> str:
-    return MACRO_HTML.replace("__LINKS__", _links_html()).replace("__PPIDATA__", _ppi_json()).replace("__RETAILDATA__", _retail_json()).replace("__EMPDATA__", _emp_json()).replace("__CONSDATA__", _cons_json()).replace("__CLAIMSDATA__", _claims_json()).replace("__PCEDATA__", _pce_json()).replace("__FUNDDATA__", _fund_json())
+    return MACRO_HTML.replace("__LINKS__", _links_html()).replace("__PPIDATA__", _ppi_json()).replace("__RETAILDATA__", _retail_json()).replace("__EMPDATA__", _emp_json()).replace("__CONSDATA__", _cons_json()).replace("__CLAIMSDATA__", _claims_json()).replace("__PCEDATA__", _pce_json()).replace("__PBDATA__", _pb_json()).replace("__FUNDDATA__", _fund_json())
 
 
 def macro_data_json() -> str:

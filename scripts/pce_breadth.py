@@ -1,4 +1,4 @@
-"""워시 '잭슨홀 프레임워크' 지표 — PCE 세부 항목 중 가격이 3% 넘게 오른 항목의 비중 (12/10 Jae 요청)
+"""워시 '잭슨홀 프레임워크' 지표 — PCE 세부 항목 중 가격이 3% 넘게 오른 항목의 비중 + 기준금리 (12/10 Jae 요청, 경제지표 탭 PCE 카드 아래)
 
 워시 원문(정의):
   - 잭슨홀 연설(2026-08-28): "disaggregate the 199 individual components of the PCE price measure.
@@ -12,9 +12,11 @@
   - 검증(12/10): 2000~19 평균 32.2% (워시 32%) · 팬데믹 후 고점 74% 2022-07 (워시 약 77%) · 2026-06 53%/50% (잭슨홀 54%/49%)
     · 2026-10 51% (12/9 회견 52%) → 수준은 1~3%p 안에서 맞음
 
-  python pce_breadth.py          # BEA 파일이 바뀌었을 때만 다시 계산. 다시 썼으면 종료 코드 10
-  python pce_breadth.py --force
-출력 data/pce_breadth.json (render_cpi.py 가 cpi.html 에 넣는다). 표준 라이브러리만 쓴다(맥미니 .venv 그대로).
+기준금리: 뉴욕 연은 EFFR API 의 목표금리(2008-12 전 = 단일 목표, 이후 = 목표 범위 상단), 월말 값. 기록은 2000-07부터.
+
+  python scripts/pce_breadth.py          # 기준금리는 매번, 비중은 BEA 파일이 바뀌었을 때만 다시 계산
+  python scripts/pce_breadth.py --force
+출력 data/pce_breadth.json (render_macro.py 가 경제지표 탭 「잭슨홀 프레임워크」 카드에 넣는다). 표준 라이브러리만 쓴다.
 """
 import csv
 import io
@@ -26,6 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "pce_breadth.json"
+NYFED = "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2000-01-01&endDate={end}"
 BASE = "https://apps.bea.gov/national/Release/TXT/"
 UA = {"User-Agent": "Mozilla/5.0"}
 LAST_LINE = 341            # 2.4.5U 본문 마지막 품목 행(342행 = 비영리단체 최종소비, 그 아래는 총산출·부록)
@@ -65,13 +68,22 @@ def leaves():
     return out
 
 
-def main():
-    force = "--force" in sys.argv
-    with get(BASE + "NipaDataM.txt", method="HEAD", timeout=60) as r:
-        lm = r.headers.get("Last-Modified", "")
-    if not force and OUT.exists() and lm and json.loads(OUT.read_text(encoding="utf-8")).get("last_modified") == lm:
-        print("BEA 파일 그대로 — 건너뜀")
-        return 0
+def fed_funds():
+    """월말 기준금리: 2008-12 전 단일 목표, 이후 목표 범위 상단(뉴욕 연은 EFFR 기록의 targetRate 칸)."""
+    from datetime import date
+    with get(NYFED.format(end=date.today().isoformat()), timeout=120) as r:
+        rows = json.loads(r.read().decode("utf-8"))["refRates"]
+    out = {}
+    for x in sorted(rows, key=lambda x: x["effectiveDate"]):
+        v = x.get("targetRateTo", x.get("targetRateFrom"))
+        if v is not None:
+            out[x["effectiveDate"][:7]] = (float(v), x["effectiveDate"])   # 같은 달은 뒤 값이 덮음 = 월말
+    if len(out) < 300:
+        raise SystemExit(f"기준금리 기록이 너무 짧음: {len(out)}개월")
+    return out
+
+
+def breadth(lm):
     items = leaves()
     lv = {c: {} for c in items}
     with get(BASE + "NipaDataM.txt") as r:
@@ -119,19 +131,36 @@ def main():
         x, m = max(v)
         return {"v": x, "ym": m}
 
-    out = {
-        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "last_modified": lm, "source": "BEA NIPA 표 2.4.4U·2.4.5U (NipaDataM.txt · SeriesRegister.txt)",
-        "n_items": len(items), "months": months, "n": n, "s12": s12, "s6": s6,
-        "pre12": avg(s12, "2000-01", "2019-12"), "pre6": avg(s6, "2000-01", "2019-12"),
-        "peak12": peak(s12), "peak6": peak(s6), "warsh": WARSH,
-    }
+    out = {"last_modified": lm, "source": "BEA NIPA 표 2.4.4U·2.4.5U (NipaDataM.txt · SeriesRegister.txt)",
+           "n_items": len(items), "months": months, "n": n, "s12": s12, "s6": s6,
+           "pre12": avg(s12, "2000-01", "2019-12"), "pre6": avg(s6, "2000-01", "2019-12"),
+           "peak12": peak(s12), "peak6": peak(s6), "warsh": WARSH}
     # 검증 게이트: 워시가 밝힌 2000~19 평균(32%)에서 크게 벗어나면 쓰지 않는다
     if not 28 <= out["pre12"] <= 36:
         raise SystemExit(f"2000~19 평균이 워시 기준(32%)과 너무 다름: {out['pre12']}")
+    return out
+
+
+def main():
+    force = "--force" in sys.argv
+    with get(BASE + "NipaDataM.txt", method="HEAD", timeout=60) as r:
+        lm = r.headers.get("Last-Modified", "")
+    old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else None
+    if not force and old and lm and old.get("last_modified") == lm:
+        out = old
+        print("BEA 파일 그대로 — 비중은 기존 값, 기준금리만 갱신")
+    else:
+        out = breadth(lm)
+    ff = fed_funds()
+    out["ffr"] = {m: v for m, (v, _) in ff.items()}
+    out["ffr_last"] = max(d for _, d in ff.values())
+    out["ffr_source"] = "뉴욕 연은 EFFR API 목표금리(2008-12 전 단일 목표, 이후 범위 상단), 월말"
+    out["generated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     OUT.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
-    print(f"pce_breadth {months[-1]} 12개월 {s12[-1]}% · 6개월 {s6[-1]}% · 항목 {len(items)}개 · 2000~19 평균 {out['pre12']}/{out['pre6']}")
-    return 10
+    k = len(out["months"]) - 1
+    print(f"pce_breadth {out['months'][k]} 12개월 {out['s12'][k]}% · 6개월 {out['s6'][k]}% · 항목 {out['n_items']}개 · "
+          f"2000~19 평균 {out['pre12']}/{out['pre6']} · 기준금리 {out['ffr_last']} {max(out['ffr'].items())}")
+    return 0
 
 
 if __name__ == "__main__":

@@ -45,4 +45,4 @@ data/fedspeak/fedspeak.html
 data/raw/bea_pce.json
 data/claims.json
 data/consensus_cache/
-cpi_dashboard/data/pce_breadth.json
+data/pce_breadth.json
