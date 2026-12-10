@@ -13,7 +13,10 @@ def main():
     tpl = theme.legible(theme.themeify_cpi(tpl))
     data = (ROOT / "data" / "cpi.json").read_text(encoding="utf-8")
     chart = (ROOT / "vendor" / "chart.umd.min.js").read_text(encoding="utf-8")
-    html = tpl.replace("/*__CHARTJS__*/", chart).replace("/*__DATA__*/", data)
+    # 워시 잭슨홀 프레임워크(PCE 세부 항목 중 3% 초과 비중) — pce_breadth.py 가 만든 파일이 있을 때만(없으면 카드 숨김)
+    pb = ROOT / "data" / "pce_breadth.json"
+    breadth = pb.read_text(encoding="utf-8") if pb.exists() else "null"
+    html = tpl.replace("/*__CHARTJS__*/", chart).replace("/*__DATA__*/", data).replace("/*__BREADTH__*/null", breadth)
     (ROOT / "cpi.html").write_text(html, encoding="utf-8")
     print("cpi.html", len(html) // 1024, "KB")
 

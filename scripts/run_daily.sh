@@ -45,6 +45,9 @@ fi
 step "$PY" scripts/fss_fetch.py                  # 금감원 외국인 증권투자 동향(월간, KDI 게재본) — 빠진 달만 추가
 step "$PY" scripts/seibro_flow.py                # SEIBro 한국인 미국주식 결제·보관 + 종목 TOP50(일자 캐시)
 step "$PY" cpi_dashboard/scripts/run_cpi.py --no-send   # CPI(발표일에만 재빌드)
+# 워시 잭슨홀 프레임워크(PCE 세부 항목 중 3% 초과 비중) — BEA 파일이 바뀐 날만 다시 계산(종료 코드 10) → cpi.html 다시 굽기 (12/10)
+echo "=== $(date '+%H:%M:%S') pce_breadth.py" >>"$LOG"; "$PY" cpi_dashboard/scripts/pce_breadth.py >>"$LOG" 2>&1; rc=$?
+if [ "$rc" = 10 ]; then step "$PY" cpi_dashboard/scripts/render_cpi.py; elif [ "$rc" != 0 ]; then echo "[WARN] 실패(rc=$rc): pce_breadth.py" >>"$LOG"; fi
 [ -f cpi_dashboard/cpi.html ] && cp cpi_dashboard/cpi.html docs/cpi.html
 step "$PY" scripts/retail_data.py               # 소매판매 세부(Census MARTS, .env CENSUS_KEY) — 경제지표 탭
 step "$PY" scripts/emp_data.py                  # 고용 세부(BLS CES 플랫파일 + FRED 실업률 등) — 경제지표 탭
