@@ -1,0 +1,14 @@
+{
+  "collector": "W2",
+  "speakers_covered": ["John Williams", "Beth Hammack", "Anna Paulson", "Lorie Logan", "Neel Kashkari", "Austan Goolsbee", "Mary Daly", "Alberto Musalem", "Thomas Barkin", "Jeffrey Schmid", "Susan Collins", "Venable (Atlanta)"],
+  "items": [],
+  "unverified": [
+    {
+      "date": "2026-12-11",
+      "speaker": "Austan Goolsbee",
+      "what": "Moderated Q&A with Kai Ryssdal at the 40th Annual Economic Outlook Symposium, Chicago Fed. Page only announces the event; no transcript or quotes found.",
+      "url": "https://www.chicagofed.org/publications/speeches/2026/dec-11-chicago-economic-outlook-symposium"
+    }
+  ],
+  "coverage_notes": "Window 2026-12-02 to 2026-12-11. FOMC 12/09 statement (federalreserve.gov monetary20261209a.htm) shows a 12-0 vote, 25bp hike to 4-4.25%, no dissents, so no dissent items exist. Checked speech/news pages for NY (latest Williams 11/23, already in ledger; only Dec item is Athreya 12/04, not a president), Cleveland (latest Hammack 11/17), Dallas Logan (latest 11/13), Minneapolis Kashkari (latest 11/18; no Dec dissent statement), SF Daly (11/12), Richmond Barkin (11/09), KC Schmid (11/15), Boston Collins (11/13). No pages opened for Dec items from these. Could not open: Chicago speeches index (404), Minneapolis FOMC page (404), St. Louis remarks list (empty render), Philadelphia (404), Atlanta (empty). Searches for Dec 10-11 post-meeting interviews found nothing. Paulson, Musalem, Venable not verifiable for window."
+}

@@ -1,0 +1,56 @@
+{
+ "collector": "W3",
+ "speakers_covered": [
+  "Donald Trump",
+  "Scott Bessent"
+ ],
+ "items": [
+  {
+   "date": "2026-12-09",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Donald Trump",
+   "role": "President",
+   "occasion": "Truth Social post after the December FOMC rate hike",
+   "type": "social_post",
+   "source_url": "https://www.cbsnews.com/news/fomc-meeting-fed-interest-rate-decision-december-2026/",
+   "source_tier": "news_direct_quote",
+   "quote": "Rather than raising Rates, they should lower them",
+   "summary": "Trump posted after the Fed's 25bp hike that the Fed is doing everything possible to kill the economy. He said rates should be lowered, with the savings used to pay down debt, and said the Fed has the inflation 'yips'.",
+   "score": -2,
+   "score_basis": "should",
+   "score_note": "Explicitly says the Fed should lower rates instead of raising them.",
+   "drivers": [
+    "growth",
+    "fiscal_term_premium",
+    "political"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-10",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Donald Trump",
+   "role": "President",
+   "occasion": "Remarks to reporters the day after the December FOMC hike",
+   "type": "other",
+   "source_url": "https://www.foxbusiness.com/economy/trump-chastises-fed-chair-after-interest-rate-hike-he-doesnt-want-take-board",
+   "source_tier": "news_direct_quote",
+   "quote": "I'm disappointed. Look, the rate should be lower.",
+   "summary": "Trump told reporters he is disappointed with the hike and that the US pays more than other countries. He said Warsh 'doesn't want to take on the board' and that the US should pay the lowest rate in the world.",
+   "score": -2,
+   "score_basis": "should",
+   "score_note": "Says rate should be lower and criticizes the hike; blames the board more than Warsh.",
+   "drivers": [
+    "fiscal_term_premium",
+    "political"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  }
+ ],
+ "unverified": [],
+ "coverage_notes": "Dec 2-11 ET. Trump: 2 new items (12/09 Truth Social via CBS; 12/10 reporters via Fox Business), 12/03 already in ledger. Raw page text checked by curl; quotes substring-verified. Forbes (403) and Yahoo/Stocktwits excerpts not used. Bessent: no rate/Fed statements found in the window; treasury.gov press-release list (12/2-12/10) has no interview or Fed remarks, 12/08 'Operation Economic Outcast' remarks not about rates; searches found nothing newer than 11/22 CBS. Not covered: Truth Social directly, video-only gaggles, Dec 11, whitehouse.gov transcripts (list showed none)."
+}

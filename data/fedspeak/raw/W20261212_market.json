@@ -1,0 +1,328 @@
+{
+ "collector": "W4",
+ "speakers_covered": [
+  "Jeffrey Gundlach",
+  "David Kelly (JPM AM)",
+  "Michael Feroli (JPMorgan)",
+  "Kay Haigh (GSAM)",
+  "Greg Gizzi (Nomura AM)",
+  "Sameer Samana (Wells Fargo IS)",
+  "Phil Camporeale (JPM WM)",
+  "Torsten Slok (Apollo)",
+  "Chris Hodge (Natixis)",
+  "Andrzej Skiba (RBC GAM)",
+  "Gennadiy Goldberg (TD)",
+  "Ed Yardeni",
+  "Mohamed El-Erian (searched, unverified)"
+ ],
+ "items": [
+  {
+   "date": "2026-12-02",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Ed Yardeni",
+   "role": "Market strategist (Yardeni Research; Fortune calls him a Wall Street veteran)",
+   "occasion": "Market note on the Fed, as reported by Fortune (note dated Wednesday before Dec 6)",
+   "type": "client_note",
+   "source_url": "https://fortune.com/2026/12/06/fed-rate-hike-economy-recession-inflation-ai-capex-boom-fomc-meeting/",
+   "source_tier": "news_direct_quote",
+   "quote": "The Fed needs to take out some insurance against the possibility that these shocks spread more broadly and trigger a wage-price spiral",
+   "summary": "Argues the Fed's 2025 insurance cuts were unnecessary and should be reversed with hikes now because the labor market is tightening and shocks could spread into a wage-price spiral.",
+   "score": 1,
+   "score_basis": "should",
+   "score_note": "Wants hikes as insurance; Fortune also says he thinks cuts should be reversed, but quote itself is not a hike count, so +1 not +2.",
+   "drivers": [
+    "inflation",
+    "labor"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-07",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "David Kelly",
+   "role": "Chief Global Strategist, J.P. Morgan Asset Management",
+   "occasion": "Notes on the Week Ahead: 'The Fed Meeting And The Implications Of A Too-Hawkish Tilt'",
+   "type": "essay",
+   "source_url": "https://www.fa-mag.com/news/the-fed-meeting-and-the-implications-of-a-too-hawkish-tilt-89468.html",
+   "source_tier": "official_text",
+   "quote": "In short, there is simply no evidence that higher inflation expectations are either raising wage growth or getting embedded into financial market pricing",
+   "summary": "Expects a 25bp hike but argues officials may be too hawkish: GDP is strong and inflation hot, but wage growth is mild, breakevens fell, and the midterm result is disinflationary, so rates in 2027 could end up below the dots and futures.",
+   "score": -1,
+   "score_basis": "forecast",
+   "score_note": "Expects hike but frames Fed as possibly too hawkish and lower 2027 rates than priced; leans easier than market.",
+   "drivers": [
+    "inflation",
+    "labor",
+    "fiscal_term_premium"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-09",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "David Kelly",
+   "role": "Chief Global Strategist, J.P. Morgan Asset Management",
+   "occasion": "CNBC coverage of the Dec 9 FOMC decision",
+   "type": "interview",
+   "source_url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
+   "source_tier": "news_direct_quote",
+   "quote": "They ought to be a little cautious about just how fast they're raising rates here, because this economy just doesn't need it.",
+   "summary": "Asked about further hikes, says the Fed does not need to keep hiking; growth is 'without jobs' and monetary policy has little effect on the real economy.",
+   "score": -1,
+   "score_basis": "should",
+   "score_note": "Opposes a fast hiking pace.",
+   "drivers": [
+    "growth",
+    "labor"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-09",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Chris Hodge",
+   "role": "Chief U.S. Economist, Natixis",
+   "occasion": "CNBC 'Morning Call', day of FOMC decision",
+   "type": "interview",
+   "source_url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
+   "source_tier": "news_direct_quote",
+   "quote": "I think the possibility of one-and-done is greater than what markets are anticipating right now",
+   "summary": "Expects the hike on Dec 9 but sees only 'minimal' hikes afterwards as inflation heads toward 2% in 2027; says investors need not over-read the dot plot.",
+   "score": -1,
+   "score_basis": "forecast",
+   "score_note": "Dovish versus market pricing of further hikes.",
+   "drivers": [
+    "inflation"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-09",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Torsten Slok",
+   "role": "Chief Economist, Apollo Global Management",
+   "occasion": "CNBC coverage, morning of FOMC decision",
+   "type": "other",
+   "source_url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
+   "source_tier": "news_direct_quote",
+   "quote": "It makes more sense to do a hawkish hold than a dovish hike",
+   "summary": "Said the best move was to surprise the market with a hold given signs of slowing, and that Warsh's no-guidance approach is undermined by other officials giving guidance.",
+   "score": -1,
+   "score_basis": "should",
+   "score_note": "Prefers hold to a hike now but not cuts.",
+   "drivers": [
+    "growth",
+    "other"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-09",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Andrzej Skiba",
+   "role": "Head of BlueBay Fixed Income, RBC Global Asset Management",
+   "occasion": "Email to CNBC ahead of FOMC",
+   "type": "client_note",
+   "source_url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
+   "source_tier": "news_direct_quote",
+   "quote": "My expectation is a more balanced message, with the Fed adopting a wait-and-see, data-dependent stance with possibly one hike in Q1",
+   "summary": "Expects a more balanced Fed message; fears a hawkish dot plot plus aggressive chair could push markets to price back-to-back hikes.",
+   "score": 0,
+   "score_basis": "forecast",
+   "score_note": "Balanced, data dependent, one possible hike.",
+   "drivers": [
+    "inflation"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-09",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Michael Feroli",
+   "role": "Chief U.S. Economist, JPMorgan",
+   "occasion": "CNBC reporting on Warsh scrapping dot participation",
+   "type": "interview",
+   "source_url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
+   "source_tier": "news_direct_quote",
+   "quote": "I'm changing my tune now that we have Warsh",
+   "summary": "Comment on the dot plot's usefulness under Warsh, who offers no own outlook; no rate-path view stated (separate occasion from his Dec 4 payrolls reaction).",
+   "score": null,
+   "score_basis": "forecast",
+   "score_note": "No usable policy-rate content.",
+   "drivers": [
+    "other"
+   ],
+   "tool": "none",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-09",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Kay Haigh",
+   "role": "Global Head and CIO of Fixed Income and Liquidity Solutions, Goldman Sachs Asset Management",
+   "occasion": "Reuters Instant View on the Dec 9 FOMC decision",
+   "type": "client_note",
+   "source_url": "https://finance.yahoo.com/economy/policy/articles/instant-view-fed-unanimously-raises-191427709.html",
+   "source_tier": "news_direct_quote",
+   "quote": "The dot plot showing two hikes next year signals the Fed will not tolerate elevated inflation, even with lingering concerns over tighter financial conditions.",
+   "summary": "Expects the FOMC to keep raising rates in the new year, pace depending on hard data starting with CPI.",
+   "score": 1,
+   "score_basis": "forecast",
+   "score_note": "Expects continued hikes in 2027.",
+   "drivers": [
+    "inflation",
+    "financial_stability_credit"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-09",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Gennadiy Goldberg",
+   "role": "Head of US Rates Strategy, TD Securities",
+   "occasion": "Reuters Instant View on the Dec 9 FOMC decision",
+   "type": "client_note",
+   "source_url": "https://finance.yahoo.com/economy/policy/articles/instant-view-fed-unanimously-raises-191427709.html",
+   "source_tier": "news_direct_quote",
+   "quote": "This suggests that the Fed is really keen on getting inflation under control.",
+   "summary": "Reads the eight dots for three 2027 hikes as inflation, not growth, being the Fed's primary concern; sees the market pulling hikes forward.",
+   "score": 1,
+   "score_basis": "forecast",
+   "score_note": "Reads Fed as hawkish and more aggressive.",
+   "drivers": [
+    "inflation"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-10",
+   "time_et": null,
+   "date_basis": "article",
+   "speaker": "Greg Gizzi",
+   "role": "CIO of Fixed Income and Head of Municipal Bonds, Nomura Asset Management International",
+   "occasion": "TheStreet/Yahoo post-FOMC reaction round-up",
+   "type": "client_note",
+   "source_url": "https://finance.yahoo.com/economy/policy/articles/investors-face-fresh-warning-warsh-053700078.html",
+   "source_tier": "news_direct_quote",
+   "quote": "This leaves the door open for the Fed to increase rates further in an effort to bring inflation back to target.",
+   "summary": "Says the December dot plot matches market expectations of 50bp more tightening in 2027, and Warsh's refusal to call conditions tight leaves room for more hikes.",
+   "score": 1,
+   "score_basis": "forecast",
+   "score_note": "Expects further hikes.",
+   "drivers": [
+    "inflation"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-07",
+   "time_et": null,
+   "date_basis": "article",
+   "speaker": "Sameer Samana",
+   "role": "Head of Global Equities and Real Assets, Wells Fargo Investment Institute",
+   "occasion": "Yahoo Finance FOMC preview",
+   "type": "interview",
+   "source_url": "https://finance.yahoo.com/economy/policy/articles/investors-expect-fed-pencil-2-193000129.html",
+   "source_tier": "news_direct_quote",
+   "quote": "The Fed is tightening policy at the same time that some of the recent momentum is starting to turn negative",
+   "summary": "Flags tightening into softening momentum and a fragile stock market; no explicit view on the rate path.",
+   "score": 0,
+   "score_basis": "forecast",
+   "score_note": "Cautious on tightening but no call for cuts; nearer 0.",
+   "drivers": [
+    "growth"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-09",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Phil Camporeale",
+   "role": "Chief Investment Strategist, J.P. Morgan Wealth Management",
+   "occasion": "J.P. Morgan Wealth Management post-FOMC note via Chase",
+   "type": "client_note",
+   "source_url": "https://www.chase.com/personal/investments/learning-and-insights/article/december-2026-federal-reserve-raises-rates-25-basis-points",
+   "source_tier": "official_text",
+   "quote": "We expect the energy price shock from 2026 to moderate in 2027, which can pave the way for a pause in the Fed’s tightening cycle in the first half of 2027 and a stabilization in financial conditions.",
+   "summary": "Expects about 50bp more hikes into 2027 as a mid-cycle adjustment, then a pause in 1H27 as energy effects fade.",
+   "score": 0,
+   "score_basis": "forecast",
+   "score_note": "More hikes then a pause: balanced.",
+   "drivers": [
+    "energy",
+    "inflation"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-09",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Jeffrey Gundlach",
+   "role": "CEO and CIO, DoubleLine",
+   "occasion": "CNBC Closing Bell interview after the Dec 9 FOMC decision",
+   "type": "interview",
+   "source_url": "https://www.cnbc.com/2026/12/09/gundlach-credit-deterioration-fed-rate-hike.html",
+   "source_tier": "news_direct_quote",
+   "quote": "one of the most hawkish meetings I can remember in recent times",
+   "summary": "Calls the meeting very hawkish; warns of classic signs of credit deterioration with bank loan spreads over 1,000bp and refinancing risk, holds about 9% gold, worried about a steep downturn in risk assets from higher rates and deficits.",
+   "score": 0,
+   "score_basis": "forecast",
+   "score_note": "Describes Fed as hawkish and warns of credit risk, but no explicit call to stop or add hikes in this piece; earlier months he wanted bigger hikes.",
+   "drivers": [
+    "financial_stability_credit",
+    "fiscal_term_premium"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  }
+ ],
+ "unverified": [
+  {
+   "date": "2026-12-09",
+   "speaker": "Mohamed El-Erian",
+   "what": "X post calling the hike a 'hawkish hike' (per Benzinga); page blocked by Cloudflare, no verbatim text opened",
+   "url": "https://www.benzinga.com/markets/economic-data/26/12/64021951/fed-rate-hike-el-erian-hawkish-hike-rand-paul-audit-fed-warsh-press-conference"
+  },
+  {
+   "date": "2026-12-09",
+   "speaker": "Rick Rieder (BlackRock)",
+   "what": "Post-FOMC reaction ('feeling its way through the dark') seen only in a search summary; source page not opened",
+   "url": null
+  },
+  {
+   "date": "2026-12-09",
+   "speaker": "Jeffrey Gundlach",
+   "what": "Separate CNBC video segments after the decision and pre-meeting remark 'Absent a crack in the oil price, I think they have to hike in December' seen only in search summary; text not opened",
+   "url": "https://www.cnbc.com/video/2026/12/09/doesnt-look-like-the-fed-got-things-back-on-track-says-doublelines-jeffrey-gundlach.html"
+  },
+  {
+   "date": "2026-12-09",
+   "speaker": "Torsten Slok (Apollo)",
+   "what": "Dec 9 note 'Further hikes are therefore unlikely to cool the economy much' via TheStreet; second occasion for same speaker, not added as item",
+   "url": "https://finance.yahoo.com/economy/policy/articles/investors-face-fresh-warning-warsh-053700078.html"
+  }
+ ],
+ "coverage_notes": "Searched Dec 2-11. No verifiable quotes found for Druckenmiller, Dalio, Dimon, Fink, Solomon, Pick, Ackman, Marks, Griffin, Rowan, PTJ, Burry, Einhorn, Citi, Barclays, UBS, Morgan Stanley, BofA, PIMCO within window (only paywalled/blocked or out-of-window pages). Reuters, MarketWatch, Business Insider direct sites blocked to search; Reuters Instant View read via Yahoo. Goldman Sachs economists only paraphrased (Fortune). Dec 2-6 thinly covered."
+}

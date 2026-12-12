@@ -1,0 +1,59 @@
+{
+ "collector": "W1",
+ "speakers_covered": [
+  "Kevin Warsh",
+  "Philip Jefferson",
+  "Michelle Bowman",
+  "Christopher Waller",
+  "Michael Barr",
+  "Lisa Cook",
+  "Jerome Powell"
+ ],
+ "items": [
+  {
+   "date": "2026-12-09",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Kevin Warsh",
+   "role": "Fed Chair",
+   "occasion": "FOMC press conference after Dec 8-9 meeting (25bp hike to 4-4.25%, unanimous)",
+   "type": "press_conference",
+   "source_url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
+   "source_tier": "official_transcript",
+   "quote": "We have to be confident that underlying inflation is moving to our objective, clearly and at sufficient speed.",
+   "summary": "Warsh said the unanimous 25bp hike removed 'a second dose of accommodation' because trends going into the meeting showed further action was needed. He called inflation too high but not deteriorating, said overall financial conditions are not tight, rejected 'behind the curve', and said the Jackson Hole standard will be applied at the next meeting without pre-committing. Median dot implies 4.6% at end-2027 (about two more hikes); he submitted no dot of his own.",
+   "score": 1,
+   "score_basis": "own_stance",
+   "score_note": "Delivered a hike and says financial conditions are not tight, but gave no explicit guidance on January; not +2.",
+   "drivers": [
+    "inflation",
+    "growth"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-11",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Lisa Cook",
+   "role": "Governor",
+   "occasion": "Speech 'Continuous Improvement in Financial Stability Analysis', New York Association for Business Economics",
+   "type": "speech",
+   "source_url": "https://www.federalreserve.gov/newsevents/speech/cook20261211a.htm",
+   "source_tier": "official_text",
+   "quote": "While we are in a period of elevated volatility, the financial system remains resilient.",
+   "summary": "Financial stability speech on vulnerability monitoring, survey of risks (AI top-cited) and scenarios incl. a rapid asset price decline. No stated view on the policy rate path.",
+   "score": null,
+   "score_basis": "own_stance",
+   "score_note": "No monetary policy content found in the text read.",
+   "drivers": [
+    "financial_stability_credit"
+   ],
+   "tool": "none",
+   "ai_quote": null
+  }
+ ],
+ "unverified": [],
+ "coverage_notes": "FOMC Dec 8-9, 2026 (statement https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm): raised target range 25bp to 4 to 4-1/4 percent; statement says approved by 12-0 vote; Warsh transcript says 'unanimous vote'; no dissents, so no dissent items (Cook and Hammack dissented in October, not in December). SEP median: 4.6% end-2027, PCE 3.7% 2026, GDP 2.9%, unemployment 4.1%. Board RSS feeds (Waller, Jefferson, Barr, Warsh, Cook) and 2026-speeches page show only one Board speech in window: Cook 12/11. Bowman feed returned 404 and Powell feed not checked; speeches page lists no Bowman/Powell in Dec, news search found nothing. No Board membership press release (nomination/swearing-in) Nov 25-Dec 11; no new governor found. Interviews/media appearances by Board members Dec 2-11 not found via search (limited news search). Fed press conference text came from the PDF (extracted locally); quotes use straight punctuation without apostrophes."
+}

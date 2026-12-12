@@ -1,0 +1,136 @@
+{
+ "collector": "GAP",
+ "speakers_covered": [
+  "Christopher Waller",
+  "Donald Trump",
+  "Bill Ackman",
+  "David Mericle"
+ ],
+ "items": [
+  {
+   "date": "2026-12-11",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Christopher Waller",
+   "role": "Governor",
+   "occasion": "Atlantic Council interview after the Dec 8-9 FOMC",
+   "type": "interview",
+   "source_url": "https://finance.yahoo.com/economy/policy/article/feds-waller-fomc-locked-in-hawkish-signal-for-january-hike-matching-a-half-point-move-204128023.html",
+   "source_tier": "news_direct_quote",
+   "quote": "So I felt like 25 in December, 25 in January, it's the same as 50 in December.",
+   "summary": "Waller said he backed the 25bp hike instead of dissenting for 50bp because the projections (two to three more hikes in 2027) sent a very hawkish signal and locked in pricing for a January hike. He said signaling a lean is not a commitment and the response depends on the data, but waiting risks being burned again.",
+   "score": 1,
+   "score_basis": "own_stance",
+   "score_note": "Leans to a January hike but says it is not a commitment and depends on data; conditional, so +1 not +2.",
+   "drivers": [
+    "inflation"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-06",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Donald Trump",
+   "role": "President",
+   "occasion": "Truth Social post (Sunday before the December FOMC) demanding a giant rate cut",
+   "type": "social_post",
+   "source_url": "https://finance.yahoo.com/economy/policy/articles/trump-insists-americans-face-no-115942682.html",
+   "source_tier": "news_direct_quote",
+   "quote": "We don't need a little rate cut, we need a giant one",
+   "summary": "Trump wrote that the housing market is dead because of the Fed, that a giant rate cut is needed so money can pay down debt rather than interest, and that the Fed must act quickly.",
+   "score": -2,
+   "score_basis": "should",
+   "score_note": "Explicit demand for a giant, immediate cut. Article dated Dec 7 says the post was on Sunday (Dec 6).",
+   "drivers": [
+    "political",
+    "fiscal_term_premium",
+    "growth"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-08",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Donald Trump",
+   "role": "President",
+   "occasion": "Truth Social post on the eve of the December FOMC decision",
+   "type": "social_post",
+   "source_url": "https://finance.yahoo.com/economy/policy/articles/trump-seeks-pressure-fed-ahead-124333700.html",
+   "source_tier": "news_direct_quote",
+   "quote": "there is no inflation and even if there is, we shouldn't stifle our Growth.",
+   "summary": "On Tuesday night before the decision Trump wrote that the US should pay the lowest interest rate of any country, that wealth is taken away by rate increases when it should be the opposite, and that each point of interest costs $660 billion.",
+   "score": -2,
+   "score_basis": "should",
+   "score_note": "Opposes the hike and wants rates lower; article dated Dec 9 says the post was Tuesday night (Dec 8).",
+   "drivers": [
+    "political",
+    "growth",
+    "fiscal_term_premium"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-11",
+   "time_et": null,
+   "date_basis": "article",
+   "speaker": "Bill Ackman",
+   "role": "CEO, Pershing Square",
+   "occasion": "X post after the December FOMC hike, quoted by Fortune",
+   "type": "social_post",
+   "source_url": "https://finance.yahoo.com/economy/policy/articles/bill-ackman-worried-fed-rate-120619148.html",
+   "source_tier": "news_direct_quote",
+   "quote": "The market believes the Fed has made a policy mistake that will tip the U.S. economy into a recession,",
+   "summary": "Ackman said financial conditions have tightened massively and the cost of equity capital has risen with the stock decline; the article paraphrases him as arguing this could slow AI capex-led growth.",
+   "score": -1,
+   "score_basis": "should",
+   "score_note": "Calls the hike a policy mistake per the market; does not explicitly ask for cuts, so -1. Post date not given; article date used.",
+   "drivers": [
+    "financial_stability_credit",
+    "growth"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-10",
+   "time_et": null,
+   "date_basis": "article",
+   "speaker": "David Mericle",
+   "role": "Chief US Economist, Goldman Sachs",
+   "occasion": "Goldman Sachs post-FOMC note, quoted by Yahoo Finance",
+   "type": "client_note",
+   "source_url": "https://finance.yahoo.com/economy/article/the-fed-just-raised-interest-rates-goldman-says-the-next-hikes-could-come-even-sooner-113100847.html",
+   "source_tier": "news_direct_quote",
+   "quote": "we would likely expect a January hike, more than one hike in 2027, or both.",
+   "summary": "Mericle called the 2027 dots much more hawkish than expected. Goldman still expects one final hike in March, but if inflation does not improve over the next two months it would expect a January hike, more than one 2027 hike, or both.",
+   "score": 1,
+   "score_basis": "forecast",
+   "score_note": "Baseline one more hike (March) with upside risk of January; conditional.",
+   "drivers": [
+    "inflation"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  }
+ ],
+ "unverified": [
+  {
+   "date": "2026-12-11",
+   "speaker": "Austan Goolsbee",
+   "what": "Chicago Fed webcast (Economic Outlook Symposium Q&A). Only quote found is about Fed credibility under external attacks, no policy-rate content.",
+   "url": "https://finance.yahoo.com/economy/policy/articles/fed-waller-says-deleted-trump-210723656.html"
+  },
+  {
+   "date": null,
+   "speaker": "Donald Trump",
+   "what": "Remarks 'we should lower interest rates' / 'should pay the lowest interest rate in the world' (Benzinga via Yahoo, article Dec 7). Occasion and date of the remarks not stated on the page.",
+   "url": "https://finance.yahoo.com/economy/policy/articles/trump-says-warsh-never-seen-193009513.html"
+  }
+ ],
+ "coverage_notes": "Gap check via StockNow search_news 12/02-12/12; pages fetched with curl and quotes substring-checked against the tag-stripped page text. Guy LeBas (Janney) quote seen but not on the roster, not added."
+}

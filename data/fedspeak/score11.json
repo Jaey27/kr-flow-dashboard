@@ -2808,5 +2808,105 @@
 "s": 8,
 "path_bp": null,
 "note": "Expects December hike undeterred by volatility; forecast, no size stated"
+},
+"12ede782df": {
+"s": 8,
+"path_bp": null,
+"note": "Wants hikes now as insurance, reverse 2025 cuts; no size or meeting"
+},
+"dad365a110": {
+"s": 0,
+"path_bp": null,
+"note": "Demands a giant, immediate rate cut"
+},
+"0a7957b37b": {
+"s": 4,
+"path_bp": null,
+"note": "Expects hike but argues Fed too hawkish; 2027 path below dots"
+},
+"8896c67df7": {
+"s": 5,
+"path_bp": null,
+"note": "Cautious on tightening into softer momentum; no path view"
+},
+"a6803af826": {
+"s": 1,
+"path_bp": null,
+"note": "Opposes hike, wants rates lower; no size stated in quote"
+},
+"7978203aeb": {
+"s": 6,
+"path_bp": 25,
+"note": "Expects balanced, data-dependent message with possibly one Q1 hike"
+},
+"af5fdf0d00": {
+"s": 4,
+"path_bp": null,
+"note": "One-and-done more likely than market prices; minimal hikes after"
+},
+"ab9cca95e4": {
+"s": 3,
+"path_bp": null,
+"note": "Says economy does not need more hikes; go slow"
+},
+"170ad21098": {
+"s": 7,
+"path_bp": null,
+"note": "Reads Fed as intent on inflation; hikes pulled forward"
+},
+"4985606763": {
+"s": 5,
+"path_bp": null,
+"note": "Calls meeting very hawkish, warns on credit; no call on next move"
+},
+"9816a79639": {
+"s": 8,
+"path_bp": null,
+"note": "Expects FOMC to keep hiking in new year; pace data dependent"
+},
+"cf28b682ab": {
+"s": 6,
+"path_bp": 50,
+"note": "About 50bp more, then pause in 1H27 as energy shock fades"
+},
+"c0c625f92a": {
+"s": 4,
+"path_bp": null,
+"note": "Prefers hawkish hold over hike; not asking for cuts"
+},
+"70e94eb6ca": {
+"s": 1,
+"path_bp": null,
+"note": "Says Fed should lower rates instead of raising; no size"
+},
+"fd9f9bda74": {
+"s": 7,
+"path_bp": null,
+"note": "Hiked, says conditions not tight, further action needed; no January guidance"
+},
+"00ccea218d": {
+"s": 7,
+"path_bp": 25,
+"note": "Baseline one final hike in March; upside risk of January or more"
+},
+"9b12273de5": {
+"s": 7,
+"path_bp": 50,
+"note": "Sees door open to further hikes; 50bp more in 2027"
+},
+"b841bfc74c": {
+"s": 1,
+"path_bp": null,
+"note": "Disappointed by hike, rate should be lower; no size"
+},
+"e12387cafc": {
+"s": 3,
+"path_bp": null,
+"note": "Calls hike a policy mistake risking recession; no explicit cut call"
+},
+"c6a960ca62": {
+"s": 8,
+"path_bp": 25,
+"note": "Leans to January 25bp hike, not a commitment; data dependent"
 }
 }
