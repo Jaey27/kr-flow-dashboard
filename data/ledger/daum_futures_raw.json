@@ -1,8 +1,6 @@
 {
- "fetched_at": "2026-12-14T15:44:26+09:00",
- "prov": [
-  "2026-12-14"
- ],
+ "fetched_at": "2026-12-14T18:34:46+09:00",
+ "prov": [],
  "rows": {
   "2024-10-02": {
    "KR4101VC0004": {
@@ -31036,57 +31034,57 @@
   },
   "2026-12-14": {
    "KR4A01730006": {
-    "foreign": 3134,
-    "indiv": 213,
-    "inst": -3319,
-    "oi": 144075,
-    "price": 778.05,
-    "vol": 93522
+    "foreign": 2955,
+    "indiv": 50,
+    "inst": -3005,
+    "oi": 143691,
+    "price": 779.15,
+    "vol": 96317
    },
    "KR4A01760003": {
-    "foreign": 3134,
-    "indiv": 213,
-    "inst": -3319,
+    "foreign": 2955,
+    "indiv": 50,
+    "inst": -3005,
     "oi": 3387,
-    "price": 769.55,
-    "vol": 0
+    "price": 780.35,
+    "vol": 8
    },
    "KR4A01790000": {
-    "foreign": 3134,
-    "indiv": 213,
-    "inst": -3319,
+    "foreign": 2955,
+    "indiv": 50,
+    "inst": -3005,
     "oi": 1001,
-    "price": 782.9,
-    "vol": 0
+    "price": 788.0,
+    "vol": 2
    },
    "KR4A017C0003": {
-    "foreign": 3134,
-    "indiv": 213,
-    "inst": -3319,
+    "foreign": 2955,
+    "indiv": 50,
+    "inst": -3005,
     "oi": 5341,
     "price": 779.75,
     "vol": 0
    },
    "KR4A01860001": {
-    "foreign": 3134,
-    "indiv": 213,
-    "inst": -3319,
+    "foreign": 2955,
+    "indiv": 50,
+    "inst": -3005,
     "oi": 2,
     "price": 786.45,
     "vol": 0
    },
    "KR4A018C0002": {
-    "foreign": 3134,
-    "indiv": 213,
-    "inst": -3319,
+    "foreign": 2955,
+    "indiv": 50,
+    "inst": -3005,
     "oi": 889,
     "price": 788.3,
     "vol": 0
    },
    "KR4A019C0001": {
-    "foreign": 3134,
-    "indiv": 213,
-    "inst": -3319,
+    "foreign": 2955,
+    "indiv": 50,
+    "inst": -3005,
     "oi": 26,
     "price": 795.15,
     "vol": 0
