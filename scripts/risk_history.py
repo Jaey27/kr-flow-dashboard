@@ -6,7 +6,7 @@
 
 CDS 5Y 기준 만기는 롤(3/20·9/20)에 맞춰 바꾼다: ~2026-03-19 → 2030-12-20, 2026-03-20~09-19 → 2031-06-20, 2026-09-20~ → 2031-12-20.
 호가(Spread-Leg 1)가 찍힌 체결은 그대로, upfront 체결은 flat hazard(R=40%, r=3.7%)로 역산한다. upfront 부호가 없어서
-쿠폰보다 스프레드가 높은 이름(CRWV·ORCL·SPCX·SBG·NBIS·HUT)은 '구매자 지급' 쪽 해만 쓰고, 나머지는 호가 체결만 쓴다.
+CRWV·SPCX·SBG·NBIS·HUT 은 '구매자 지급' 쪽 해만 쓰고, 나머지(ORCL 포함)는 주변 호가 체결에 가까운 해를 고른다. 일별 값 = 체결들의 중앙값(aggregate).
 """
 
 from __future__ import annotations
@@ -155,6 +155,34 @@ def implied(u, c, T):
     return S
 
 
+def parse_day(rows, d: dt.date) -> dict:
+    """그날 신규 체결(NEWT, on-the-run 5Y) → {종목: [[종류, 후보 bp...], ...]}. 값 고르기·이상치 판정은 aggregate() 가 한다.
+    q = 호가 체결 · t = 호가인데 0.001 미만(단위 오류가 잦음) · i = upfront 역산(부호를 몰라 두 해 [lo, hi])"""
+    mat = otr5(d)
+    T = (dt.date.fromisoformat(mat) - d).days / 365.25
+    got: dict[str, list] = {}
+    for row in rows:
+        nm = row.get("Underlying Asset Name", "")
+        g = next((g for g, p in GROUPS.items() if re.search(p, nm, re.I)), None)
+        if not g or row.get("Action type") != "NEWT" or row.get("Expiration Date") != mat:
+            continue
+        ex = (row.get("Execution Timestamp") or "")[:10]
+        if ex and (d - dt.date.fromisoformat(ex)).days > 5:  # 몇 달 전 체결이 뒤늦게 보고된 것(12/22: 9/22 체결이 12/2 파일에)
+            continue
+        spr = num(row.get("Spread-Leg 1"))
+        if spr is not None and spr > 0:
+            # 단위가 체결마다 다르다: 0.0076(=76bp) · 0.000068(=68bp, 100배 작게 보고) · 76(bp)
+            bp = spr * 1e6 if spr < 0.001 else (spr * 1e4 if spr < 1 else spr)
+            got.setdefault(g, []).append(["t" if spr < 0.001 else "q", round(bp, 1)])
+            continue
+        # 큰 체결은 명목이 '5,000,000+'로 가려진다 → 상한 금액을 명목으로 넣는다(10/23, 근사)
+        N, up, c = num(row.get("Notional amount-Leg 1", "")), num(row.get("Other payment amount")), num(row.get("Fixed rate-Leg 1"))
+        if not N or not up or c is None:  # upfront 0 = 금액 미기재(쿠폰 100bp 로 잘못 역산됨)
+            continue
+        got.setdefault(g, []).append(["i", round(implied(-up / N, c, T) * 1e4), round(implied(up / N, c, T) * 1e4)])
+    return got
+
+
 def cds_day(d: dt.date) -> dict | None:
     cache = RISK / "cds_cache" / f"{d}.json"
     if cache.exists():
@@ -166,48 +194,68 @@ def cds_day(d: dt.date) -> dict | None:
             cache.parent.mkdir(parents=True, exist_ok=True)
             cache.write_text("{}", encoding="utf-8")
         return None
-    mat = otr5(d)  # 10/23: on_the_run 은 2025-03-20 이전 만기가 틀렸음(2030-06-20 → 실제 2029-12-20)
-    got: dict[str, list] = {}
     z = zipfile.ZipFile(io.BytesIO(r.content))
-    for n in z.namelist():
-        for row in csv.DictReader(io.StringIO(z.read(n).decode("utf-8", "replace"))):
-            nm = row.get("Underlying Asset Name", "")
-            g = next((g for g, p in GROUPS.items() if re.search(p, nm, re.I)), None)
-            if not g or row.get("Action type") != "NEWT" or row.get("Expiration Date") != mat:
-                continue
-            spr = num(row.get("Spread-Leg 1"))
-            if spr is not None and spr > 0:
-                # 단위가 체결마다 다르다: 0.0076(=76bp) · 0.000068(=68bp, 100배 작게 보고) · 76(bp)
-                bp = spr * 1e6 if spr < 0.001 else (spr * 1e4 if spr < 1 else spr)
-                got.setdefault(g, []).append(("q", round(bp, 1)))
-                continue
-            Ns = row.get("Notional amount-Leg 1", "")
-            N, up, c = num(Ns), num(row.get("Other payment amount")), num(row.get("Fixed rate-Leg 1"))
-            # ★ 10/23: 큰 체결은 명목이 '5,000,000+'로 가려진다. 예전엔 통째로 뺐는데, 그러면 작은 체결 1건이
-            #   값을 정해 버렸다(META 10/21: 정정 붙은 2M 체결 1건 → 137bp, 가려진 11건은 97~116bp). 이제 상한 금액을 명목으로 넣는다
-            #   (실제 명목이 더 크면 값이 쿠폰 쪽으로 조금 당겨지는 근사) → 중앙값이 한 체결에 끌려가지 않음.
-            if not N or up is None or c is None:
-                continue
-            T = (dt.date.fromisoformat(mat) - d).days / 365.25
-            hi, lo = implied(up / N, c, T) * 1e4, implied(-up / N, c, T) * 1e4
-            got.setdefault(g, []).append(("i", round(hi, 0)) if g in HIGH else ("ig", (round(lo, 0), round(hi, 0))))
-    out = {}
-    for g, L in got.items():
-        q = [v for t, v in L if t == "q"]
-        use = q or [v for t, v in L if t == "i"]
-        if use:
-            out[g] = {"bp": round(st.median(use), 1), "n": len(use), "kind": "quoted" if q else "implied"}
-        else:  # IG 이름 upfront: 부호를 몰라 두 해 (lo, hi) 를 남기고, run_cds 에서 직전 값에 가까운 쪽을 고른다
-            out[g] = {"pairs": [v for t, v in L if t == "ig"], "kind": "implied2"}
+    out = parse_day((row for n in z.namelist() for row in csv.DictReader(io.StringIO(z.read(n).decode("utf-8", "replace")))), d)
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_text(json.dumps(out), encoding="utf-8")
     return out
 
 
-LAST: dict = {}
+ALWAYS_HI = HIGH - {"ORCL"}  # 스프레드가 늘 쿠폰보다 높은 이름. ORCL 은 2025년에 쿠폰(100bp) 아래였다 → 주변 호가로 부호를 고른다
+BAND = 0.35  # 직전 5개 값의 중앙값에서 이만큼 넘게 벗어난 체결은 확인(같은 날 다른 체결 or 다음 체결일)이 있어야 쓴다
 
 
-CDS_CACHE_VER = "3"  # 10/27: 종목 5개 추가 → 다시 계산(맥미니 첫 실행 ~20분). 이전:  10/23: 상한 가림 체결 포함 + otr5 만기 → 예전 캐시는 한 번 지우고 다시 계산(맥미니 첫 실행 ~10분)
+def aggregate(g: str, days: dict) -> tuple[dict, list]:
+    """한 종목의 {날짜: 체결들} → ({날짜: {bp, n, kind}}, 버린 날 [(날짜, bp)]).
+    12/22: 호가를 무조건 우선하던 방식이 단위 오류 1건(ORCL 0.00020975 → 210bp)을 그날 값으로 만들었다 → 호가·역산을 합쳐 중앙값."""
+    q0 = [t[1] for d in sorted(days)[:60] for t in days[d] if t[0] == "q"]
+    hist: list[float] = [st.median(q0)] if q0 and g not in ALWAYS_HI else []
+    # 부호 기준 = 앞뒤 20일 안의 호가 체결 중앙값(하루 1표). 두 해는 쿠폰 100bp 를 사이에 둔 거울이라 직전 값만 따라가면
+    # 100bp 를 넘을 때 반대쪽으로 빠져 돌아오지 못한다(ORCL 2025-11, META 2026-10 에서 확인)
+    qd = [(dt.date.fromisoformat(d), st.median([t[1] for t in L if t[0] == "q"])) for d, L in days.items() if any(t[0] == "q" for t in L)]
+    res, dropped, pend = {}, [], None
+    for d in sorted(days):
+        ref = st.median(hist[-5:]) if hist else None
+        dd = dt.date.fromisoformat(d)
+        near = [v for x, v in qd if abs((x - dd).days) <= 20]
+        side = st.median(near) if len(near) >= 3 else (ref or 100.0)
+        L = []
+        for t in days[d]:
+            if t[0] == "i":
+                v = t[2] if g in ALWAYS_HI else min(t[1:], key=lambda z: abs(z - side))
+            else:
+                v = t[1]
+            if t[0] == "t" and (ref is None or abs(v / ref - 1) > 0.15):
+                continue
+            if v > 0:
+                L.append((v, t[0]))
+        if not L:
+            continue
+        use = [x for x in L if ref is None or abs(x[0] / ref - 1) <= BAND]
+        if len(use) * 2 < len(L) or not use:  # 벗어난 쪽이 다수 → 서로 다른 체결 2건 이상이 10% 안에 모여 있으면 진짜 움직임
+            far = [x for x in L if x not in use]
+            m = st.median(x[0] for x in far)
+            if len({x[0] for x in far if abs(x[0] / m - 1) <= 0.10}) >= 2:
+                use = far
+        if not use:
+            m = st.median(x[0] for x in L)
+            rec = {"bp": round(m, 1), "n": len(L), "kind": "quoted" if any(k != "i" for _, k in L) else "implied"}
+            if pend and abs(m / pend[1]["bp"] - 1) <= 0.15:  # 다음 체결일도 같은 수준 → 새 수준으로 인정(보류분도 되살림)
+                res[pend[0]] = pend[1]
+                dropped.pop()
+                res[d] = rec
+                hist, pend = [pend[1]["bp"], m], None
+            else:
+                pend = (d, rec)
+                dropped.append((d, rec["bp"]))
+            continue
+        m, pend = st.median(x[0] for x in use), None
+        res[d] = {"bp": round(m, 1), "n": len(use), "kind": "quoted" if any(k != "i" for _, k in use) else "implied"}
+        hist.append(m)
+    return res, dropped
+
+
+CDS_CACHE_VER = "4"  # 12/22: 캐시에 체결 원본(후보값)을 남기고 집계는 매번 다시 → 규칙을 바꿔도 재다운로드 불필요. 이번 첫 실행만 ~20분
 
 
 def run_cds() -> None:
@@ -219,23 +267,22 @@ def run_cds() -> None:
         print(f"[cds] 캐시 버전 {CDS_CACHE_VER} — 예전 일자 캐시를 지우고 다시 계산", flush=True)
     cd.mkdir(parents=True, exist_ok=True)
     vf.write_text(CDS_CACHE_VER)
-    d, res = START, {}
+    d, raw = START, {}
     while d <= dt.date.today():
         if d.weekday() < 5:
             try:
-                x = cds_day(d)
-                if x:
-                    for g, v in list(x.items()):
-                        if v.get("kind") == "implied2":
-                            ref = LAST.get(g, 100.0)
-                            picks = [min(p, key=lambda z: abs(z - ref)) for p in v["pairs"]]
-                            x[g] = {"bp": round(st.median(picks), 1), "n": len(picks), "kind": "implied"}
-                        LAST[g] = x[g]["bp"]
-                    res[str(d)] = x
-                    print(f"[cds] {d} {', '.join(f'{k} {v['bp']:g}' for k, v in x.items())}", flush=True)
+                for g, L in (cds_day(d) or {}).items():
+                    raw.setdefault(g, {})[str(d)] = L
             except Exception as e:  # noqa: BLE001
                 print(f"[cds] {d} 실패 {e}", flush=True)
         d += dt.timedelta(days=1)
+    res: dict = {}
+    for g, days in raw.items():
+        ok, dropped = aggregate(g, days)
+        for k, v in ok.items():
+            res.setdefault(k, {})[g] = v
+        print(f"[cds] {g} {len(ok)}일 · 버린 날 {len(dropped)} {dropped[-5:]}", flush=True)
+    res = dict(sorted(res.items()))
     (RISK / "cds_hist.json").write_text(json.dumps({"start": str(START), "fetched": dt.datetime.now().isoformat(timespec="minutes"), "days": res}), encoding="utf-8")
 
 
