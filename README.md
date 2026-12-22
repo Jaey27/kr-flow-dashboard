@@ -123,3 +123,14 @@ vendor/chart.umd.min.js  Chart.js 4.4.0 (인라인)
   타임스탬프만 바뀐 경우는 커밋하지 않고, push 실패분은 다음 실행이 다시 민다. `KRFLOW_PUBLISH=0` 이면 끈다.
 - push 인증은 SSH 키 `~/.ssh/id_ed25519_gh`(~/.ssh/config 의 github.com), 커밋 신원은 리포 로컬 `Jaey27 <Jaey27@users.noreply.github.com>` — 개인 메일 금지.
 - `.env`(KRX 키)는 .gitignore 대상이고 publish.sh 가 추적 여부를 매번 검사한다.
+
+## CDS 5Y 추이 — 이상치 처리 (2026-12-22)
+
+- 원천: DTCC SEC 공개 체결(무료, 로그인 없음) https://pddata.dtcc.com/ppd/secdashboard · 값 = 그날 신규 5Y 체결의 중앙값
+- 규칙은 `scripts/risk_history.py` 의 `aggregate()`: 직전 5개 중앙값에서 35%(`BAND`) 넘게 벗어난 체결은 바로 쓰지 않는다
+  - 같은 날 서로 다른 체결 2건 이상이 같은 수준이고 다수 → 바로 인정
+  - 아니면 '확인 중'(◯) → 다음 체결이 15% 안이면 두 날 모두 인정, 아니면 제외(툴팁 '오류로 제외')
+- 보간값은 저장하지 않는다. 체결이 없거나 뺀 날은 점선으로만 잇는다
+- '확인 중'이면 차트 아래에 그 종목·날짜로 걸린 뉴스 검색 링크가 뜬다(자동 수집 없음)
+- 캐시(`data/risk/cds_cache`)에는 체결 후보값이 남으므로 규칙만 바꾸면 재다운로드 없이 다시 계산된다. `parse_day()` 를 바꾸면 `CDS_CACHE_VER` 를 올린다
+- 시험: `python scripts/test_cds.py`

@@ -110,7 +110,8 @@ def clean_cds(rows: list) -> list:
         if len(nb) >= 3:
             m = nb[len(nb) // 2]
             if not (0.5 * m <= r[1] <= 2 * m):
-                continue
+                if len(rows) - k > 5:  # 마지막 5개는 남긴다 — 확인된 진짜 급변을 여기서 다시 지우지 않게(12/22)
+                    continue
         out.append(r)
     return out
 
@@ -122,7 +123,8 @@ def main() -> int:
     more = json.loads((SRC / "dc_more.json").read_text(encoding="utf-8")) if (SRC / "dc_more.json").exists() else {}
     backers = more.get("backers", {})
     ch = SRC / "cds_hist.json"
-    cdsd = json.loads(ch.read_text(encoding="utf-8"))["days"] if ch.exists() else {}
+    chj = json.loads(ch.read_text(encoding="utf-8")) if ch.exists() else {}
+    cdsd = chj.get("days", {})
     cds = seed.get("cds", {})
     issuers = []
     for tk in ISSUERS:
@@ -209,6 +211,7 @@ def main() -> int:
         "issuers": issuers,
         # 발행사 표에 없는 CDS 전용 종목(10/27): 차트에만
         "cds_more": {tk: clean_cds([[d, v[tk]["bp"], v[tk]["kind"][0]] for d, v in sorted(cdsd.items()) if tk in v]) for tk in ("AAPL", "TSLA", "NVDA", "AMD", "AVGO")},
+        "cds_pending": chj.get("pending") or {}, "cds_dropped": chj.get("dropped") or {},  # 12/22: 급변 확인 중 · 오류로 뺀 날
         "dc": dc,
         "exposure": {k: {"sum_usd": v.get("sum_usd"), "sum_pct": v.get("sum_pct"), "n": len(v.get("bonds", [])),
                          "total": (backers.get(k) or {}).get("total_debt_usd"), "period": (backers.get(k) or {}).get("period_end"),

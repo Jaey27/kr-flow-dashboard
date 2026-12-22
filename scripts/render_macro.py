@@ -237,7 +237,9 @@ MACRO_HTML = r"""
 <script>window.__FUND__ = __FUNDDATA__;</script>
 <section class="card" id="rk-cds-card"><div class="card-head"><div><div class="card-title">CDS 5Y 추이</div>
   <div class="card-sub" id="rk-cds-sub2">DTCC 공개 체결(on-the-run 5Y, 3·9월 롤) · '비교' = 체결일 값을 앞으로 채운 뒤 5거래일 중앙값·로그축(SoftBank·SpaceX는 범례 클릭으로 켬) · 그룹 보기 점 = 체결 있던 날. 호가 없는 날은 upfront 역산(R=40%) — 수준보다 방향을 볼 것. NBIS·HUT는 체결 없음</div></div><div class="card-tools"><div class="seg" id="rk-cg"></div></div></div>
-  <div class="mx-box" style="height:300px"><canvas id="rk-cds"></canvas></div></section>
+  <div class="mx-box" style="height:300px"><canvas id="rk-cds"></canvas></div>
+  <div class="mx-note" id="rk-cds-pend" hidden></div>
+  <div class="mx-note">실선 = 연속 체결 · 점선 = 체결이 없거나 오류로 뺀 날을 건너뛰어 연결(값은 만들지 않음) · ◯ = 직전 수준에서 35% 넘게 급변, 다음 체결로 확인 중. 값 = 그날 신규 5Y 체결의 중앙값, 호가가 없으면 upfront 역산. 출처: <a class="rk-src" href="https://pddata.dtcc.com/ppd/secdashboard" target="_blank" rel="noopener">DTCC SEC 공개 체결↗</a></div></section>
 <section class="card"><div class="card-head"><div><div class="card-title">발행사 크레딧 한 장 — 최고 YTM 채권 · CDS</div>
   <div class="card-sub">▼ = 액면가(100) 아래 · 1M Δ = 21거래일 가격 변화 · G-spread = YTM − 같은 만기 국채(근사) · CDS = DTCC 공개 체결(5Y, 2031-12 만기) · 등급에 마우스를 올리면 원문</div></div></div>
   <div id="rk-tbl"></div>
@@ -974,7 +976,11 @@ function lineChart(cv,list,o){
   var ds={};list.forEach(function(x){x.s.forEach(function(r){ds[r[0]]=1;});});
   var lo=RD[RW.i0],hi=RD[RW.i1],L=Object.keys(ds).filter(function(d){return d>=lo&&d<=hi;}).sort();
   var sets=list.map(function(x,j){var m={};x.s.forEach(function(r){m[r[0]]=r[1];});
-    return {label:x.n,endName:x.e,borderDash:x.dash||[],data:L.map(function(d){return m[d]==null?null:m[d];}),borderColor:x.c||P[j%P.length],backgroundColor:x.c||P[j%P.length],borderWidth:o.bw||1.8,pointRadius:o.pts?1.8:0,pointHoverRadius:3,tension:0,spanGaps:true,hidden:!!x.hide,yAxisID:x.ax||'y'};});
+    return {label:x.n,endName:x.e,borderDash:x.dash||[],data:L.map(function(d){return m[d]==null?null:m[d];}),borderColor:x.c||P[j%P.length],backgroundColor:x.c||P[j%P.length],borderWidth:o.bw||1.8,pointRadius:o.pts?1.8:0,pointHoverRadius:3,tension:0,spanGaps:true,hidden:!!x.hide,yAxisID:x.ax||'y',
+      // 체결 없는 날을 건너뛴 구간 = 점선(보간한 값은 만들지 않는다) · 확인 중 = 속 빈 점
+      segment:o.gap&&!x.pend?{borderDash:function(c){return c.p0.skip||c.p1.skip?[3,4]:undefined;}}:undefined,
+      isPend:!!x.pend,tk:x.tk};});
+  if(o.gap) sets.forEach(function(d){if(d.isPend){d.showLine=false;d.pointRadius=6;d.pointHoverRadius=7;d.pointBorderWidth=2.5;d.pointBackgroundColor='rgba(0,0,0,0)';d.pointStyle='circle';}});
   (o.stocks||[]).forEach(function(tk,j){var px=((R.stocks||{})[tk])||[];var m={};px.forEach(function(r){m[r[0]]=r[1];});
     var b=null;for(var i=0;i<L.length;i++){if(m[L[i]]!=null){b=m[L[i]];break;}}if(b==null) return;
     var last=null;sets.push({label:tk+' 주가',isStock:true,data:L.map(function(d){if(m[d]!=null) last=m[d];return last==null?null:Math.round(last/b*1000)/10;}),
@@ -987,8 +993,11 @@ function lineChart(cv,list,o){
     c.save();c.font='600 12px -apple-system,"Malgun Gothic",sans-serif';c.textBaseline='middle';it.forEach(function(x){c.fillStyle=x.c;c.fillText(x.t,ca.right+8,x.y);});c.restore();}};
   var NICE=[10,25,50,75,100,150,200,300,500,750,1000,1500,2000];
   return new Chart(cv,{type:'line',plugins:[endLab],data:{labels:L,datasets:sets},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},layout:{padding:{right:o.end?130:4}},
-    plugins:{legend:{labels:{color:COL.dim,boxWidth:12,boxHeight:3,font:{size:12.5}}},tooltip:{backgroundColor:'rgba(6,30,32,.95)',borderColor:'rgba(151,252,228,.25)',borderWidth:1,titleColor:COL.text,bodyColor:COL.text,
-      filter:function(it){return it.raw!=null&&it.dataset.label!=='액면가 100';},callbacks:{label:function(it){return ' '+it.dataset.label+'  '+(it.dataset.isStock?nf(it.raw,1)+' (기간 시작=100)':it.dataset.yAxisID==='y3'?nf(it.raw,2)+'%':o.fmt(it.raw));}}}},
+    plugins:{legend:{labels:{filter:function(it,data){return !data.datasets[it.datasetIndex].isPend;},color:COL.dim,boxWidth:12,boxHeight:3,font:{size:12.5}}},tooltip:{backgroundColor:'rgba(6,30,32,.95)',borderColor:'rgba(151,252,228,.25)',borderWidth:1,titleColor:COL.text,bodyColor:COL.text,footerColor:COL.text,
+      filter:function(it){return it.raw!=null&&it.dataset.label!=='액면가 100';},callbacks:{label:function(it){return ' '+it.dataset.label+'  '+(it.dataset.isStock?nf(it.raw,1)+' (기간 시작=100)':it.dataset.yAxisID==='y3'?nf(it.raw,2)+'%':o.fmt(it.raw))+(it.dataset.isPend?'  (직전 수준에서 급변 → 다음 체결로 확인)':'');},
+        footer:function(its){if(!o.gap||!its.length) return '';var ch=its[0].chart,i=its[0].dataIndex,d=L[i],no=[],er=[];
+          ch.data.datasets.forEach(function(s,k){if(!s.tk||s.isPend||!ch.isDatasetVisible(k)||s.data[i]!=null) return;var p=(R.cds_pending||{})[s.tk];if(p&&p.d===d) return;(((R.cds_dropped||{})[s.tk]||[]).indexOf(d)>=0?er:no).push(s.label);});
+          return [].concat(no.length?['체결 없음: '+no.join(', ')]:[],er.length?['오류로 제외: '+er.join(', ')]:[]);}}}},
     scales:{x:{grid:{display:false},ticks:{color:COL.muted,maxRotation:0,autoSkip:true,maxTicksLimit:8,font:{size:12},callback:function(v){var s=this.getLabelForValue(v);return s.slice(2,7).replace('-','.');}}},
       y3:{display:'auto',position:'right',grid:{display:false},border:{display:false},title:{display:true,text:'금리 %',color:COL.muted,font:{size:11}},ticks:{color:COL.muted,font:{size:11},maxTicksLimit:6,callback:function(v){return nf(v,1)+'%';}}},
       y2:{display:'auto',position:'right',grid:{display:false},border:{display:false},title:{display:true,text:'주가 (기간 시작=100)',color:COL.muted,font:{size:11}},ticks:{color:COL.muted,font:{size:11},maxTicksLimit:6}},
@@ -1020,13 +1029,19 @@ function drawCDS(){segs('rk-cg',CG.map(function(g,i){return [i,g[0]];}),ST.ci,fu
   var cmp=ST.ci===0;
   var CM=R.cds_more||{},miss=[];
   var L=CG[ST.ci][1].map(function(tk){var i=R.issuers.filter(function(x){return x.tk===tk;})[0]||(CM[tk]?{cds_series:CM[tk]}:null);if(!(i&&i.cds_series&&i.cds_series.length)){if(CM[tk]) miss.push(CNAME[tk]||tk);return null;}
-    return cmp?{n:CNAME[tk]||tk,s:med5(i.cds_series),c:CCOL[tk],hide:tk==='SBG'||tk==='SPCX'}:{n:tk,s:i.cds_series};}).filter(Boolean);
+    return cmp?{n:CNAME[tk]||tk,s:med5(i.cds_series),c:CCOL[tk],hide:tk==='SBG'||tk==='SPCX'}:{n:tk,tk:tk,s:i.cds_series};}).filter(Boolean);
+  var PD=R.cds_pending||{},pn=CG[ST.ci][1].filter(function(tk){return PD[tk];});
+  if(!cmp) pn.forEach(function(tk){L.forEach(function(x,j){if(x.tk===tk&&!x.pend) L.push({n:tk+' 확인 중',tk:tk,pend:true,c:P[j%P.length],s:[[PD[tk].d,PD[tk].bp]]});});});
   if((cmp||ST.ci===2)&&CDX.length) L.push({n:'북미 IG CDX',s:cmp?med5(CDX):CDX,c:'#ffffff'});
   if(CH.cds) CH.cds.destroy();
   if(!L.length){document.getElementById('rk-cds-sub2').textContent='CDS 시계열 없음 — scripts/risk_history.py cds 실행 필요';return;}
   document.getElementById('rk-cds-sub2').textContent=miss.length?'공개 체결 없음: '+miss.join(', '):'';
+  // 확인 중 알림 + 그 종목·그 날짜(±)로 걸린 뉴스 검색 링크 — 자동 수집은 하지 않는다(뉴스 약관)
+  document.getElementById('rk-cds-pend').hidden=!pn.length;document.getElementById('rk-cds-pend').innerHTML=pn.map(function(tk){var p=PD[tk],ch=Math.round((p.bp/p.ref-1)*100),t=new Date(p.d+'T00:00:00Z'),f=function(n){return new Date(t.getTime()+n*864e5).toISOString().slice(0,10);};
+    var u='https://news.google.com/search?hl=en-US&gl=US&ceid=US:en&q='+encodeURIComponent('"'+CNAME[tk]+'" credit default swap after:'+f(-2)+' before:'+f(4));
+    return '<div>◯ <b>확인 중</b> '+esc(tk)+' '+esc(p.d.slice(5).replace('-','/'))+' '+nf(p.bp,0)+'bp (직전 '+nf(p.ref,0)+'bp 대비 '+(ch>0?'+':'')+ch+'%, 체결 '+p.n+'건) · 다음 체결로 확인 · <a class="rk-src" href="'+esc(u)+'" target="_blank" rel="noopener">뉴스 확인↗</a></div>';}).join('');
   var stk={stocks:CG[ST.ci][1]};  // 회사 주가(기간 시작=100, 오른쪽 축) — 기본 꺼짐, 범례 클릭으로 켬
-  CH.cds=lineChart(document.getElementById('rk-cds'),L,Object.assign(stk,cmp?{log:true,end:true,bw:2.2,ytitle:'bp (로그)',fmt:function(v){return nf(v,0);},tick:function(v){return nf(v,0);}}:{pts:true,fmt:function(v){return nf(v,0)+'bp';},tick:function(v){return nf(v,0);}}));}
+  CH.cds=lineChart(document.getElementById('rk-cds'),L,Object.assign(stk,cmp?{log:true,end:true,bw:2.2,ytitle:'bp (로그)',fmt:function(v){return nf(v,0);},tick:function(v){return nf(v,0);}}:{pts:true,gap:true,fmt:function(v){return nf(v,0)+'bp';},tick:function(v){return nf(v,0);}}));}
 // 북미 IG CDX 5Y(on-the-run) 일별 체결 중앙값 bp — DTCC CFTC 지수 CDS 공개 체결
 var CDX=((R.cdsvol||{}).days||[]).filter(function(r){return r[2]!=null;}).map(function(r){return [r[0],r[2]];});
 var VV=+(ls('vv')||0);

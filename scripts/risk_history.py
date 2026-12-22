@@ -205,8 +205,9 @@ ALWAYS_HI = HIGH - {"ORCL"}  # 스프레드가 늘 쿠폰보다 높은 이름. O
 BAND = 0.35  # 직전 5개 값의 중앙값에서 이만큼 넘게 벗어난 체결은 확인(같은 날 다른 체결 or 다음 체결일)이 있어야 쓴다
 
 
-def aggregate(g: str, days: dict) -> tuple[dict, list]:
-    """한 종목의 {날짜: 체결들} → ({날짜: {bp, n, kind}}, 버린 날 [(날짜, bp)]).
+def aggregate(g: str, days: dict) -> tuple[dict, list, dict | None]:
+    """한 종목의 {날짜: 체결들} → ({날짜: {bp, n, kind}}, 버린 날 [(날짜, bp)], 확인 중 {d, bp, n, ref} 또는 None).
+    확인 중 = 급변했는데 아직 다음 체결이 없는 마지막 날. 다음 체결이 같은 수준이면 정식 값으로 되살리고, 아니면 버린 날로 남는다.
     12/22: 호가를 무조건 우선하던 방식이 단위 오류 1건(ORCL 0.00020975 → 210bp)을 그날 값으로 만들었다 → 호가·역산을 합쳐 중앙값."""
     q0 = [t[1] for d in sorted(days)[:60] for t in days[d] if t[0] == "q"]
     hist: list[float] = [st.median(q0)] if q0 and g not in ALWAYS_HI else []
@@ -246,13 +247,17 @@ def aggregate(g: str, days: dict) -> tuple[dict, list]:
                 res[d] = rec
                 hist, pend = [pend[1]["bp"], m], None
             else:
-                pend = (d, rec)
+                pend = (d, rec, ref)
                 dropped.append((d, rec["bp"]))
             continue
         m, pend = st.median(x[0] for x in use), None
         res[d] = {"bp": round(m, 1), "n": len(use), "kind": "quoted" if any(k != "i" for _, k in use) else "implied"}
         hist.append(m)
-    return res, dropped
+    wait = None
+    if pend:
+        dropped.pop()
+        wait = {"d": pend[0], "bp": pend[1]["bp"], "n": pend[1]["n"], "ref": round(pend[2], 1)}
+    return res, dropped, wait
 
 
 CDS_CACHE_VER = "4"  # 12/22: 캐시에 체결 원본(후보값)을 남기고 집계는 매번 다시 → 규칙을 바꿔도 재다운로드 불필요. 이번 첫 실행만 ~20분
@@ -277,13 +282,19 @@ def run_cds() -> None:
                 print(f"[cds] {d} 실패 {e}", flush=True)
         d += dt.timedelta(days=1)
     res: dict = {}
+    pending, drops = {}, {}
     for g, days in raw.items():
-        ok, dropped = aggregate(g, days)
+        ok, dropped, wait = aggregate(g, days)
+        if wait:
+            pending[g] = wait
+        if dropped:
+            drops[g] = [x[0] for x in dropped]
         for k, v in ok.items():
             res.setdefault(k, {})[g] = v
-        print(f"[cds] {g} {len(ok)}일 · 버린 날 {len(dropped)} {dropped[-5:]}", flush=True)
+        print(f"[cds] {g} {len(ok)}일 · 버린 날 {len(dropped)} {dropped[-5:]}{f' · 확인 중 {wait}' if wait else ''}", flush=True)
     res = dict(sorted(res.items()))
-    (RISK / "cds_hist.json").write_text(json.dumps({"start": str(START), "fetched": dt.datetime.now().isoformat(timespec="minutes"), "days": res}), encoding="utf-8")
+    (RISK / "cds_hist.json").write_text(json.dumps({"start": str(START), "fetched": dt.datetime.now().isoformat(timespec="minutes"), "days": res,
+                                                   "pending": pending, "dropped": drops}), encoding="utf-8")
 
 
 # ---- CDS 거래량(하이퍼스케일러) + 북미 IG CDX ----------------------------------
