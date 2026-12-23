@@ -4,15 +4,15 @@
    "first": 0.347,
    "made": "2026-10-26",
    "latest": 0.347,
-   "actual": 0.325,
-   "err_first": 0.022
+   "actual": 0.353,
+   "err_first": -0.006
   },
   "head": {
    "first": 0.526,
    "made": "2026-10-26",
    "latest": 0.526,
-   "actual": 0.5,
-   "err_first": 0.026
+   "actual": 0.526,
+   "err_first": 0.0
   }
  },
  "2026-10": {
@@ -20,27 +20,31 @@
    "first": 0.266,
    "made": "2026-11-16",
    "latest": 0.266,
-   "actual": 0.293,
-   "err_first": -0.027
+   "actual": 0.313,
+   "err_first": -0.047
   },
   "head": {
    "first": 0.303,
    "made": "2026-11-16",
    "latest": 0.303,
-   "actual": 0.318,
-   "err_first": -0.015
+   "actual": 0.337,
+   "err_first": -0.034
   }
  },
  "2026-11": {
   "core": {
    "first": 0.267,
    "made": "2026-12-16",
-   "latest": 0.267
+   "latest": 0.267,
+   "actual": 0.246,
+   "err_first": 0.021
   },
   "head": {
    "first": 0.059,
    "made": "2026-12-16",
-   "latest": 0.059
+   "latest": 0.059,
+   "actual": 0.056,
+   "err_first": 0.003
   }
  }
 }
