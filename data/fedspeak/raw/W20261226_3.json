@@ -1,0 +1,180 @@
+{
+ "collector": "W20261226_3",
+ "speakers_covered": [
+  "Donald Trump",
+  "Scott Bessent",
+  "Kevin Hassett"
+ ],
+ "items": [
+  {
+   "date": "2026-12-10",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Kevin Hassett",
+   "role": "NEC Director",
+   "occasion": "CNBC interview after November CPI",
+   "type": "interview",
+   "source_url": "https://finance.yahoo.com/video/bad-time-lifting-rates-says-172105197.html",
+   "source_tier": "full_interview_transcript",
+   "quote": "it's really kind of a bad time to be lifting rates because the economy and energy prices are doing the inflation fighting for us",
+   "summary": "Hassett said the supply shock is nearing an end as energy prices fall, so it is a bad time to raise rates.",
+   "score": -1,
+   "score_basis": "should",
+   "score_note": "Opposes hikes without calling for cuts here.",
+   "drivers": [
+    "energy",
+    "inflation",
+    "tariffs_supply"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-16",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Scott Bessent",
+   "role": "Treasury Secretary",
+   "occasion": "American Business Forum, Miami",
+   "type": "panel_qa",
+   "source_url": "https://www.thestar.com.my/business/business-news/2026/12/18/bessent-fed-looking-backwards-and-markets-are-reacting",
+   "source_tier": "news_direct_quote",
+   "quote": "I hope the Fed doesn’t over-tighten",
+   "summary": "Bessent warned against over-tightening, citing early slowing in autos and housing and the stock selloff, and said the Fed looks too much in the rearview mirror.",
+   "score": -1,
+   "score_basis": "should",
+   "score_note": "Opposes further tightening but does not ask for cuts. Page is datelined Dec 17-18; Dec 16 comes from a search summary and Bloomberg URL date.",
+   "drivers": [
+    "growth",
+    "financial_stability_credit"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-17",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Donald Trump",
+   "role": "President",
+   "occasion": "Interview with Maria Bartiromo, American Business Forum, Miami",
+   "type": "interview",
+   "source_url": "https://theedgemalaysia.com/node/830260",
+   "source_tier": "news_direct_quote",
+   "quote": "I'm very disappointed in the Fed, ⁠but I can say this: they should lower interest rates",
+   "summary": "Trump said the Fed should lower rates, called it highly political and said he was disappointed so far with Warsh. He argued the US should have the lowest rates to pay down debt.",
+   "score": -2,
+   "score_basis": "should",
+   "score_note": "Explicit call for cuts.",
+   "drivers": [
+    "growth",
+    "fiscal_term_premium",
+    "political"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-18",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Donald Trump",
+   "role": "President",
+   "occasion": "Remarks to reporters on Governor Lisa Cook",
+   "type": "interview",
+   "source_url": "https://finance.yahoo.com/m/2f0a06cd-fa71-3c36-a1da-7e742773e4c3/story.html",
+   "source_tier": "news_direct_quote",
+   "quote": "the Federal Reserve would have lowered the interest rates",
+   "summary": "Asked about removing Cook, Trump said he would like to and linked the matter to the Fed not lowering rates.",
+   "score": -2,
+   "score_basis": "should",
+   "score_note": "Complains that rates were not lowered; wish for cuts.",
+   "drivers": [
+    "political"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-18",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Kevin Hassett",
+   "role": "NEC Director",
+   "occasion": "CNBC Squawk Box interview",
+   "type": "interview",
+   "source_url": "https://finance.yahoo.com/m/83a245d2-2a89-3017-8496-2969ea86c889/story.html",
+   "source_tier": "news_direct_quote",
+   "quote": "If you cut rates now and the Treasury issues debt at shorter frequencies, that could actually cut the deficit in a way that would be good for inflation",
+   "summary": "Hassett said the Fed may be overplaying its hand with Phillips-curve thinking, and argued cuts paired with shorter-term issuance could reduce the deficit. He said he respects Fed independence.",
+   "score": -1,
+   "score_basis": "should",
+   "score_note": "Argues for cuts conditionally; chose value nearer 0.",
+   "drivers": [
+    "inflation",
+    "fiscal_term_premium",
+    "energy"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-20",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Donald Trump",
+   "role": "President",
+   "occasion": "Truth Social graphic",
+   "type": "social_post",
+   "source_url": "https://finance.yahoo.com/economy/policy/articles/trump-says-us-could-20-203005268.html",
+   "source_tier": "news_direct_quote",
+   "quote": "The USA Can Make Serious Money by Lowering Interest Rates 3 Points",
+   "summary": "Trump shared a graphic claiming a 3-point rate cut would earn the US $20 trillion over ten years.",
+   "score": -2,
+   "score_basis": "should",
+   "score_note": "Advocates a 3-point cut. Text is from a graphic Trump shared.",
+   "drivers": [
+    "fiscal_term_premium"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-23",
+   "time_et": null,
+   "date_basis": "article",
+   "speaker": "Donald Trump",
+   "role": "President",
+   "occasion": "Truth Social post",
+   "type": "social_post",
+   "source_url": "https://finance.yahoo.com/economy/policy/articles/trump-says-fed-america-biggest-013142791.html",
+   "source_tier": "news_direct_quote",
+   "quote": "The Biggest Problem we have isn't China, it's the Fed, and their ridiculous Interest Rate hikes!",
+   "summary": "Trump called the Fed and its rate hikes the biggest problem and said the US should have the world's lowest rates. Date is from the article timestamp (Dec 23 ET).",
+   "score": -2,
+   "score_basis": "should",
+   "score_note": "Attacks hikes and demands lowest rates.",
+   "drivers": [
+    "growth",
+    "fiscal_term_premium"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  }
+ ],
+ "unverified": [
+  {
+   "date": "2026-12-15",
+   "speaker": "Donald Trump",
+   "what": "Newsquawk headline says Trump said the Fed should 'wise up' and lower rates; headline only, no verbatim sentence, page date unclear (body mentions Dec 24).",
+   "url": "https://www.newsquawk.com/headlines/us-president-trump-says-the-fed-should-wise-up-and-lower-interest-rates-adds-us-should-have-lowest-interest-rates"
+  },
+  {
+   "date": "2026-12-25",
+   "speaker": "Kevin Hassett",
+   "what": "Washington Times (citing CNBC) reportedly quotes Hassett on Trump respecting Fed independence; page refused fetch (bot check). Seen only in search summary.",
+   "url": "https://washingtontimes.com/news/2026/dec/25/trump-drags-fed-affordability-debate-argues-rate-hikes-another-form"
+  }
+ ],
+ "coverage_notes": "Limited tool budget. Primary whitehouse.gov/treasury.gov/Truth Social text not retrieved; news quotes used. No CEA chair remarks found (not specifically searched). Bessent: only Dec 16 found. Hassett Dec 10 quote is from a video-page transcript."
+}

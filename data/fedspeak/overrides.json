@@ -247,5 +247,30 @@
  },
  "fd9f9bda74": {
   "ai_side": "watch"
+ },
+ "03552c8dfe": {
+  "ai_side": "watch"
+ },
+ "6e6b4a7d01": {
+  "ai_side": "watch"
+ },
+ "d33c8a359a": {
+  "ai_side": "watch"
+ },
+ "ad4add04ec": {
+  "ai_side": "watch"
+ },
+ "1e59bead46": {
+  "ai_side": "demand"
+ },
+ "3db4ca7d9e": {
+  "ai_side": "demand"
+ },
+ "61003ad1ab": {
+  "ai_side": "demand"
+ },
+ "a369715545": {
+  "score": -1,
+  "note": "조건부·확률 표현이라 -2 → -1로 통일"
  }
 }

@@ -1,0 +1,197 @@
+{
+ "collector": "W20261226_2",
+ "speakers_covered": [
+  "John Williams",
+  "Beth Hammack",
+  "Anna Paulson",
+  "Lorie Logan",
+  "Neel Kashkari",
+  "Austan Goolsbee",
+  "Mary Daly",
+  "Alberto Musalem",
+  "Thomas Barkin",
+  "Jeffrey Schmid",
+  "Susan Collins",
+  "Atlanta Fed president"
+ ],
+ "items": [
+  {
+   "date": "2026-12-11",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Austan Goolsbee",
+   "role": "President, Federal Reserve Bank of Chicago",
+   "occasion": "Chicago Fed Annual Economic Outlook Symposium, moderated Q&A",
+   "type": "panel_qa",
+   "source_url": "https://finance.yahoo.com/economy/policy/article/chicago-feds-goolsbee-warns-central-bank-may-need-to-hike-more-aggressively-if-inflation-worsens-165204921.html",
+   "source_tier": "news_direct_quote",
+   "quote": "It may warrant more aggressiveness as we go forward,",
+   "summary": "Goolsbee said services inflation is \"borderline disturbing\", supply-shock inflation may be turning into demand-driven inflation, and the Fed may need to move more aggressively depending on inflation.",
+   "score": 1,
+   "score_basis": "own_stance",
+   "score_note": "Conditional openness to faster hikes; not an explicit call, so +1 rather than +2.",
+   "drivers": [
+    "inflation"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-11",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Thomas Barkin",
+   "role": "President, Federal Reserve Bank of Richmond",
+   "occasion": "Remarks to reporters at a Washington event",
+   "type": "interview",
+   "source_url": "https://finance.yahoo.com/economy/policy/articles/fed-policymakers-express-concerns-inflation-180142429.html",
+   "source_tier": "news_direct_quote",
+   "quote": "I suspect in the first quarter you're going to see a significant amount of effort on price increases.",
+   "summary": "Barkin described broad-based cost increases that firms will try to pass on in the first quarter. He favored a \"slow-and-steady\" approach to any rate adjustments and said incoming data will guide whether and when to hike further.",
+   "score": 1,
+   "score_basis": "own_stance",
+   "score_note": "Flags near-term inflation pressure while preferring gradualism; no explicit call for a hike.",
+   "drivers": [
+    "inflation"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-13",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Neel Kashkari",
+   "role": "President, Federal Reserve Bank of Minneapolis",
+   "occasion": "CBS Face the Nation interview",
+   "type": "interview",
+   "source_url": "https://www.cbsnews.com/news/neel-kashkari-minneapolis-fed-face-the-nation-transcript-12-13-2026/",
+   "source_tier": "full_interview_transcript",
+   "quote": "the unanimous vote of the FOMC, both in September and December, demonstrates our resolute commitment to doing what we need to do to get inflation back down.",
+   "summary": "Kashkari said inflation is still way too high after five-plus years and shared Goolsbee's concern. He defended Fed independence and said AI may bring short-term misinvestment.",
+   "score": 1,
+   "score_basis": "own_stance",
+   "score_note": "Strong inflation emphasis; no explicit statement that further hikes are needed.",
+   "drivers": [
+    "inflation",
+    "energy"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-14",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Alberto Musalem",
+   "role": "President, Federal Reserve Bank of St. Louis",
+   "occasion": "CNBC interview",
+   "type": "interview",
+   "source_url": "https://finance.yahoo.com/economy/policy/articles/feds-musalem-tells-cnbc-interest-144016582.html",
+   "source_tier": "news_direct_quote",
+   "quote": "I believe we need to do more work through the spring this year. So I see a few more rate increases.",
+   "summary": "Musalem said financial conditions are not restrictive, policy is accommodative, and inflation is persistent and broad-based. He sees a few more rate increases.",
+   "score": 2,
+   "score_basis": "own_stance",
+   "score_note": "Explicitly says more hikes are needed.",
+   "drivers": [
+    "inflation",
+    "growth"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-15",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "John Williams",
+   "role": "President, Federal Reserve Bank of New York",
+   "occasion": "\"Undiscovered Country\", speech at GIC College of Central Bankers Symposium",
+   "type": "speech",
+   "source_url": "https://www.newyorkfed.org/newsevents/speeches/2026/wil261215",
+   "source_tier": "official_text",
+   "quote": "inflation is persistently too high, and its risks are tilted  to the upside.",
+   "summary": "Williams said some further tightening will likely be appropriate next year. He said AI-boom price pressures have become a persistent driver of inflation, while the labor market is solid.",
+   "score": 1,
+   "score_basis": "own_stance",
+   "score_note": "\"Some further tightening will likely be appropriate next year\" is hedged and not urgent; between +1 and +2, chose +1.",
+   "drivers": [
+    "inflation",
+    "other",
+    "tariffs_supply",
+    "energy"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-17",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Austan Goolsbee",
+   "role": "President, Federal Reserve Bank of Chicago",
+   "occasion": "CNBC interview",
+   "type": "interview",
+   "source_url": "https://finance.yahoo.com/news/feds-hammack-says-few-more-124750570.html",
+   "source_tier": "news_direct_quote",
+   "quote": "I don't think we should be committing ourselves to hike, hikes or holding steady or cutting.",
+   "summary": "Goolsbee warned that inflation is shifting from supply shocks to overheating demand from the AI data center buildout. The steepness of the rate path depends on whether inflation is back on a path to 2%.",
+   "score": 1,
+   "score_basis": "own_stance",
+   "score_note": "Inflation-risk framing leans tighter but declines to commit to a move.",
+   "drivers": [
+    "inflation",
+    "other"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-17",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Beth Hammack",
+   "role": "President, Federal Reserve Bank of Cleveland",
+   "occasion": "LinkedIn post",
+   "type": "social_post",
+   "source_url": "https://finance.yahoo.com/economy/policy/articles/fed-hammack-says-few-more-124836544.html",
+   "source_tier": "news_direct_quote",
+   "quote": "Based on what I see today, I expect the Committee will need to raise rates a few more times in 2027 to reach our target in a timely manner.",
+   "summary": "Hammack said bringing inflation down is the top priority and warned of a risk that an inflationary mindset takes hold. Hammack expects a few more hikes in 2027 and prefers gradual steps.",
+   "score": 2,
+   "score_basis": "own_stance",
+   "score_note": "Explicitly says more hikes are needed.",
+   "drivers": [
+    "inflation"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-18",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "John Williams",
+   "role": "President, Federal Reserve Bank of New York",
+   "occasion": "CNBC interview",
+   "type": "interview",
+   "source_url": "https://finance.yahoo.com/economy/policy/articles/feds-williams-says-demand-driven-151921453.html",
+   "source_tier": "news_direct_quote",
+   "quote": "Over the near or medium term, that means that monetary policy needs to be somewhat more restrictive to keep demand and supply in balance.",
+   "summary": "Williams said inflation drivers are moving from supply shocks to demand shocks, implying somewhat higher rates. He saw no recession signal in markets.",
+   "score": 1,
+   "score_basis": "own_stance",
+   "score_note": "Says policy needs to be somewhat more restrictive over near or medium term, without specifying timing.",
+   "drivers": [
+    "inflation",
+    "growth",
+    "other"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  }
+ ],
+ "unverified": [],
+ "coverage_notes": "Window 2026-12-09 to 2026-12-25. No item found for Paulson, Logan, Daly, Schmid, Collins or the Atlanta president; several regional bank pages are script-rendered or did not respond (Kansas City, St. Louis), so absence is not proof of silence. Atlanta president identity not re-verified. Reuters copy on whbl.com refused (403); Yahoo Finance copies used. Chicago Fed Dec 11 page has no text of the remarks; Hammack LinkedIn post quoted via news."
+}

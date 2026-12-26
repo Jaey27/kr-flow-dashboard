@@ -2908,5 +2908,135 @@
 "s": 8,
 "path_bp": 25,
 "note": "Leans to January 25bp hike, not a commitment; data dependent"
+},
+"e6f92421f3": {
+"s": 5,
+"path_bp": null,
+"note": "Describes a hawkish hike, no own rate call"
+},
+"4015c7738a": {
+"s": 5,
+"path_bp": null,
+"note": "Balanced: inflation versus weak housing and households"
+},
+"266f675bbf": {
+"s": 3,
+"path_bp": null,
+"note": "Bad time to raise rates, no cut call"
+},
+"d38d2d416c": {
+"s": 6,
+"path_bp": null,
+"note": "Slow and steady, worried about pricing, data dependent"
+},
+"340a82c065": {
+"s": 7,
+"path_bp": null,
+"note": "More aggressiveness may be warranted, conditional"
+},
+"7d05958111": {
+"s": 8,
+"path_bp": 50,
+"note": "Two more 25bp hikes expected, next in January"
+},
+"d33c8a359a": {
+"s": 7,
+"path_bp": null,
+"note": "Inflation too high, resolute, no size or meeting"
+},
+"e364416b6f": {
+"s": 8,
+"path_bp": null,
+"note": "More work needed, a few more hikes, no size"
+},
+"3db4ca7d9e": {
+"s": 7,
+"path_bp": null,
+"note": "Some further tightening likely appropriate next year"
+},
+"1829536d58": {
+"s": 4,
+"path_bp": null,
+"note": "Warns against over-tightening, no cut call"
+},
+"03552c8dfe": {
+"s": 5,
+"path_bp": null,
+"note": "Supported hike but ready to adjust, two-sided risks"
+},
+"6e6b4a7d01": {
+"s": 5,
+"path_bp": null,
+"note": "Higher for longer but not much higher"
+},
+"1e59bead46": {
+"s": 6,
+"path_bp": null,
+"note": "No commitment either way, worried about overheating"
+},
+"4489b0bc8f": {
+"s": 8,
+"path_bp": null,
+"note": "Will need to raise a few more times in 2027"
+},
+"405129e15a": {
+"s": 1,
+"path_bp": null,
+"note": "Should lower rates, no size stated"
+},
+"9da6f210d8": {
+"s": 6,
+"path_bp": 25,
+"note": "One more January hike may be enough"
+},
+"e9937886d0": {
+"s": 2,
+"path_bp": null,
+"note": "Argues for cuts with shorter issuance, conditional"
+},
+"a369715545": {
+"s": 2,
+"path_bp": null,
+"note": "Complains rates were not lowered, conditional wording"
+},
+"2de2989143": {
+"s": 7,
+"path_bp": null,
+"note": "Policy needs to be somewhat more restrictive"
+},
+"ad4add04ec": {
+"s": 7,
+"path_bp": null,
+"note": "January hike possible, may slip to March"
+},
+"763eae7367": {
+"s": 0,
+"path_bp": -300,
+"note": "Shares call for a 3-point cut"
+},
+"b4ec46cec7": {
+"s": 6,
+"path_bp": null,
+"note": "Upside risk of March hike, then long pause"
+},
+"61003ad1ab": {
+"s": 8,
+"path_bp": 50,
+"note": "Two more 25bp hikes in Q1 2027"
+},
+"ed4e88a07f": {
+"s": 8,
+"path_bp": 50,
+"note": "Hikes expected in January and March"
+},
+"5621a0d609": {
+"s": 5,
+"path_bp": null,
+"note": "Fed forced to use rates, prefers fiscal adjustment"
+},
+"17a5bd8772": {
+"s": 1,
+"path_bp": null,
+"note": "Attacks hikes, wants lowest rates, no size"
 }
 }

@@ -1,0 +1,257 @@
+{
+ "collector": "W20261226_4",
+ "speakers_covered": [
+  "Goldman Sachs",
+  "J.P. Morgan",
+  "UBS",
+  "TD",
+  "Torsten Slok",
+  "Ed Yardeni",
+  "Rick Rieder",
+  "Mohamed El-Erian"
+ ],
+ "items": [
+  {
+   "date": "2026-12-09",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Rick Rieder (BlackRock)",
+   "role": "CIO of Global Fixed Income, BlackRock",
+   "occasion": "X post after the Dec 9 FOMC decision, as embedded in a news article",
+   "type": "social_post",
+   "source_url": "https://finance.yahoo.com/economy/policy/articles/audit-fed-says-rand-paul-114506040.html",
+   "source_tier": "news_direct_quote",
+   "quote": "The Fed is feeling its way through the dark.",
+   "summary": "Rieder called the 25bp hike and hawkish dots broadly balanced. He said core PCE gives a reason to tighten but housing, small businesses and lower-income households are under much more pressure.",
+   "score": 0,
+   "score_basis": "forecast",
+   "score_note": "Balanced assessment of both sides; no lean on the next move.",
+   "drivers": [
+    "inflation",
+    "growth"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-09",
+   "time_et": null,
+   "date_basis": "event",
+   "speaker": "Mohamed El-Erian",
+   "role": "Economist; President of Queens' College, Cambridge",
+   "occasion": "X post after the Dec 9 FOMC decision, as quoted in a news article",
+   "type": "social_post",
+   "source_url": "https://finance.yahoo.com/economy/policy/articles/audit-fed-says-rand-paul-114506040.html",
+   "source_tier": "news_direct_quote",
+   "quote": "While the Fed delivered the widely expected 25 bps hike, the framing was more hawkish than the consensus expectation.",
+   "summary": "El-Erian called the decision a hawkish hike driven by inflation concerns, meant to signal resolve and independence, with projections pointing to at least another half point in 2027.",
+   "score": 0,
+   "score_basis": "forecast",
+   "score_note": "Describes the Fed stance without saying what it should do.",
+   "drivers": [
+    "inflation"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-16",
+   "time_et": null,
+   "date_basis": "article",
+   "speaker": "Torsten Slok",
+   "role": "Chief Economist, Apollo",
+   "occasion": "Apollo podcast \"Viewpoint 2027: Torsten Slok's Macro Outlook\"",
+   "type": "interview",
+   "source_url": "https://www.apollo.com/wealth/insights-news/insights/podcast/the-allocation/2026/12/viewpoint-2027-torsten-sloks-macro-outlook",
+   "source_tier": "full_interview_transcript",
+   "quote": "we've come to the conclusion that interest rates will be higher for longer, but we just don't think they'll go much higher from here.",
+   "summary": "Slok said inflation near 3% and the next day's data justified the hike, but risks to the data-center buildout mean rates should stay high without rising much further. He repeated his concern about a repeat of the ECB's 2011 mistake.",
+   "score": 0,
+   "score_basis": "forecast",
+   "score_note": "Higher for longer but little further upside; between 0 and -1, chose 0.",
+   "drivers": [
+    "ai_financing",
+    "inflation",
+    "growth"
+   ],
+   "tool": "rates",
+   "ai_quote": "Before, we were worried about interest rates having to go a lot higher. Now, because of the risks around the data center buildout potentially slowing"
+  },
+  {
+   "date": "2026-12-13",
+   "time_et": null,
+   "date_basis": "article",
+   "speaker": "Andrew Dubinsky (UBS)",
+   "role": "Economist, UBS",
+   "occasion": "UBS forecast revision note, reported by Yahoo Finance",
+   "type": "client_note",
+   "source_url": "https://finance.yahoo.com/economy/policy/articles/ubs-expects-two-further-fed-153651008.html",
+   "source_tier": "news_direct_quote",
+   "quote": "represents some improvement, but not enough to justify delaying the next hike until March",
+   "summary": "UBS expects two more 25bp hikes to 4.50-4.75%, with the next in January, then a hold in the second half of 2027. It allowed the cycle could end after three hikes if inflation and growth moderate.",
+   "score": 1,
+   "score_basis": "forecast",
+   "score_note": "Forecast of two more hikes; scored +1 as a forecast rather than a demand.",
+   "drivers": [
+    "inflation",
+    "growth"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-18",
+   "time_et": null,
+   "date_basis": "article",
+   "speaker": "Ed Yardeni",
+   "role": "President, Yardeni Research",
+   "occasion": "Yardeni QuickTakes note, as quoted by COINOTAG",
+   "type": "client_note",
+   "source_url": "https://en.coinotag.com/yardeni-fed-rate-hike-january-enough",
+   "source_tier": "news_direct_quote",
+   "quote": "may already achieve the goal",
+   "summary": "Yardeni said one more hike in January may be all this cycle needs to bring policy back to neutral.",
+   "score": 1,
+   "score_basis": "forecast",
+   "score_note": "One more hike then stop; +1.",
+   "drivers": [
+    "inflation"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-19",
+   "time_et": null,
+   "date_basis": "article",
+   "speaker": "Goldman Sachs economists",
+   "role": "Goldman Sachs US economics research",
+   "occasion": "Research note cutting the 2027 growth forecast, reported by Yahoo Finance",
+   "type": "client_note",
+   "source_url": "https://finance.yahoo.com/m/7b53750b-0222-3287-bc57-e309214e94a5/story.html",
+   "source_tier": "news_direct_quote",
+   "quote": "financial conditions are on track to subtract about [one-half percentage point] from growth over the next few quarters",
+   "summary": "Goldman cut 2027 growth to 2% on tighter financial conditions and AI investment doubts. It said a January hike is possible but softer November and December inflation could push the next move to March.",
+   "score": 1,
+   "score_basis": "forecast",
+   "score_note": "Still expects a further hike, possibly delayed to March; the quote itself concerns growth.",
+   "drivers": [
+    "growth",
+    "inflation"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-22",
+   "time_et": null,
+   "date_basis": "article",
+   "speaker": "UBS Global Wealth Management CIO",
+   "role": "UBS Chief Investment Office",
+   "occasion": "Year-ahead view, quoted in Kitco outlook roundup",
+   "type": "client_note",
+   "source_url": "https://www.kitco.com/news/article/2026-12-22/federal-reserve-may-hike-75-bps-or-hold-steady-h1-2027-conditions-evolve",
+   "source_tier": "news_direct_quote",
+   "quote": "We expect rate hikes in January and March 2027.",
+   "summary": "UBS CIO expects two more hikes in the first quarter before a pause, and thinks resilient growth and earnings can absorb them.",
+   "score": 1,
+   "score_basis": "forecast",
+   "score_note": "Forecast of two more hikes, not a demand.",
+   "drivers": [
+    "inflation",
+    "growth"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-22",
+   "time_et": null,
+   "date_basis": "article",
+   "speaker": "TD Economics",
+   "role": "TD Bank economics research",
+   "occasion": "2027 outlook, quoted in Kitco outlook roundup",
+   "type": "client_note",
+   "source_url": "https://www.kitco.com/news/article/2026-12-22/federal-reserve-may-hike-75-bps-or-hold-steady-h1-2027-conditions-evolve",
+   "source_tier": "news_direct_quote",
+   "quote": "envisages peak policy in the U.S. and Canada early in 2027",
+   "summary": "TD expects two more 25bp hikes in Q1 2027 to 4.50-4.75%, with risk of rates staying higher for longer if AI investment is stronger.",
+   "score": 1,
+   "score_basis": "forecast",
+   "score_note": "Two more hikes then a peak; +1.",
+   "drivers": [
+    "inflation",
+    "growth",
+    "energy"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-22",
+   "time_et": null,
+   "date_basis": "article",
+   "speaker": "J.P. Morgan strategists",
+   "role": "J.P. Morgan (division as named in the article)",
+   "occasion": "2027 outlook, quoted in Kitco outlook roundup",
+   "type": "client_note",
+   "source_url": "https://www.kitco.com/news/article/2026-12-22/federal-reserve-may-hike-75-bps-or-hold-steady-h1-2027-conditions-evolve",
+   "source_tier": "news_direct_quote",
+   "quote": "Thereafter, we expect the Fed to pause for an extended period as it assesses the effect of tighter policy on growth and prices.",
+   "summary": "J.P. Morgan sees upside risk of an additional hike in March if inflation is more persistent, followed by a long pause.",
+   "score": 1,
+   "score_basis": "forecast",
+   "score_note": "Further tightening then pause, with upside risk; +1.",
+   "drivers": [
+    "inflation",
+    "growth"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  },
+  {
+   "date": "2026-12-23",
+   "time_et": null,
+   "date_basis": "article",
+   "speaker": "Mohamed El-Erian",
+   "role": "Economist; President of Queens' College, Cambridge",
+   "occasion": "Yahoo Finance \"Sozzi Unleashed\" interview",
+   "type": "interview",
+   "source_url": "https://finance.yahoo.com/markets/article/el-erian-the-fed-could-get-stuck-cleaning-up-more-of-washingtons-mess-in-2027-132915734.html",
+   "source_tier": "news_direct_quote",
+   "quote": "The key issue here is the Fed has no choice because the right response is a fiscal adjustment",
+   "summary": "El-Erian said the Fed is forced to use rates because fiscal adjustment will not happen, leaving rate-sensitive sectors to take the hit.",
+   "score": 0,
+   "score_basis": "forecast",
+   "score_note": "Sees hikes as forced but second-best; no clear lean.",
+   "drivers": [
+    "fiscal_term_premium",
+    "inflation",
+    "growth"
+   ],
+   "tool": "rates",
+   "ai_quote": null
+  }
+ ],
+ "unverified": [
+  {
+   "date": "2026-12-10",
+   "speaker": "Morgan Stanley / Barclays",
+   "what": "Reuters roundup: Barclays forecasts hikes in January and March; Morgan Stanley expects hikes at each of the next three meetings (as worded in article). The quoted brokerage sentence could not be firmly attributed to one firm from the excerpt read.",
+   "url": "https://finance.yahoo.com/economy/policy/articles/barclays-sees-fed-hiking-rates-051949783.html"
+  },
+  {
+   "date": "2026-12-08",
+   "speaker": "Mohamed El-Erian",
+   "what": "CNBC video saying the Fed rate path may be too hawkish given tech risks; video only, and before the window.",
+   "url": "https://www.cnbc.com/video/2026/12/08/feds-rate-path-may-be-too-hawkish-given-tech-risks-says-allianza-mohamed-el-erian.html"
+  },
+  {
+   "date": "2026-12-23",
+   "speaker": "Kriti Gupta (J.P. Morgan Private Bank)",
+   "what": "Expects a January hike and possibly March; paraphrase only.",
+   "url": "https://finance.yahoo.com/m/b886494a-0f07-32b9-b148-08977de258e2/story.html"
+  }
+ ],
+ "coverage_notes": "Limited by a tool budget. No usable Dec 12-25 statements found for Morgan Stanley, BofA, Citi, Barclays, Deutsche Bank, Nomura, Wells Fargo, Gundlach, Dalio, Dimon, Fink, Marks, Griffin, Paul Tudor Jones, Burry, Einhorn (not each searched individually). Ackman: only a Dec 10 post already reflected in the Dec 11 ledger item. Stocktwits Yardeni page did not load; used COINOTAG."
+}
