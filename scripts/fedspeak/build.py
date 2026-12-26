@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[2] / "data" / "fedspeak"  # 원장·덮어쓰기·요약(리포에 커밋)
@@ -228,7 +229,7 @@ function drawTiles(){const I=D.index,M=D.market,e=W.i1,[v,i]=lastAt(I.voter27,e)
  ['시장: 금리 기대(12/9 회의 뒤)',zq==null?'–':zq.toFixed(2)+'%',(gap==null?'':'지금 금리 '+ef.toFixed(2)+'% 대비 '+(gap>0?'+':'')+gap.toFixed(0)+'bp')+kk.map(k=>{const x=lastAt(M[k],e)[0];return x==null?'':' · '+k.slice(12,17).replace('-','/')+' 인상 '+x+'%'}).join(''),''],
  ['금융안정·신용 근거 비중',fin==null?'–':fin.toFixed(0)+'%','지난 30일 연준 인사 발언 중 · AI 조달 위험·자본 경쟁 '+(ai==null?'–':ai.toFixed(0)+'%'),'']];
  document.getElementById('tiles').innerHTML=T.map(t=>'<div class="tile"><div class="k">'+t[0]+'</div><div class="v '+t[3]+'">'+t[1]+'</div><div class="d">'+t[2]+'</div></div>').join('');
- document.getElementById('hdr').textContent='수집 '+P.start+' ~ '+P.end+' · 원문에서 인용을 확인한 발언 '+P.n_usable+'건(점수 '+P.n_scored+'건) · 확인 못 해 뺀 것 '+P.n_unverified+'건 · 타일 기준일 '+dates[e];}
+ const lastSp=D.items.reduce((m,i)=>i.date>m?i.date:m,'');document.getElementById('hdr').textContent=(P.built?'만든 시각 '+P.built+' · ':'')+'마지막 발언 '+lastSp+' · 수집 '+P.start+' ~ '+P.end+' · 원문에서 인용을 확인한 발언 '+P.n_usable+'건(점수 '+P.n_scored+'건) · 확인 못 해 뺀 것 '+P.n_unverified+'건 · 타일 기준일 '+dates[e];}
 
 // ---- 차트 공통 ----
 Chart.defaults.color='#52514e';Chart.defaults.devicePixelRatio=Math.max(window.devicePixelRatio||1,3);Chart.defaults.font.size=11;Chart.defaults.borderColor='rgba(0,0,0,.07)';
@@ -618,6 +619,8 @@ def main() -> None:
         for k in ("verify_note", "collector", "date_basis", "score_note", "raw_score", "summary" if (it["id"] in kr or it.get("summary_kr")) else "_"):
             it.pop(k, None)
     kr = {k: v for k, v in kr.items() if any(i["id"] == k for i in a["items"])}
+    # 머리말: 만든 시각(페이지를 구운 때)과 마지막 발언 날짜(원장의 가장 늦은 date)는 다른 값이라 따로 보여 줌(12/26)
+    a["params"]["built"] = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
     dj, kj = json.dumps(a, ensure_ascii=False), json.dumps(kr, ensure_ascii=False)
     # 1) 로컬 단독 파일(데이터 내장)
     html = TEMPLATE.replace("__DATA__", dj.replace("</", "<\\/")).replace("__KR__", kj.replace("</", "<\\/"))

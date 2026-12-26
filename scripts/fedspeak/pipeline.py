@@ -252,8 +252,24 @@ def verify() -> None:
                 stat[it["verify"]] -= 1
                 it["verify"], it["verify_note"] = man[it["id"]], "브라우저로 원문 열어 확인"
                 stat[it["verify"]] = stat.get(it["verify"], 0) + 1
+    # 전에 확인된 발언은 이번에 페이지가 안 열리거나(차단·타임아웃) 바뀌었어도 확인 판정을 유지한다(12/26).
+    # 맥미니에서 막히는 사이트가 있어, 옛 발언 96건이 fetch_fail·miss로 덮여 화면에서 빠질 뻔했음
+    ok, kept = {"exact", "agent_ok", "notion"}, 0
+    lp = HERE / "ledger.json"
+    old = {x["id"]: x for x in json.loads(lp.read_text(encoding="utf-8"))["items"]} if lp.exists() else {}
+    for it in d["items"]:
+        o = old.get(it["id"])
+        if not o or any(o.get(k) != it.get(k) for k in ("quote", "source_url", "ai_quote", "ai_quote_url")):
+            continue
+        if o.get("verify") in ok and it["verify"] not in ok:
+            stat[it["verify"]] -= 1
+            it["verify"], it["verify_note"] = o["verify"], o.get("verify_note")
+            stat[it["verify"]] = stat.get(it["verify"], 0) + 1
+            kept += 1
+        if o.get("ai_verify") == "exact" and it.get("ai_verify") != "exact":
+            it["ai_verify"] = "exact"
     (HERE / "ledger.json").write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
-    print("대조 결과", stat)
+    print("대조 결과", stat, f"· 전에 확인돼 유지 {kept}건")
 
 
 def report() -> None:
