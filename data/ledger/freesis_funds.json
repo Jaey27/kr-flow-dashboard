@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-29T09:57:32+09:00",
+ "fetched_at": "2026-12-29T15:07:24+09:00",
  "prov": [],
  "rows": {
   "2024-10-02": {
@@ -4369,6 +4369,14 @@
    "forced_sale": 8701,
    "rp_balance": 109930730,
    "unpaid": 936991
+  },
+  "2026-12-28": {
+   "deposit": 87151213,
+   "deriv_deposit": 29061991,
+   "forced_ratio": 1.5,
+   "forced_sale": 14443,
+   "rp_balance": 108906141,
+   "unpaid": 882876
   }
  }
 }
