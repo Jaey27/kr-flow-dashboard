@@ -46,3 +46,10 @@ data/raw/bea_pce.json
 data/claims.json
 data/consensus_cache/
 data/pce_breadth.json
+usflow/raw/
+usflow/px/
+usflow/logs/
+usflow/brief.json
+usflow/notes_new.json
+usflow/cache/caps.json
+usflow/cache/fx.json

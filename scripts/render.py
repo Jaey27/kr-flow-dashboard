@@ -993,6 +993,7 @@ function setTab(t){
   document.getElementById('tab-macro').hidden=t!=='macro';
   document.getElementById('tab-risk').hidden=t!=='risk';
   document.getElementById('tab-econ').hidden=t!=='econ';
+  var uft=document.getElementById('tab-usflow');if(uft){uft.hidden=t!=='usflow';if(t==='usflow'){var uff=document.getElementById('usflow-frame');if(!uff.getAttribute('src')) uff.setAttribute('src','usflow.html');}}
   var FL=['market','foreign','sector','buyback'].indexOf(t)>=0;if(FL) ls('flowsub',t);
   document.querySelector('.range-bar').hidden=!FL||t==='buyback';document.getElementById('subnav-row').hidden=!FL;
   Array.prototype.forEach.call(document.querySelectorAll('#tabs .nav-link[data-top]'),function(b){var on=b.getAttribute('data-top')===(FL?'flow':t);b.classList.toggle('active',on);b.setAttribute('aria-selected',on);});
@@ -1133,6 +1134,7 @@ __THEMEHEAD__
   <button class="nav-link" data-top="flow" type="button">수급</button>
   <button class="nav-link" data-top="macro" type="button">매크로</button>
   <button class="nav-link" data-top="econ" type="button">경제지표</button>
+  <button class="nav-link" data-top="usflow" type="button">해외주식 TOP 50</button>
 </nav></div>
 <div class="top-nav-row" id="subnav-row" hidden><nav class="top-nav sub-nav" id="subtabs" aria-label="수급 보기">
   <button class="nav-link active" data-tab="market" type="button">시장 수급</button>
@@ -1157,6 +1159,9 @@ __THEMEHEAD__
   </div>
 </div></div>
 
+<div id="tab-usflow" hidden><!-- 한국인 해외주식 매매 TOP 50(SEIBro). docs/usflow.html 은 usflow/run.py 가 따로 굽는다 -->
+<div style="text-align:right;margin:0 0 6px"><a href="usflow.html" target="_blank" rel="noopener" class="note">새 창 ↗</a></div>
+<iframe id="usflow-frame" title="한국인 해외주식 매매 TOP 50" loading="lazy" style="width:100%;height:calc(100vh - 140px);min-height:640px;border:0;border-radius:12px;display:block"></iframe></div>
 __MACROHTML__
 <div id="tab-market">
 <div class="tiles" id="tiles"></div>
