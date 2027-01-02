@@ -13,6 +13,8 @@ HERE = Path(__file__).resolve().parent
 RAW, CACHE, PX = HERE / "raw", HERE / "cache", HERE / "px"
 MAP = CACHE / "isin_map.json"
 CAPS = CACHE / "caps.json"
+SHR = CACHE / "shares.json"
+FIX = CACHE / "isin_fix.json"
 H = {"User-Agent": "Mozilla/5.0"}
 ETF_WORDS = ("ETF", "ETN", "PROSHARES", "DIREXION", "ISHARES", "SPDR", "VANGUARD", "GRANITESHARES", "GRNTSHR", "T-REX", "DEFIANCE", "MICROSECTORS",
              "VOLATILITY SHARES", "YIELDMAX", "ROUNDHILL", "GLOBAL X", "TRADR", "LEVERAGE SHARES", "REX SHARES", "KODEX", "CSOP", "INVESTMENT MANAGERS SERIES", "T2X", "2X", "3X")
@@ -67,6 +69,8 @@ def figi(u):
             save(MAP, m); print(f"  {k+len(part)}/{len(todo)}", flush=True)
         if int(r.headers.get("ratelimit-remaining", 5)) <= 1:
             time.sleep(float(r.headers.get("ratelimit-reset", 10)) + 1)
+    for i, t in load(FIX, {}).items():           # 회사 이전·병합으로 ISIN이 바뀐 옛 코드 → 지금 티커로 연결(이름을 눈으로 확인한 것만)
+        if i in u: m[i] = {"t": t, "x": "US", "k": "Common Stock", "n": u[i][1]}
     save(MAP, m)
     return m
 
@@ -140,13 +144,42 @@ def yahoo(sym, start="2024-12-01"):
             time.sleep(4 * (i + 1))
 
 
+def shares(u, m):
+    """분기·연간 발행주식수(Yahoo, 분할 반영). 첫 매수 시점 시총 추정용. 45일마다 새로 받음"""
+    s = load(SHR, {}); fixed = load(FIX, {}); again = (date.today() - timedelta(days=45)).isoformat()
+    todo = [(i, y) for i, (nat, nm, last) in u.items() if not is_etf(nm, m[i]) and (y := ysym(m[i]["t"], m[i]["x"], nat)) and (s.get(i, {}).get("at", "") < again or i in fixed and s[i].get("y") != y)]
+    print(f"[주식수] {len(todo)}종목", flush=True)
+
+    def one(a):
+        i, y = a; time.sleep(0.2)
+        try:
+            r = YC.get(f"https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{y}",
+                       params={"symbol": y, "type": "quarterlyOrdinarySharesNumber,annualOrdinarySharesNumber", "period1": 1672531200, "period2": int(time.time())})
+            if r.status_code == 404: return i, {}
+            r.raise_for_status(); o = {}
+            for x in r.json()["timeseries"]["result"] or []:
+                for v in x.get(x["meta"]["type"][0]) or []:
+                    if v: o[v["asOfDate"]] = round(v["reportedValue"]["raw"])
+            return i, o
+        except Exception as e:  # noqa: BLE001
+            return i, repr(e)[:80]
+    bad = 0
+    with ThreadPoolExecutor(4) as tp:
+        for n, (i, o) in enumerate(tp.map(one, todo), 1):
+            if isinstance(o, dict): s[i] = {"at": str(date.today()), "y": dict(todo)[i], "q": sorted(o.items())}
+            else: bad += 1
+            if n % 300 == 0: print(f"  {n}/{len(todo)} 오류 {bad}", flush=True); save(SHR, s)
+    save(SHR, s); print(f"[주식수 끝] 있음 {sum(1 for v in s.values() if v['q'])} · 없음 {sum(1 for v in s.values() if not v['q'])} · 오류 {bad}")
+
+
 def prices(u, m, every=False):
     recent = (date.today() - timedelta(days=12)).isoformat()
     old = time.time() - 7 * 86400
-    todo = []
+    todo = []; fixed = load(FIX, {})
     for i, (nat, nm, last) in u.items():
         s = ysym(m[i]["t"], m[i]["x"], nat)
         f = PX / f"{i}.json"
+        if i in fixed and f.exists() and load(f, {}).get("sym") != s: todo.append((i, s, f)); continue      # 티커 연결이 바뀐 종목
         if f.exists() and f.stat().st_mtime > time.time() - 3 * 3600 and not every: continue      # 3시간 안에 받은 것은 그대로
         if s and (every or last >= recent or not f.exists() or f.stat().st_mtime < old):
             todo.append((i, s, f))
@@ -177,3 +210,4 @@ if __name__ == "__main__":
     import build; u = build.kept(); m = figi(u)
     if "--no-caps" not in sys.argv: caps()
     if "--no-px" not in sys.argv: prices(u, m)
+    shares(u, m)

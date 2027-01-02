@@ -15,7 +15,7 @@ LOG = HERE / "logs"
 AGENT = Path.home() / "_workflow" / "everything_button" / "agent.py"
 BAN = Path.home() / "_workflow" / "서학개미" / "공개금지어.txt"
 PATHS = ["docs/usflow.html", "docs/usflow", "usflow/collect.py", "usflow/meta.py", "usflow/build.py", "usflow/run.py", "usflow/notes.json",
-         "usflow/README.md", "usflow/cache/idx.json", "usflow/cache/isin_map.json"]
+         "usflow/README.md", "usflow/cache/idx.json", "usflow/cache/isin_map.json", "usflow/cache/isin_fix.json"]
 
 
 def say(s):

@@ -32,11 +32,27 @@ def prev_wd(d: date):       # SEIBro 날짜 → 미국 매매일(직전 평일)
     return d
 
 
+def alias():
+    """ISIN이 바뀐 옛 코드 → 같은 티커의 새 코드(isin_fix.json 에 적은 것만). 두 코드의 매매를 한 종목으로 합친다"""
+    fix, m = M.load(M.FIX, {}), M.load(M.MAP, {})
+    new = {v["t"]: i for i, v in m.items() if i.endswith(".US") and v.get("x") == "US" and i not in fix}
+    return {i: new[t] for i, t in fix.items() if t in new}
+
+
+def merged(rows, al):
+    for a, b in al.items():
+        if a in rows:
+            o = rows.pop(a); n = rows.get(b)
+            rows[b] = [n[0], n[1], n[2] + o[2], n[3] + o[3]] if n else o
+    return rows
+
+
 def periods():
-    days = {f.stem: jl(f)["rows"] for f in sorted((M.RAW / "d").glob("*.json"))}
+    al = alias()
+    days = {f.stem: merged(jl(f)["rows"], al) for f in sorted((M.RAW / "d").glob("*.json"))}
     weeks = {}
     for f in sorted((M.RAW / "w").glob("*.json")):
-        j = jl(f); rows = {i: [nat, nm, b, s, 0] for i, (nat, nm, b, s) in j["rows"].items() if not small(nat, max(b, s), "w")}
+        j = jl(f); merged(j["rows"], al); rows = {i: [nat, nm, b, s, 0] for i, (nat, nm, b, s) in j["rows"].items() if not small(nat, max(b, s), "w")}
         add = {}
         d = date.fromisoformat(j["s"])
         while d <= date.fromisoformat(j["e"]):
@@ -78,6 +94,74 @@ class Px:
 def pct(a, b): return round((a / b - 1) * 100, 1) if a and b else None
 
 
+def shares_at(q, d):
+    """발행주식수(분기·연간 보고 시점 사이는 같은 비율로 늘었다고 보고 채움) → (주식수, 앞뒤 보고값 차이 배수)"""
+    k = bisect.bisect_right([a for a, _ in q], str(d))
+    if k == 0: return q[0][1], 1
+    if k == len(q): return q[-1][1], 1
+    (a, x), (b, y) = [(a, max(1, v)) for a, v in q[k - 1:k + 1]]
+    t = (date.fromisoformat(str(d)) - date.fromisoformat(a)).days / (date.fromisoformat(b) - date.fromisoformat(a)).days
+    return x ** (1 - t) * y ** t, max(x, y) / max(1, min(x, y))
+
+
+def cap_then(cap, p, q, d):
+    """첫 매수 시점 시총($M) = 현재 시총 × 주가 비율 × 주식수 비율. 표시 1 = 주식수 자료 없음(변화 없다고 가정)·증자 1.5배 초과라 오차 큼"""
+    a = p.at(d) or next((c for x, c in p.p if 0 <= (date.fromisoformat(x) - d).days <= 10), None)
+    if not (cap and a and p.p): return None, 0
+    r, gap = (1, 2) if not q else (lambda z: (z[0] / q[-1][1], z[1]))(shares_at(q, d))
+    if gap > 5: return None, 0                   # 그사이 주식수가 5배 넘게 바뀌면 추정이 무의미 → 미확인
+    return float(f"{cap * a / p.p[-1][1] * r:.3g}"), int(gap > 1.5)
+
+
+class Ledger:
+    """한 종목의 매수·매도를 미국 매매일 종가로 쌓은 장부(달러). 일간에 안 잡힌 금액(주간 − 일간)은 그 주 평균 종가.
+    25년 1월 이후 산 물량보다 많이 판 금액은 그전 보유분으로 보고 손익에서 뺀다."""
+    def __init__(s, p, usd): s.p, s.usd, s.ev, s.wk, s.dy = p, usd, [], {}, {}
+
+    def price(s, d):
+        c = s.p.at(d); return c / s.usd(s.p.cur, d) if c and s.usd(s.p.cur, d) else None
+
+    def week(s, k, days, buy, sell):       # days = [(미국 매매일, 매수, 매도)]
+        px = {d: s.price(d) for d in (date.fromisoformat(k) - timedelta(days=x) for x in (7, 4, 3, 2, 1))}
+        v = [c for c in px.values() if c]; avg = sum(v) / len(v) if v else None
+        ev = [(d, b, x, px.get(d) or s.price(d) or avg) for d, b, x in days]
+        rb, rs = max(0, buy - sum(e[1] for e in ev)), max(0, sell - sum(e[2] for e in ev))
+        if rb + rs > 0: ev.append((date.fromisoformat(k) - timedelta(days=1), rb, rs, avg))
+        ev = sorted((e for e in ev if e[3]), key=lambda e: e[0]); s.ev += ev; s.dy[k] = [[round(b / 1e3), round(x / 1e3), sig(c), sig(c)] for _d, b, x, c in ev if b + x >= 500]
+        bq, sq = sum(e[1] / e[3] for e in ev), sum(e[2] / e[3] for e in ev)
+        s.wk[k] = [round(buy / 1e3), round(sell / 1e3), sig(sum(e[1] for e in ev) / bq) if bq else None, sig(sum(e[2] for e in ev) / sq) if sq else None]
+
+    def rough(s, starts):
+        """한 주를 합쳐 계산하면 손익이 어긋나는 종목인가(주중에 판 뒤 다시 산 순서가 중요한 경우) → 그런 종목만 화면에 매일 기록을 준다"""
+        def run(rows):
+            q = cash = last = 0
+            for b, x, bp, sp in rows:
+                q += b / bp if bp else 0; z = min(x / sp, q) if sp else 0; q -= z; cash += b - z * (sp or 0); last = sp or bp or last
+            return (q * last - cash) / 1e3
+        for a in starts:
+            w, d = run([v for k, v in s.wk.items() if k >= a]), run([x for k, v in s.dy.items() if k >= a for x in v])
+            if abs(w - d) > max(0.1, abs(d) * 0.005): return True
+        return False
+
+    def pnl(s, end, marks):
+        """이동평균법 → (실현, 평가, [marks 날짜 이후 손익], 산 금액으로 가중한 평균 매수단가). 그날 매수를 먼저 더하고 매도를 뺀다."""
+        q = cost = real = bq = bs = 0; snap = {}; todo = sorted(marks)
+        for d, b, x, c in sorted(s.ev, key=lambda e: e[0]):
+            while todo and d > todo[0]: snap[todo.pop(0)] = (q, cost, real)
+            q += b / c; cost += b; bq += b / c; bs += b; z = min(x / c, q)
+            if z: a = cost / q; real += z * (c - a); q -= z; cost -= z * a
+            if q * c < 1000: q = cost = 0         # 천 달러도 안 남으면 전량 매도로 본다
+        for m in todo: snap[m] = (q, cost, real)
+        out = []
+        for m in marks:
+            n, k, r = snap[m]; c = s.price(m) if n else 0
+            out.append(None if c is None else real + q * end - cost - (r + n * c - k))
+        return real, q * end - cost, out, bs / bq if bq else None
+
+
+def sig(v): return float(f"{v:.5g}")
+
+
 def runs(ws, allw):
     pos = {w: k for k, w in enumerate(allw)}; out = []
     for w in ws:
@@ -106,6 +190,12 @@ def main():
         st[i] = {"t": t, "kr": c[0] if c else "", "en": (g["n"] or nm).title() if g["n"] else re.sub(r"\s+(SPLR|MRGR)\b.*$", "", html.unescape(nm)), "nat": nat, "ind": c[1] if c else "", "cap": cap,
                  "etf": int(M.is_etf(nm, g)), "sym": M.ysym(t, g.get("x", ""), nat)}
     px = {i: Px(i) for i in u}
+    fxd = {k: ([a for a, _ in v], [b for _, b in v]) for k, v in fx.items()}
+    def usd(cur, d):
+        if cur in (None, "USD"): return 1
+        if cur not in fxd: return None
+        a, b = fxd[cur]; return b[max(0, bisect.bisect_right(a, str(d)) - 1)]
+    shr = jl(M.SHR) if M.SHR.exists() else {}
     wk = sorted(weeks)
     # ── 순위(ETF 제외 순매수 TOP 50) → 편입 주
     inc = {"US": {}, "ALL": {}}; rank = {"US": {}, "ALL": {}}
@@ -128,19 +218,41 @@ def main():
     for y, o in bym.items(): chg += write(OUT / "d" / f"{y}.json", o)
     # ── 누적·수익률 (옛 엑셀 '대시보드' 시트)
     cum = {"US": [], "ALL": []}
-    tot = {}
+    tot, won = {}, {}
     for e in wk:
-        for i, v in weeks[e]["rows"].items(): tot[i] = tot.get(i, 0) + v[2] - v[3]
+        for i, v in weeks[e]["rows"].items(): tot[i] = tot.get(i, 0) + v[2] - v[3]; won[i] = won.get(i, 0) + (v[2] - v[3]) * krw_at(e)
     pos = {w: k for k, w in enumerate(wk)}
+    dw = {}
+    for d, rows in days.items():
+        x = date.fromisoformat(d); e = str(x + timedelta(days=4 - x.weekday()))
+        for i, v in rows.items(): dw.setdefault((i, e), []).append((prev_wd(x), v[2], v[3]))
+    led, full = {}, {}
+    for i in set(inc["US"]) | set(inc["ALL"]):
+        L = led[i] = Ledger(px[i], usd)
+        for e in wk:
+            v = weeks[e]["rows"].get(i)
+            if v: L.week(e, dw.get((i, e), []), v[2], v[3])
+    cwk = {}                         # 기간 슬라이드용: 분기 파일(지난 분기는 바뀌지 않음) {주 번호들, 종목별 [주, 매수, 매도, 매수단가, 매도단가], 주말 종가}
+    qs = [w for k, w in enumerate(wk) if k == 0 or w[5:7] in ("01", "04", "07", "10") and wk[k - 1][5:7] != w[5:7]]
+    for i, L in led.items():
+        fine = L.rough(qs)
+        for e in wk:
+            o = cwk.setdefault(f"{e[:4]}-{(int(e[5:7]) + 2) // 3}", {"k": [pos[w] for w in wk if w[:4] == e[:4] and (int(w[5:7]) + 2) // 3 == (int(e[5:7]) + 2) // 3], "f": {}, "p": {}})
+            if e in L.wk: o["f"].setdefault(no[i], []).extend([pos[e], *x] for x in (L.dy[e] if fine and L.dy[e] else [L.wk[e]]))
+            c = L.price(date.fromisoformat(e) - timedelta(days=1)); o["p"].setdefault(no[i], []).append(sig(c) if c else None)
+    for k, o in cwk.items(): chg += write(OUT / "c" / f"{k}.json", o)
     for sc in cum:
         for i, ws in inc[sc].items():
             p = px[i]; cur = p.p[-1] if p.p else None
             live = cur and (date.today() - date.fromisoformat(cur[0])).days <= 12
-            en = p.around(date.fromisoformat(ws[0]) - timedelta(days=1)); last = date.fromisoformat(cur[0]) if cur else None
-            y0 = p.at(date(last.year - 1, 12, 31)) if live else None
-            m1 = p.at(last - timedelta(days=30)) if live else None
-            cum[sc].append([no[i], [pos[w] for w in ws], round(tot[i] / 1e3), en and float(f"{en:.5g}"), cur[1] if live else None,
-                            pct(cur[1], en) if live else None, pct(cur[1], y0) if live else None, pct(cur[1], m1) if live else None])
+            last = date.fromisoformat(cur[0]) if cur else None; L = led[i]
+            end = L.price(last) if live else None
+            y, m1 = (date(last.year - 1, 12, 31), last - timedelta(days=30)) if live else (None, None)
+            g, h, (gy, gm), av = L.pnl(end, [y, m1]) if end else (None, None, (None, None), None)
+            k = lambda v: None if v is None else round(v / 1e6, 1)          # noqa: E731
+            # [번호, 편입 주, 누적 순매수 $K, 평균 매수단가 $, 현재가 $, 수익률, YTD 주가, 1M 주가, 누적 순매수 억원, 수익금 $M(실현+평가), YTD 수익금, 1M 수익금, 그중 실현]
+            cum[sc].append([no[i], [pos[w] for w in ws], round(tot[i] / 1e3), av and sig(av), end and sig(end), pct(end, av), pct(cur[1], p.at(y)) if live else None, pct(cur[1], p.at(m1)) if live else None,
+                            round(won[i] / 1e8), None if g is None else k(g + h), k(gy), k(gm), k(g)])
         cum[sc].sort(key=lambda r: -r[2])
     chg += write(OUT / "cum.json", cum)
     # ── 종목별 파일
@@ -160,10 +272,17 @@ def main():
         if any(b): now[i] = b
     chg += write(OUT / "now.json", now)
     weeks_done = [w for w in wk if w <= last_d]
-    lst = [[i, s["t"], s["kr"], s["en"], s["nat"], s["ind"], s["cap"], s["etf"], s["sym"]] if (s := st.get(i)) else [i, "", "", "", "", "", None, 1, ""] for i in idx]
+    first = {}                       # 첫 매수 시점 = 순매수 TOP 50에 처음 든 주(없으면 자료에 처음 순매수로 잡힌 날)
+    for sc in inc:
+        for i, ws in inc[sc].items(): first[i] = min(first.get(i, "9"), str(date.fromisoformat(ws[0]) - timedelta(days=1)))
+    for d in sorted(days):
+        for i, v in days[d].items():
+            if i not in first and v[2] > v[3]: first[i] = str(prev_wd(date.fromisoformat(d)))
+    c0 = {i: [*cap_then(s["cap"], px[i], shr.get(i, {}).get("q"), date.fromisoformat(first[i])), first[i]] for i, s in st.items() if i in first and not s["etf"]}
+    lst = [[i, s["t"], s["kr"], s["en"], s["nat"], s["ind"], s["cap"], s["etf"], s["sym"], *c0.get(i, [None, 0, ""])] if (s := st.get(i)) else [i, "", "", "", "", "", None, 1, "", None, 0, ""] for i in idx]
     chg += write(OUT / "meta.json", {"built": datetime.now().isoformat(timespec="minutes"), "last": last_d, "lastUS": str(prev_wd(date.fromisoformat(last_d))),
                                      "capAsof": cp["asof"][:10], "weeks": wk, "weekS": [weeks[w]["s"] for w in wk], "days": sorted(days),
-                                     "open": [w for w in wk if w not in weeks_done], "fx": round(krw_at(last_d), 1), "list": lst})
+                                     "open": [w for w in wk if w not in weeks_done], "fx": round(krw_at(last_d), 1), "fxw": [round(krw_at(w), 1) for w in wk], "list": lst})
     notes = HERE / "notes.json"
     chg += write(OUT / "notes.json", jl(notes) if notes.exists() else {})
     brief(weeks, weeks_done, st, px, inc, rank, tot, krw_at, days)
